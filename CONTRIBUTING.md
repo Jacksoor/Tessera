@@ -36,6 +36,9 @@ pull requests.
   rules like any other change.
 - **New or changed English strings:** update every existing language in the same pull request, or
   say in the pull request which strings still need a translation.
+- **Screenshots:** a translation pull request shows the language on a device or emulator: the drag
+  targets at the top while dragging an app, the drawer's tab menu and the folder settings dialog,
+  where long words run out of room first.
 
 [docs/TRANSLATING.md](docs/TRANSLATING.md) explains the files, the rules for plurals and format
 arguments, and how to try a language with Android's per-app language setting.

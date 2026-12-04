@@ -37,7 +37,7 @@ that share one grid, and drawer tabs you can sort your apps into.
 
 English, German, French, Spanish, Portuguese (Brazil), Russian, Japanese, Chinese (Simplified) and
 Indonesian. Tessera follows the phone's language; to pick another one for Tessera alone, open
-**Settings › About › Language**.
+Tessera's **Settings › About › Language** (it opens Android's per-app language screen).
 
 The translations are AI-generated. Corrections are very welcome as pull requests, and new languages
 from native speakers: see [Translations](CONTRIBUTING.md#translations).

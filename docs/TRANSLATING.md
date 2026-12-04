@@ -13,7 +13,13 @@ language and how AI-assisted translations are handled.
 | Store listing (F-Droid) | `fastlane/metadata/android/<locale>/`: `title.txt`, `short_description.txt` (80 characters at most), `full_description.txt` |
 
 Android's folder names use the language code, plus `-r` and the region where one is needed
-(`values-pt-rBR`). Indonesian is `values-in`, Android's code for it.
+(`values-pt-rBR`). Indonesian is `values-in`, Android's code for it. F-Droid's store folders are
+named differently (`es-ES`, `ja-JP`, `ru-RU`, `zh-CN`, `pt-BR`, `id`, …).
+
+Android falls back within a language: every Spanish locale (es-ES, es-MX, es-419, …) gets
+`values-es`, and Portuguese users in Portugal get `values-pt-rBR` until someone adds
+`values-pt-rPT`. `values-es` is written in Spain Spanish; a Latin American variant
+(`values-b+es+419`) is welcome from a native speaker.
 
 The English file has short comments for translators where a text is ambiguous: what a
 placeholder stands for, where a word appears, or that a label must stay very short. Read them;
@@ -37,8 +43,12 @@ translations don't repeat them.
   | Chinese, Japanese, Korean, Indonesian | `other` |
 
   `one` is not always the number 1 (in Russian it also covers 21, 31, …), so keep the `%1$d` in it.
-- **Escaping:** write `&amp;` for `&`. A straight apostrophe needs a backslash (`\'`) and a straight
-  double quote too (`\"`); typographic quotes and apostrophes (`„…“`, `«…»`, `’`) need nothing.
+- **Escaping:** write `&amp;` for `&` and `&lt;` for `<`. A straight apostrophe needs a backslash
+  (`\'`) and a straight double quote too (`\"`); typographic quotes and apostrophes (`„…“`, `«…»`,
+  `’`) need nothing. A text that starts with `@` or `?` needs a backslash in front.
+- **Spaces that must not break:** where your language puts a space before `%` ("110 %") or, as in
+  French, before `: ; ! ?` and inside `« »`, use a non-breaking space (U+00A0, or U+202F), so a
+  line never wraps there.
 - **Names stay as they are:** Tessera, GitHub, NeoLauncher, Nova Launcher, Material You, file names
   such as `crash.txt`, and the English menu paths of other launchers in the import texts.
 - **Use your platform's words.** Follow how Android itself says "App info", "Uninstall", "Home
@@ -53,8 +63,8 @@ translations.
 Tessera supports Android's per-app language (Android 13 and newer):
 
 1. Build and install: `./gradlew :app:installDebug`.
-2. Open **Settings › About › Language** in Tessera (or Android's **Settings › System › Languages ›
-   App languages › Tessera**) and pick the language. Tessera switches without changing the phone's
+2. Open Tessera's own **Settings › About › Language** (it opens Android's per-app language screen),
+   or Android's **Settings › System › Languages › App languages › Tessera**, and pick the language. Tessera switches without changing the phone's
    language.
 3. From a computer: `adb shell cmd locale set-app-locales app.tessera.launcher --locales de`
    (and `--locales ""` for the system language).
@@ -64,5 +74,18 @@ while you drag an app (Remove, App info, Uninstall), the drawer's tab menu, the 
 dialog with its three preview buttons, and the edit-mode toolbar. Text should fit or end with "…";
 if it wraps badly, a shorter wording is better than a smaller font.
 
-A new language also needs its folder name in `shipped` in `TranslationsTest`, and its plural
-quantities in the table there if they differ from `one` + `other`.
+## Adding a language
+
+Only as a native speaker (see [CONTRIBUTING.md](../CONTRIBUTING.md#translations)). One pull request
+with:
+
+1. `app/src/main/res/values-xx/strings.xml`: every string of `values/strings.xml`, with the
+   translator comments of the English file in mind.
+2. `fastlane/metadata/android/<locale>/`: `title.txt` (Tessera), `short_description.txt` (80
+   characters at most) and `full_description.txt`, translated from `en-US`. Mind F-Droid's folder
+   name (`es-ES`, `ja-JP`, `zh-CN`, `id`, …), which differs from Android's.
+3. `TranslationsTest`: the folder name in `shipped`, and the language's plural quantities in
+   `pluralCategories` if they aren't `one` + `other`.
+4. The language lists in `README.md` (Languages) and `CONTRIBUTING.md` (Translations).
+5. Screenshots of the places listed above (long-press menu, drag targets, tab menu, folder
+   dialog, edit-mode toolbar) in your language.

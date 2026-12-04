@@ -9,6 +9,9 @@
 -keep class app.tessera.launcher.widgets.TesseraWidgetHostView { *; }
 -keep class * extends android.appwidget.AppWidgetHostView { *; }
 
+# Optional local overlay (extra report targets), loaded by name; absent in public builds.
+-keep class app.tessera.launcher.local.LocalOverlay { public <init>(); }
+
 # StatusBarManager.expandNotificationsPanel is called via reflection.
 -dontwarn android.app.StatusBarManager
 

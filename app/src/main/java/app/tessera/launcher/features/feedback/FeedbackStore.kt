@@ -32,6 +32,8 @@ import java.util.Date
 data class SavedReport(
     val name: String, val dir: File, val note: String, val hasScreenshot: Boolean, val hasLog: Boolean, val time: Long,
     val hasCrash: Boolean = false,
+    /** Ids of the extra [ReportTarget]s it was sent to. */
+    val sentTo: Set<String> = emptySet(),
 )
 
 /**
@@ -98,6 +100,7 @@ object FeedbackStore {
                     // the folder name is the capture stamp
                     File(d, "screenshot.png").exists(), File(d, "logcat.txt").exists(), stampTime(d.name) ?: d.lastModified(),
                     hasCrash = File(d, "crash.txt").exists(),
+                    sentTo = ReportTargets.sentTo(d),
                 )
             }.orEmpty()
 
@@ -202,26 +205,35 @@ object FeedbackStore {
     fun reportMd(r: SavedReport): String = File(r.dir, "report.md").readText()
 
     /**
-     * "Share as image": the composite PNGs of [reports] (one ACTION_SEND, or one ACTION_SEND_MULTIPLE
-     * for several) through the share sheet. Started from an Activity it stays in that activity's task
-     * (no NEW_TASK), so finishing the share returns to exactly where the user was.
+     * The composite PNGs of [reports] as one ACTION_SEND, or one ACTION_SEND_MULTIPLE for several, with
+     * read access granted; not started yet (point it at an app with setPackage, or wrap it in a chooser).
      */
-    suspend fun shareAsImage(context: Context, reports: List<SavedReport>) {
-        if (reports.isEmpty()) return
+    suspend fun imageIntent(context: Context, reports: List<SavedReport>): Intent {
+        require(reports.isNotEmpty())
         val uris = ArrayList(reports.map { uri(context, composite(context, it)) })
         val subject = if (reports.size == 1) "Tessera feedback ${reports[0].name}" else "Tessera feedback (${reports.size} reports)"
-        val send = (if (uris.size == 1) Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uris[0])
+        return (if (uris.size == 1) Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uris[0])
         else Intent(Intent.ACTION_SEND_MULTIPLE).putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)).apply {
             type = "image/png"
             putExtra(Intent.EXTRA_SUBJECT, subject)
             clipData = ClipData.newRawUri(subject, uris[0]).also { cd -> uris.drop(1).forEach { cd.addItem(ClipData.Item(it)) } }
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        val intent = Intent.createChooser(send, "Share feedback report")
-        withContext(Dispatchers.Main) {
-            if (context.findActivity() == null) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            context.startActivity(intent)
-        }
+    }
+
+    /**
+     * Starts [intent] on the main thread. Started from an Activity it stays in that activity's task
+     * (no NEW_TASK), so finishing it returns to exactly where the user was.
+     */
+    suspend fun start(context: Context, intent: Intent) = withContext(Dispatchers.Main) {
+        if (context.findActivity() == null) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
+    }
+
+    /** "Share as image": the composite PNGs of [reports] through the share sheet. */
+    suspend fun shareAsImage(context: Context, reports: List<SavedReport>) {
+        if (reports.isEmpty()) return
+        start(context, Intent.createChooser(imageIntent(context, reports), "Share feedback report"))
     }
 
     /** Opens [url] (the prefilled GitHub issue form) in the browser. False when nothing can open it. */

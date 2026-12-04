@@ -45,6 +45,25 @@ Tessera reliable:
 - **Privacy in reports:** anything that ends up in a feedback report must go through the redaction of
   hidden tabs (`SensitiveNames`).
 
+### Local overlay: private report targets
+
+You can add private report targets in a local overlay, for example to send feedback reports straight
+to a tool of your own, without changing the public code. Create the folder `local-overlay/` in the
+repository root (it is git-ignored):
+
+```
+local-overlay/
+  src/main/java/app/tessera/launcher/local/LocalOverlay.kt
+  src/main/AndroidManifest.xml      # optional, merged into the app's manifest (e.g. <queries>)
+```
+
+`LocalOverlay` implements `ReportTargetProvider` (`features/feedback/ReportTarget.kt`) with a public
+no-argument constructor and returns your `ReportTarget`s. When the folder exists, every build includes
+it (`app/build.gradle.kts`) and Gradle prints "building with the local overlay". Each available target
+appears as "Send to …" on saved reports and as "Save & send to …" on the report screen, and reports
+it accepted are marked "Sent to … ✓". `FeedbackStore.imageIntent` gives you the report images as a
+share intent to point at your app. Builds without the folder (CI, F-Droid, releases) don't change.
+
 ### Pull requests
 
 - One topic per pull request; describe what changes for users and how you tested it.

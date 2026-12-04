@@ -84,6 +84,22 @@ android {
     }
 }
 
+// Optional, git-ignored local overlay (see CONTRIBUTING.md, "Local overlay"): when the folder
+// local-overlay/ exists in the repository root, its src/main/java (Kotlin/Java) and
+// src/main/AndroidManifest.xml are added to every variant. Public builds and CI don't have it.
+val localOverlay = rootProject.file("local-overlay")
+if (localOverlay.isDirectory) {
+    logger.lifecycle("Tessera: building with the local overlay in ${localOverlay.name}/")
+    androidComponents {
+        onVariants { variant ->
+            val java = File(localOverlay, "src/main/java")
+            if (java.isDirectory) variant.sources.kotlin?.addStaticSourceDirectory(java.path)
+            val manifest = File(localOverlay, "src/main/AndroidManifest.xml")
+            if (manifest.isFile) variant.sources.manifests.addStaticManifestFile(manifest.path)
+        }
+    }
+}
+
 dependencies {
     implementation(project(":logic"))
     implementation(libs.core.ktx)

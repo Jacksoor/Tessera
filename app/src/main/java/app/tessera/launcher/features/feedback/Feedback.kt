@@ -73,6 +73,8 @@ object Feedback {
     @Volatile var pending: PendingCapture? = null
     /** Report whose GitHub preview opens when the Feedback reports page next shows ("Save & report on GitHub"). */
     @Volatile var pendingGitHub: String? = null
+    /** Report name and [ReportTarget.id] the Feedback reports page sends next ("Save & send to <target>"). */
+    @Volatile var pendingTarget: Pair<String, String>? = null
     @Volatile var busy = false
 
     private lateinit var app: Application

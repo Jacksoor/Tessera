@@ -69,12 +69,13 @@ class FeedbackActivity : ComponentActivity() {
                 ReportScreen(
                     capture,
                     onDiscard = { done = true; Feedback.action("feedback report discarded"); finish() },
-                    onSaved = { name, andReport ->
+                    onSaved = { name, then ->
                         done = true
-                        Feedback.action("feedback report saved" + if (andReport) " (and report on GitHub)" else "")
-                        if (andReport) {
-                            // the list opens with this report's GitHub preview; closing it returns to the list
-                            Feedback.pendingGitHub = name
+                        Feedback.action("feedback report saved" + when (then) { null -> ""; GITHUB -> " (and report on GitHub)"; else -> " (and send to $then)" })
+                        if (then != null) {
+                            // the list opens with this report's GitHub preview, or sends it to the target;
+                            // closing the preview or finishing the send returns to the list
+                            if (then == GITHUB) Feedback.pendingGitHub = name else Feedback.pendingTarget = name to then
                             startActivity(
                                 android.content.Intent(this, app.tessera.launcher.settings.SettingsActivity::class.java)
                                     .putExtra(app.tessera.launcher.settings.SettingsActivity.EXTRA_ROUTE, "feedback_reports")
@@ -98,12 +99,15 @@ class FeedbackActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_ID = "capture_id"
+        /** "Save & report on GitHub"; any other follow-up is a [ReportTarget.id]. */
+        const val GITHUB = "github"
     }
 }
 
 @Composable
-private fun ReportScreen(capture: PendingCapture, onDiscard: () -> Unit, onSaved: (name: String, andReport: Boolean) -> Unit) {
+private fun ReportScreen(capture: PendingCapture, onDiscard: () -> Unit, onSaved: (name: String, then: String?) -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
+    val targets = remember { ReportTargets.available(context.applicationContext) }
     val scope = rememberCoroutineScope()
     var note by rememberSaveable { mutableStateOf("") }
     var includeLog by rememberSaveable { mutableStateOf(true) }
@@ -175,6 +179,24 @@ private fun ReportScreen(capture: PendingCapture, onDiscard: () -> Unit, onSaved
                     }
                 }
             }
+            fun save(then: String?) {
+                error = null
+                phase = if (capture.prepared.isCompleted) "Saving…" else "Preparing…"
+                scope.launch {
+                    runCatching {
+                        capture.prepared.await()
+                        phase = "Saving…"
+                        FeedbackStore.save(context.applicationContext, capture, note, includeLog)
+                    }.onSuccess { onSaved(it, then) }.onFailure { error = it.message ?: it.toString(); phase = null }
+                }
+            }
+            // extra report targets (local overlay) above the standard buttons
+            if (targets.isNotEmpty()) Row(
+                Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
+            ) {
+                targets.forEach { t -> Button(onClick = { save(t.id) }, enabled = phase == null) { Text("Save & send to ${t.label}") } }
+            }
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
@@ -185,20 +207,9 @@ private fun ReportScreen(capture: PendingCapture, onDiscard: () -> Unit, onSaved
                     Text(it, style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.weight(1f))
                 }
-                fun save(andReport: Boolean) {
-                    error = null
-                    phase = if (capture.prepared.isCompleted) "Saving…" else "Preparing…"
-                    scope.launch {
-                        runCatching {
-                            capture.prepared.await()
-                            phase = "Saving…"
-                            FeedbackStore.save(context.applicationContext, capture, note, includeLog)
-                        }.onSuccess { onSaved(it, andReport) }.onFailure { error = it.message ?: it.toString(); phase = null }
-                    }
-                }
                 if (phase == null) TextButton(onClick = onDiscard) { Text("Discard") }
-                OutlinedButton(onClick = { save(false) }, enabled = phase == null) { Text("Save") }
-                Button(onClick = { save(true) }, enabled = phase == null) { Text("Save & report on GitHub") }
+                OutlinedButton(onClick = { save(null) }, enabled = phase == null) { Text("Save") }
+                Button(onClick = { save(FeedbackActivity.GITHUB) }, enabled = phase == null) { Text("Save & report on GitHub") }
             }
         }
     }

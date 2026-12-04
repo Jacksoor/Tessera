@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Image
@@ -104,6 +105,27 @@ fun FeedbackSettingsScreen() {
     LifecycleResumeEffect(Unit) { refresh++; onPauseOrDispose { } }
     val reports by produceState(emptyList<SavedReport>(), refresh) { value = withContext(Dispatchers.IO) { FeedbackStore.list(app) } }
     var github by remember { mutableStateOf<SavedReport?>(null) } // report whose GitHub preview is open
+    val targets = remember { ReportTargets.available(app) } // extra report targets (local overlay)
+
+    fun sendTo(target: ReportTarget, list: List<SavedReport>) {
+        if (list.isEmpty() || busy.isNotEmpty()) return
+        busy = list.map { it.name }.toSet()
+        scope.launch {
+            runCatching { ReportTargets.send(context, target, list) }
+                .onSuccess { Feedback.action("feedback: sent ${list.size} report(s) to ${target.id}"); selection = null }
+                .onFailure { Feedback.snackbar.tryEmit("Couldn't send: ${it.message}") }
+            busy = emptySet()
+            refresh++
+        }
+    }
+
+    // "Save & send to <target>" on the report screen: send the new report once the list is here
+    LaunchedEffect(reports) {
+        val (name, id) = Feedback.pendingTarget ?: return@LaunchedEffect
+        val r = reports.firstOrNull { it.name == name } ?: return@LaunchedEffect
+        Feedback.pendingTarget = null
+        targets.firstOrNull { it.id == id }?.let { sendTo(it, listOf(r)) }
+    }
 
     fun shareImage(list: List<SavedReport>) {
         if (list.isEmpty() || busy.isNotEmpty()) return
@@ -144,6 +166,16 @@ fun FeedbackSettingsScreen() {
                             Text(if (busy.isNotEmpty()) "Rendering…" else "Share as image")
                         }
                     }
+                    if (targets.isNotEmpty()) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = { selection = reports.filter { r -> targets.none { it.id in r.sentTo } }.map { it.name }.toSet() }) { Text("Select unsent") }
+                        targets.forEach { t ->
+                            FilledTonalButton(enabled = sel.isNotEmpty() && busy.isEmpty(), onClick = { sendTo(t, reports.filter { it.name in sel }) }) {
+                                Icon(Icons.AutoMirrored.Outlined.Send, null, Modifier.size(18.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text(if (busy.isNotEmpty()) "Rendering…" else "Send to ${t.label}")
+                            }
+                        }
+                    }
                 }
             }
         } else {
@@ -169,12 +201,17 @@ fun FeedbackSettingsScreen() {
                 "Reports stay on this phone (Android/data/app.tessera.launcher/files/feedback) until you share them. " +
                     "\"Report on GitHub\" shows what will be public, then opens a prefilled issue. " +
                     "\"Share as image\" sends one picture per report with the whole report embedded. " +
+                    targets.joinToString("") { "\"Send to ${it.label}\" sends that picture to ${it.label}. " } +
                     "Long-press a report to select several.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("Saved reports (${reports.size})", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                targets.singleOrNull()?.let { t ->
+                    val unsent = reports.filter { t.id !in it.sentTo }
+                    if (unsent.isNotEmpty()) TextButton(enabled = busy.isEmpty(), onClick = { sendTo(t, unsent) }) { Text("Send all unsent (${unsent.size})") }
+                }
                 if (reports.isNotEmpty()) TextButton(onClick = { confirmDelete = reports.map { it.name } }) { Text("Delete all") }
             }
         }
@@ -206,6 +243,18 @@ fun FeedbackSettingsScreen() {
                             listOfNotNull("report.md", "crash".takeIf { r.hasCrash }, "screenshot".takeIf { r.hasScreenshot }, "log".takeIf { r.hasLog }).joinToString(" · "),
                             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        ReportTargets.all.filter { it.id in r.sentTo }.forEach { t ->
+                            Text("Sent to ${t.label} ✓", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                }
+                if (sel == null && targets.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                    targets.forEach { t ->
+                        TextButton(enabled = busy.isEmpty(), onClick = { sendTo(t, listOf(r)) }) {
+                            Icon(Icons.AutoMirrored.Outlined.Send, null, Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(if (r.name in busy) "Rendering…" else if (t.id in r.sentTo) "Send again to ${t.label}" else "Send to ${t.label}")
+                        }
                     }
                 }
                 if (sel == null) Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 4.dp), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {

@@ -9,5 +9,7 @@ captures/
 docs/fixtures/private/
 notes/
 keystore.properties
+# local overlay (CONTRIBUTING.md); no trailing slash so a symlink to it is ignored too
+/local-overlay
 *.jks
 *.keystore

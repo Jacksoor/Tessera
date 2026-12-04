@@ -80,6 +80,32 @@ object FolderPreview {
         return reading.mapIndexed { i, idx -> PlacedPreview(idx, items[i]) }
     }
 
+    /**
+     * Default Grid preview. When the whole folder fits (its bounding box is at most 3 cells wide and
+     * tall, and it has no more apps than [previewCount]) it shows the real layout: every app at its
+     * true relative position, gaps included, on a g×g grid (g = longer side of the bounding box) with
+     * the icon size and spacing of the compact grid for g, the bounding box centred in it.
+     * Otherwise it is the [compact] preview of the first apps in reading order.
+     */
+    fun grid(cells: List<Cell>, previewCount: Int): List<PlacedPreview> {
+        if (cells.isEmpty() || previewCount <= 0) return emptyList()
+        val minX = cells.minOf { it.x }; val minY = cells.minOf { it.y }
+        val w = cells.maxOf { it.x } - minX + 1; val h = cells.maxOf { it.y } - minY + 1
+        val g = maxOf(w, h)
+        if (g > GRID_MAX_SIDE || cells.size > previewCount) return compact(cells, previewCount)
+        val size = (1f - GAP * (g + 1)) / g
+        val step = size + GAP
+        return cells.mapIndexed { i, c ->
+            PlacedPreview(i, PreviewItem(
+                cx = GAP + (c.x - minX + (g - w) / 2f) * step + size / 2,
+                cy = GAP + (c.y - minY + (g - h) / 2f) * step + size / 2,
+                size = size,
+            ))
+        }
+    }
+
+    private const val GRID_MAX_SIDE = 3
+
     /** Preview positions for the first [count] apps (in the folder's ring order). */
     fun layout(style: FolderPreviewStyle, count: Int): List<PreviewItem> {
         if (count <= 0) return emptyList()

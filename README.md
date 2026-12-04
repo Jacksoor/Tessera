@@ -33,6 +33,15 @@ that share one grid, and drawer tabs you can sort your apps into.
 - **Shake to report** a problem: a report with a screenshot stays on your phone until you decide to
   share it (see Privacy).
 
+## Languages
+
+English, German, French, Spanish, Portuguese (Brazil), Russian, Japanese, Chinese (Simplified) and
+Indonesian. Tessera follows the phone's language; to pick another one for Tessera alone, open
+**Settings › About › Language**.
+
+The translations are AI-generated. Corrections are very welcome as pull requests, and new languages
+from native speakers: see [Translations](CONTRIBUTING.md#translations).
+
 ## Install
 
 - **GitHub Releases:** download the APK from the

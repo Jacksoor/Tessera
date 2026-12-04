@@ -10,6 +10,7 @@
 
 - [ ] `./gradlew :logic:test :app:testDebugUnitTest` passes
 - [ ] Database changes come with a new schema version and a migration
+- [ ] New or changed texts are in `strings.xml` and translated in every language, or listed here as still untranslated
 - [ ] No new permissions, network access or non-free dependencies (or discussed in an issue first)
 - [ ] I agree to license my contribution under GPL-3.0-or-later
 

@@ -55,6 +55,10 @@ current one. `tools/release.sh` adds the schema of each release to that list.
 - Drag and drop (`ui/drag`) is global: any item can be picked up anywhere and dropped on any drop
   surface (home pages, dock, folders, drawer tabs, the uninstall and remove zones).
 - `SettingsActivity` hosts the settings pages. Pages from feature packages register themselves.
+- Every text the user sees comes from `res/values/strings.xml` (`stringResource`, or
+  `context.getString` outside Compose) and its translations in `values-xx`; see
+  [TRANSLATING.md](TRANSLATING.md). `:logic` returns data and enums (for example `ImportNote`), and
+  `:app` words them. Feedback reports and logs stay in English, because developers read them.
 
 ## Core and features
 

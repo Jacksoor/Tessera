@@ -21,6 +21,25 @@ Open a [feature request](https://github.com/Jacksoor/Tessera/issues/new?template
 Describe the problem you want solved, not only the solution; it helps find the best fit for a launcher
 that many people use differently.
 
+## Translations
+
+Tessera speaks English, German, French, Spanish, Portuguese (Brazil), Russian, Japanese, Chinese
+(Simplified) and Indonesian. The translations were generated with AI, so they can sound stiff or be
+plain wrong in places. There is no Crowdin or other translation platform: everything happens in
+pull requests.
+
+- **Improve a language:** edit `app/src/main/res/values-xx/strings.xml` (and, for the store
+  listing, `fastlane/metadata/android/<locale>/`) and open a pull request. Small fixes are welcome.
+- **Add a new language:** only as a native speaker of it, so that someone who really knows the
+  language stands behind it. Translate the whole `values/strings.xml`.
+- **AI-assisted translations** follow the [AI-assisted contributions](#ai-assisted-contributions)
+  rules like any other change.
+- **New or changed English strings:** update every existing language in the same pull request, or
+  say in the pull request which strings still need a translation.
+
+[docs/TRANSLATING.md](docs/TRANSLATING.md) explains the files, the rules for plurals and format
+arguments, and how to try a language with Android's per-app language setting.
+
 ## Working on the code
 
 Requirements: JDK 21, Android SDK with compile SDK 37, an emulator or phone with Android 13 or newer.

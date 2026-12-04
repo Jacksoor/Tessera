@@ -167,6 +167,7 @@
     <string name="folder_preview_grid">网格</string>
     <string name="folder_preview_stack">堆叠</string>
     <string name="folder_preview_exact">原样</string>
+    <string name="folder_preview_grid_hint">网格：预览是打开的文件夹起始位置附近的一个窗口。如果那里没有完整的应用方块，则按顺序显示前几个应用。</string>
     <string name="folder_preview_exact_hint">原样布局：预览与打开的文件夹排列一致，包括空位。</string>
     <string name="folder_settings_preview_count">预览中的应用数：%1$d</string>
 

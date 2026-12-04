@@ -167,6 +167,7 @@
     <string name="folder_preview_grid">グリッド</string>
     <string name="folder_preview_stack">重ねる</string>
     <string name="folder_preview_exact">そのまま</string>
+    <string name="folder_preview_grid_hint">グリッド: 開いたフォルダの始まり付近を切り取ってプレビューします。すき間のないまとまりがない場合は、先頭のアプリを順に表示します。</string>
     <string name="folder_preview_exact_hint">そのまま: 開いたフォルダの並びを、すき間も含めてそのままプレビューします。</string>
     <string name="folder_settings_preview_count">プレビューするアプリ数: %1$d</string>
 

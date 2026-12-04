@@ -173,6 +173,7 @@
     <string name="folder_preview_grid">Cuadrícula</string>
     <string name="folder_preview_stack">Pila</string>
     <string name="folder_preview_exact">Exacta</string>
+    <string name="folder_preview_grid_hint">Cuadrícula: la vista previa es una ventana a la carpeta abierta, alrededor de donde empezó. Si ahí no hay un bloque completo de apps, muestra las primeras apps en orden.</string>
     <string name="folder_preview_exact_hint">Disposición exacta: la vista previa refleja la disposición de la carpeta abierta, huecos incluidos.</string>
     <string name="folder_settings_preview_count">Aplicaciones en la vista previa: %1$d</string>
 

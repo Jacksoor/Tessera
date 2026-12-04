@@ -173,6 +173,7 @@
     <string name="folder_preview_grid">Grille</string>
     <string name="folder_preview_stack">Pile</string>
     <string name="folder_preview_exact">Exact</string>
+    <string name="folder_preview_grid_hint">Grille : l’aperçu est une fenêtre sur le dossier ouvert, autour de son point de départ. Sans bloc complet d’applications à cet endroit, il affiche les premières applications dans l’ordre.</string>
     <string name="folder_preview_exact_hint">Disposition exacte : l’aperçu reproduit l’agencement du dossier ouvert, vides compris.</string>
     <string name="folder_settings_preview_count">Applis dans l’aperçu : %1$d</string>
 

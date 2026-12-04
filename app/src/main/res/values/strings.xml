@@ -212,6 +212,8 @@
     <string name="folder_preview_stack">Stack</string>
     <!-- Segmented button, keep very short: the folder's exact layout in miniature. -->
     <string name="folder_preview_exact">Exact</string>
+    <!-- Shown under the segmented buttons when Grid is chosen. -->
+    <string name="folder_preview_grid_hint">Grid: the preview is a window onto the open folder, around where it started. Without a clear block of apps there, it shows the first apps in order.</string>
     <string name="folder_preview_exact_hint">Exact layout: the preview mirrors the open folder\'s arrangement, gaps included.</string>
     <!-- %1$d: number of apps the folder icon shows. -->
     <string name="folder_settings_preview_count">Apps in preview: %1$d</string>

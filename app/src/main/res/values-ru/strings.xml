@@ -176,6 +176,7 @@
     <string name="folder_preview_grid">Сетка</string>
     <string name="folder_preview_stack">Стопка</string>
     <string name="folder_preview_exact">Как есть</string>
+    <string name="folder_preview_grid_hint">Сетка: превью — это окно в открытую папку вокруг её начала. Если там нет сплошного блока приложений, показываются первые приложения по порядку.</string>
     <string name="folder_preview_exact_hint">Как есть: превью повторяет расположение в открытой папке, включая пропуски.</string>
     <string name="folder_settings_preview_count">Приложений в превью: %1$d</string>
 

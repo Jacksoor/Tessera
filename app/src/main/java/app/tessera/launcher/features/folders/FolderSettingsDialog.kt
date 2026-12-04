@@ -64,6 +64,8 @@ fun FolderSettingsDialog(folder: FolderEntity, manager: FolderManager, onDismiss
                 }
                 if (style == FolderPreviewStyle.SPATIAL) {
                     Text(stringResource(R.string.folder_preview_exact_hint), style = MaterialTheme.typography.bodySmall)
+                } else if (style == FolderPreviewStyle.GRID) {
+                    Text(stringResource(R.string.folder_preview_grid_hint), style = MaterialTheme.typography.bodySmall)
                 }
                 Text(stringResource(R.string.folder_settings_preview_count, count.roundToInt()), style = MaterialTheme.typography.labelLarge)
                 Slider(count, { count = it }, valueRange = 1f..9f, steps = 7)

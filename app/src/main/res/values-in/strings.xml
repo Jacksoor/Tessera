@@ -167,6 +167,7 @@
     <string name="folder_preview_grid">Petak</string>
     <string name="folder_preview_stack">Tumpukan</string>
     <string name="folder_preview_exact">Persis</string>
+    <string name="folder_preview_grid_hint">Kisi: pratinjau adalah jendela ke folder yang terbuka, di sekitar tempat folder dimulai. Jika di sana tidak ada blok aplikasi yang utuh, pratinjau menampilkan aplikasi pertama secara berurutan.</string>
     <string name="folder_preview_exact_hint">Tata letak persis: pratinjau mengikuti susunan folder saat dibuka, termasuk celahnya.</string>
     <string name="folder_settings_preview_count">Aplikasi di pratinjau: %1$d</string>
 

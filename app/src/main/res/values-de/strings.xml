@@ -170,6 +170,7 @@
     <string name="folder_preview_grid">Raster</string>
     <string name="folder_preview_stack">Stapel</string>
     <string name="folder_preview_exact">Exakt</string>
+    <string name="folder_preview_grid_hint">Raster: Die Vorschau ist ein Ausschnitt des geöffneten Ordners rund um seinen Anfang. Gibt es dort keinen lückenlosen Block, zeigt sie die ersten Apps der Reihe nach.</string>
     <string name="folder_preview_exact_hint">Exaktes Layout: Die Vorschau zeigt die Anordnung des geöffneten Ordners, Lücken inklusive.</string>
     <string name="folder_settings_preview_count">Apps in der Vorschau: %1$d</string>
 

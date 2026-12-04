@@ -173,6 +173,7 @@
     <string name="folder_preview_grid">Grade</string>
     <string name="folder_preview_stack">Pilha</string>
     <string name="folder_preview_exact">Exato</string>
+    <string name="folder_preview_grid_hint">Grade: a prévia é uma janela para a pasta aberta, em torno de onde ela começou. Sem um bloco completo de apps ali, mostra os primeiros apps em ordem.</string>
     <string name="folder_preview_exact_hint">Layout exato: a prévia reproduz a disposição da pasta aberta, incluindo os espaços.</string>
     <string name="folder_settings_preview_count">Apps na prévia: %1$d</string>
 

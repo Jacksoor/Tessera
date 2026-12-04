@@ -80,22 +80,64 @@ object FolderPreview {
         return reading.mapIndexed { i, idx -> PlacedPreview(idx, items[i]) }
     }
 
+    /** Columns × rows of the Grid preview for [previewCount] apps: 1 → 1×1, 2 → 2×1, 3–4 → 2×2, 5–9 → 3×3. */
+    fun gridSize(previewCount: Int): Pair<Int, Int> = when {
+        previewCount <= 1 -> 1 to 1
+        previewCount == 2 -> 2 to 1
+        previewCount <= 4 -> 2 to 2
+        else -> 3 to 3
+    }
+
     /**
-     * Default Grid preview. When the whole folder fits (its bounding box is at most 3 cells wide and
-     * tall, and it has no more apps than [previewCount]) it shows the real layout: every app at its
-     * true relative position, gaps included, on a g×g grid (g = longer side of the bounding box) with
-     * the icon size and spacing of the compact grid for g, the bounding box centred in it.
-     * Otherwise it is the [compact] preview of the first apps in reading order.
+     * Default Grid preview: a window onto the folder's real lattice, at true positions.
+     *
+     * 1. The preview grid is [gridSize] of [previewCount] (cols × rows).
+     * 2. If the whole folder fits in that grid (and has at most [previewCount] apps) it is shown at its
+     *    true positions, centred, every gap kept.
+     * 3. Otherwise every window of the grid's size that contains the folder's origin cells (0,0) and
+     *    (1,0) (one of them for a 1×1 grid) and has no empty cell is a candidate. The one centred on the
+     *    origin wins, then the one whose cells rank lowest in ring order, then the topmost-leftmost.
+     *    Exactly its apps are shown at their true positions.
+     * 4. With no full window there is no clear grid: the [compact] preview of the first apps in reading order.
+     *
+     * The result refers to [cells] by index.
      */
     fun grid(cells: List<Cell>, previewCount: Int): List<PlacedPreview> {
         if (cells.isEmpty() || previewCount <= 0) return emptyList()
+        val (winW, winH) = gridSize(previewCount)
         val minX = cells.minOf { it.x }; val minY = cells.minOf { it.y }
         val w = cells.maxOf { it.x } - minX + 1; val h = cells.maxOf { it.y } - minY + 1
+        if (w <= winW && h <= winH && cells.size <= previewCount) {
+            return place(cells.indices.toList(), cells, minX, minY, w, h)
+        }
+        val byCell = HashMap<Cell, Int>()
+        cells.forEachIndexed { i, c -> byCell.putIfAbsent(c, i) }
+        val origin = listOf(Cell(0, 0), Cell(1, 0))
+        class Window(val x0: Int, val y0: Int, val origins: Int, val dist: Double, val rank: Long)
+        var best: Window? = null
+        for (x0 in -winW + 1..1) for (y0 in -winH + 1..0) {
+            val inside = origin.count { it.x in x0 until x0 + winW && it.y in y0 until y0 + winH }
+            if (inside < minOf(2, winW)) continue // the window holds the whole origin pair, or the one cell a 1-wide window can
+            val wc = (0 until winW).flatMap { dx -> (0 until winH).map { dy -> Cell(x0 + dx, y0 + dy) } }
+            if (wc.any { it !in byCell }) continue
+            val dx = x0 + (winW - 1) / 2.0 - 0.5; val dy = y0 + (winH - 1) / 2.0
+            val cand = Window(x0, y0, inside, dx * dx + dy * dy, wc.sumOf { FolderLattice.rank(it).toLong() })
+            val b = best
+            val better = b == null || compareValuesBy(cand, b, { -it.origins }, { it.dist }, { it.rank }, { it.y0 }, { it.x0 }) < 0
+            if (better) best = cand
+        }
+        val win = best ?: return compact(cells, previewCount)
+        val chosen = (0 until winH).flatMap { dy -> (0 until winW).map { dx -> byCell.getValue(Cell(win.x0 + dx, win.y0 + dy)) } }
+        return place(chosen, cells, win.x0, win.y0, winW, winH)
+    }
+
+    /** [chosen] cells laid out at true positions inside their [w]×[h] box at ([minX],[minY]), on a g×g grid, centred. */
+    private fun place(chosen: List<Int>, cells: List<Cell>, minX: Int, minY: Int, w: Int, h: Int): List<PlacedPreview> {
         val g = maxOf(w, h)
-        if (g > GRID_MAX_SIDE || cells.size > previewCount) return compact(cells, previewCount)
         val size = (1f - GAP * (g + 1)) / g
         val step = size + GAP
-        return cells.mapIndexed { i, c ->
+        return chosen.map { i ->
+            val c = cells[i]
             PlacedPreview(i, PreviewItem(
                 cx = GAP + (c.x - minX + (g - w) / 2f) * step + size / 2,
                 cy = GAP + (c.y - minY + (g - h) / 2f) * step + size / 2,
@@ -103,8 +145,6 @@ object FolderPreview {
             ))
         }
     }
-
-    private const val GRID_MAX_SIDE = 3
 
     /** Preview positions for the first [count] apps (in the folder's ring order). */
     fun layout(style: FolderPreviewStyle, count: Int): List<PreviewItem> {

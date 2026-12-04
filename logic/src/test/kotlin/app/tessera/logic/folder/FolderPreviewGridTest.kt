@@ -86,4 +86,98 @@ class FolderPreviewGridTest {
         assertEquals(emptyList<PlacedPreview>(), FolderPreview.grid(emptyList(), 4))
         assertEquals(emptyList<PlacedPreview>(), FolderPreview.grid(listOf(Cell(0, 0)), 0))
     }
+
+    // ---- window rules ----
+
+    private fun lattice(width: Int, rows: List<List<Boolean>>, dx: Int = 0, dy: Int = 0): List<Cell> =
+        rows.flatMapIndexed { y, r -> r.mapIndexedNotNull { x, on -> if (on) Cell(x + dx, y + dy) else null } }
+
+    private fun shown(cells: List<Cell>, count: Int) = FolderPreview.grid(cells, count).map { cells[it.index] }.toSet()
+
+    @Test fun gridSizeFollowsPreviewCount() {
+        assertEquals(1 to 1, FolderPreview.gridSize(1))
+        assertEquals(2 to 1, FolderPreview.gridSize(2))
+        assertEquals(2 to 2, FolderPreview.gridSize(3))
+        assertEquals(2 to 2, FolderPreview.gridSize(4))
+        assertEquals(3 to 3, FolderPreview.gridSize(5))
+        assertEquals(3 to 3, FolderPreview.gridSize(9))
+    }
+
+    /** 4 columns, 15 apps: origin pair in row 1 at columns 2,3; an empty cell at the start of row 4. */
+    private val userFolder: List<Cell> = run {
+        val t = true; val f = false
+        lattice(4, listOf(
+            listOf(t, t, t, t),
+            listOf(t, t, t, t),
+            listOf(t, t, t, t),
+            listOf(f, t, t, t),
+        ), dx = -2, dy = 0)
+    }
+
+    @Test fun userCaseShowsTheOriginTwoByTwoBlock() {
+        assertEquals(15, userFolder.size)
+        val placed = FolderPreview.grid(userFolder, 4)
+        assertEquals(setOf(Cell(0, 0), Cell(1, 0), Cell(0, 1), Cell(1, 1)), placed.map { userFolder[it.index] }.toSet())
+        val s = sizeFor(2)
+        for (p in placed) {
+            assertEquals(s, p.item.size, eps)
+            val c = userFolder[p.index]
+            assertEquals(cxOf(c.x.toFloat(), 2), p.item.cx, eps)
+            assertEquals(cxOf(c.y.toFloat(), 2), p.item.cy, eps)
+        }
+    }
+
+    @Test fun windowWithAHoleFallsBack() {
+        val cells = userFolder - Cell(1, 1) // hole in the only 2x2 around the origin below; above is empty
+        val expected = FolderPreview.compact(cells, 4)
+        assertEquals(expected, FolderPreview.grid(cells, 4))
+    }
+
+    @Test fun threeByThreeWindowForNine() {
+        val cells = (-3..4).flatMap { x -> (-3..4).map { y -> Cell(x, y) } }
+        val got = shown(cells, 9)
+        assertEquals(9, got.size)
+        // centred on the origin: columns 0..2 or -1..1, rows -1..1 (rank decides between the two)
+        assertTrue(got.all { it.y in -1..1 })
+        val xs = got.map { it.x }.toSet()
+        assertTrue(xs == setOf(-1, 0, 1) || xs == setOf(0, 1, 2))
+        val placed = FolderPreview.grid(cells, 9)
+        assertEquals(sizeFor(3), placed[0].item.size, eps)
+    }
+
+    @Test fun twoByOneWindow() {
+        // a 2-app preview over a bigger folder: the origin pair itself, side by side, vertically centred
+        val placed = FolderPreview.grid(userFolder, 2)
+        assertEquals(setOf(Cell(0, 0), Cell(1, 0)), placed.map { userFolder[it.index] }.toSet())
+        assertTrue(placed.all { Math.abs(it.item.cy - 0.5f) < eps })
+        assertEquals(sizeFor(2), placed[0].item.size, eps)
+    }
+
+    @Test fun wholeFolderFitsAtTrueSpot() {
+        val cells = listOf(Cell(0, 0), Cell(1, 0), Cell(0, 1))
+        val placed = FolderPreview.grid(cells, 4)
+        assertEquals(3, placed.size)
+        assertEquals(cxOf(1f, 2), placed[1].item.cx, eps)
+        assertEquals(cxOf(1f, 2), placed[2].item.cy, eps)
+    }
+
+    @Test fun originNearLatticeEdge() {
+        // the folder only grows downwards and to the right of the origin pair (e.g. a bottom-left anchor
+        // gave room up/right only); nothing exists above row 0 or left of column 0
+        val cells = (0..4).flatMap { y -> (0..4).map { x -> Cell(x, y) } }
+        assertEquals(setOf(Cell(0, 0), Cell(1, 0), Cell(0, 1), Cell(1, 1)), shown(cells, 4))
+        assertEquals(setOf(Cell(0, 0), Cell(1, 0), Cell(2, 0), Cell(0, 1), Cell(1, 1), Cell(2, 1), Cell(0, 2), Cell(1, 2), Cell(2, 2)), shown(cells, 9))
+    }
+
+    @Test fun twoQualifyingWindowsPickLowestRankDeterministically() {
+        // full rows above and below the origin pair: both 2x2 windows qualify and are equally centred
+        val cells = (-1..2).flatMap { y -> (0..1).map { x -> Cell(x, y) } }.filter { it.y != 2 }
+        val a = shown(cells, 4)
+        val expectedRank = listOf(
+            setOf(Cell(0, -1), Cell(1, -1), Cell(0, 0), Cell(1, 0)),
+            setOf(Cell(0, 0), Cell(1, 0), Cell(0, 1), Cell(1, 1)),
+        ).minByOrNull { w -> w.sumOf { FolderLattice.rank(it) } }!!
+        assertEquals(expectedRank, a)
+        assertEquals(FolderPreview.grid(cells, 4), FolderPreview.grid(cells.reversed().let { it.reversed() }, 4))
+    }
 }

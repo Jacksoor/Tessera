@@ -1,0 +1,17 @@
+<p>Tessera ist eine Startbildschirm-App (Launcher), die alles dort lässt, wo du es hingelegt hast. Gebaut mit Material You, für Android 13 und neuer.</p>
+
+<ul>
+<li><b>Ein Raster überall:</b> Startseiten und App-Übersicht nutzen dasselbe Raster. Jede Startseite hat eigene Zeilen und Spalten, mit Live-Vorschau beim Ändern.</li>
+<li><b>Dock</b> auf allen Seiten, auch mit Ordnern.</li>
+<li><b>App-Übersicht mit Tabs:</b> Sortiere Apps in Tabs wie Spiele oder Arbeit. Neue Apps bekommen einen Punkt und einen Tab-Vorschlag. Die Suche sitzt unten, in Daumenreichweite. Zieh eine App aus der Übersicht, um sie auf eine Startseite zu legen.</li>
+<li><b>Versteckte Tabs:</b> Tabs, die nicht jeder sehen soll, bleiben versteckt, bis du über den ersten Tab hinausziehst. Auf Wunsch fragen sie nach Fingerabdruck oder Displaysperre.</li>
+<li><b>Ordner, die bleiben, wie sie sind:</b> Ein Ordner öffnet sich als kleines Pop-up über dem unscharfen Startbildschirm. Eine neue App verschiebt nie die vorhandenen.</li>
+<li><b>Widgets in jeder Größe:</b> Ändere die Größe von Widgets frei, egal welche Größe ihre App vorgibt.</li>
+<li><b>Designsymbole für jede App:</b> Symbole in Material-You-Farben, auch für Apps ohne einfarbiges Symbol, mit Editor für jedes Symbol. Eigene Symbole und Namen pro App.</li>
+<li><b>Aufgeräumter Look:</b> App-Namen und Ordnernamen lassen sich getrennt ausblenden.</li>
+<li><b>Import</b> deines Layouts aus Sicherungen von NeoLauncher oder Nova Launcher.</li>
+</ul>
+
+<p><b>Datenschutz:</b> Tessera hat keine Internetberechtigung und keine Analyse. Problemberichte bleiben auf deinem Smartphone; „Auf GitHub melden“ zeigt dir genau, was öffentlich wird, bevor es ein vorausgefülltes Issue in deinem Browser öffnet.</p>
+
+<p>Tessera muss alle installierten Apps sehen (QUERY_ALL_PACKAGES), weil ein Launcher jede App auflistet, die du öffnen kannst.</p>

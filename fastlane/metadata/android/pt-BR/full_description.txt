@@ -1,0 +1,17 @@
+<p>O Tessera é um app de tela inicial (launcher) que deixa as coisas onde você colocou. Feito com o Material You, para Android 13 e versões mais recentes.</p>
+
+<ul>
+<li><b>Uma grade em todo lugar:</b> as páginas iniciais e a gaveta de apps usam a mesma grade. Cada página inicial tem as próprias linhas e colunas, com uma prévia ao vivo enquanto você muda.</li>
+<li><b>Dock</b> em todas as páginas, com pastas também.</li>
+<li><b>Gaveta de apps com abas:</b> organize os apps em abas como Jogos ou Trabalho. Apps novos ganham um ponto e uma aba sugerida. A pesquisa fica embaixo, ao alcance do polegar. Arraste um app para fora da gaveta para colocá-lo em uma página inicial.</li>
+<li><b>Abas ocultas:</b> as abas que você não quer mostrar ficam ocultas até você puxar além da primeira aba. Se quiser, elas pedem sua impressão digital ou o bloqueio de tela.</li>
+<li><b>Pastas que ficam no lugar:</b> uma pasta abre como um pequeno pop-up sobre a tela inicial desfocada. Adicionar um app nunca move os que já estão lá.</li>
+<li><b>Widgets de qualquer tamanho:</b> redimensione widgets livremente, seja qual for o tamanho que o app pede.</li>
+<li><b>Ícones temáticos para todos os apps:</b> ícones coloridos com o Material You, também para apps sem ícone monocromático, com um editor para cada ícone. Ícones e nomes personalizados por app.</li>
+<li><b>Visual limpo:</b> oculte os nomes dos apps e das pastas separadamente.</li>
+<li><b>Importe</b> seu layout de backups do NeoLauncher ou do Nova Launcher.</li>
+</ul>
+
+<p><b>Privacidade:</b> o Tessera não tem permissão de acesso à internet nem coleta de dados de uso. Os relatórios de problemas ficam no seu smartphone; “Relatar no GitHub” mostra exatamente o que vai ficar público antes de abrir um issue preenchido no seu navegador.</p>
+
+<p>O Tessera precisa ver todos os apps instalados (QUERY_ALL_PACKAGES) porque um launcher lista todos os apps que você pode abrir.</p>

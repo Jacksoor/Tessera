@@ -1,0 +1,1 @@
+Tela inicial com pastas estáveis, abas de apps, abas ocultas e ícones temáticos

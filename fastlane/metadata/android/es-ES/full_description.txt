@@ -1,0 +1,17 @@
+<p>Tessera es una aplicación de pantalla de inicio (launcher) que deja las cosas donde las pones. Hecha con Material You, para Android 13 y versiones posteriores.</p>
+
+<ul>
+<li><b>Una sola cuadrícula:</b> las páginas de inicio y el cajón de aplicaciones comparten la misma cuadrícula. Cada página de inicio tiene sus propias filas y columnas, con vista previa en directo mientras las cambias.</li>
+<li><b>Dock</b> en todas las páginas, también con carpetas.</li>
+<li><b>Cajón de aplicaciones con pestañas:</b> ordena las aplicaciones en pestañas como Juegos o Trabajo. Las aplicaciones nuevas llevan un punto y una pestaña sugerida. La búsqueda está abajo, al alcance del pulgar. Arrastra una aplicación fuera del cajón para ponerla en una página de inicio.</li>
+<li><b>Pestañas ocultas:</b> las pestañas que no quieres mostrar siguen ocultas hasta que tiras más allá de la primera pestaña. Si quieres, piden tu huella o el bloqueo de pantalla.</li>
+<li><b>Carpetas que no se mueven:</b> una carpeta se abre como una pequeña ventana sobre la pantalla de inicio difuminada. Añadir una aplicación nunca mueve las que ya están.</li>
+<li><b>Widgets de cualquier tamaño:</b> cambia el tamaño de los widgets libremente, pida lo que pida su aplicación.</li>
+<li><b>Iconos temáticos para todas las aplicaciones:</b> iconos teñidos con Material You, también para aplicaciones sin icono monocromo, con un editor para cada icono. Iconos y nombres personalizados por aplicación.</li>
+<li><b>Aspecto limpio:</b> oculta por separado los nombres de las aplicaciones y de las carpetas.</li>
+<li><b>Importa</b> tu diseño desde copias de seguridad de NeoLauncher o Nova Launcher.</li>
+</ul>
+
+<p><b>Privacidad:</b> Tessera no tiene permiso de acceso a internet ni analíticas. Los informes de problemas se quedan en tu teléfono; «Informar en GitHub» te muestra exactamente qué será público antes de abrir una incidencia rellenada en tu navegador.</p>
+
+<p>Tessera necesita ver todas las aplicaciones instaladas (QUERY_ALL_PACKAGES) porque un launcher muestra todas las aplicaciones que puedes abrir.</p>

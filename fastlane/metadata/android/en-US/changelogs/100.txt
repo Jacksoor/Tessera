@@ -8,3 +8,4 @@ First public release.
 • Themed icons for every app, custom icons and names
 • Import from NeoLauncher and Nova Launcher
 • Report problems on GitHub with a preview of what becomes public
+• In 9 languages

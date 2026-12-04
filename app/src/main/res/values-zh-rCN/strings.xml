@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="action_back">返回</string>
+    <string name="percent">%1$d%%</string>
+
+    <!-- Settings -->
+    <string name="settings_group_look">外观和布局</string>
+    <string name="settings_home_title">主屏幕</string>
+    <string name="settings_home_summary">网格、标签、页面</string>
+    <string name="settings_dock_title">Dock 栏</string>
+    <string name="settings_dock_summary">列数、显示</string>
+    <string name="settings_drawer_title">应用抽屉</string>
+    <string name="settings_drawer_summary">网格、标签页、标签</string>
+    <string name="settings_folders_title">文件夹</string>
+    <string name="settings_folders_summary">标签和外观</string>
+    <string name="settings_icons_title">图标和主题</string>
+    <string name="settings_icons_summary">主题图标、Material You</string>
+    <string name="settings_group_features">功能</string>
+    <string name="settings_group_other">其他</string>
+    <string name="settings_default_home_title">默认主屏幕应用</string>
+    <string name="settings_default_home_summary">将 Tessera 设为启动器</string>
+    <string name="settings_about_title">关于</string>
+    <string name="settings_about_summary">版本、语言</string>
+    <string name="settings_group_labels">标签</string>
+    <string name="settings_hide_app_labels">隐藏应用名称</string>
+    <string name="settings_hide_app_labels_home_summary">在主屏幕上</string>
+    <string name="settings_hide_app_labels_drawer_summary">在应用抽屉中</string>
+    <string name="settings_hide_folder_labels">隐藏文件夹名称</string>
+    <string name="settings_hide_folder_labels_home_summary">在主屏幕和 Dock 栏中</string>
+    <string name="settings_hide_folder_labels_summary">文件夹图标下方的名称</string>
+    <string name="settings_group_default_grid">新页面的默认网格</string>
+    <string name="settings_columns">列数</string>
+    <string name="settings_rows">行数</string>
+    <string name="settings_home_grid_hint">每个页面都有自己的网格：长按空白处 → 页面上的网格按钮。</string>
+    <string name="settings_show_dock">显示 Dock 栏</string>
+    <string name="settings_show_dock_summary">固定在每个页面底部的一行</string>
+    <string name="settings_group_scrolling">滚动</string>
+    <string name="settings_continuous_scrolling">连续滚动</string>
+    <string name="settings_continuous_scrolling_on">带惯性的流畅列表</string>
+    <string name="settings_continuous_scrolling_off">分页：一次一屏</string>
+    <string name="settings_group_grid">网格</string>
+    <string name="settings_group_hidden_apps">隐藏的应用</string>
+    <string name="settings_hidden_app_summary">点按可重新显示在应用抽屉中</string>
+    <string name="settings_group_icons">图标</string>
+    <string name="settings_themed_icons">主题图标</string>
+    <string name="settings_themed_icons_summary">以 Material You 配色着色的单色图标</string>
+    <string name="settings_icon_size">图标大小</string>
+    <string name="settings_group_colors">颜色</string>
+    <string name="settings_material_you">Material You</string>
+    <string name="settings_material_you_summary">使用基于壁纸的动态配色</string>
+    <string name="about_app_dev_build">Tessera · 开发版</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_language_title">语言</string>
+    <string name="about_language_summary">在 Android 设置中选择 Tessera 的语言</string>
+
+    <!-- Folders -->
+    <string name="folder_menu_settings">文件夹设置</string>
+    <string name="folder_menu_tidy">整理（填补空位）</string>
+    <string name="folder_tidied_toast">文件夹已整理</string>
+    <string name="folder_menu_remove_app">从文件夹中移除</string>
+
+    <!-- Settings pages of features -->
+    <string name="feedback_settings_title">问题报告</string>
+    <string name="feedback_settings_summary">摇一摇报告、报告问题…、已保存的报告</string>
+    <string name="import_neo_title">从 NeoLauncher 导入</string>
+    <string name="import_nova_title">从 Nova Launcher 导入</string>
+    <string name="import_summary">主屏幕、Dock 栏、文件夹、抽屉标签页</string>
+    <string name="tab_visibility_title">标签页可见性</string>
+    <string name="tab_visibility_summary">标签页顺序、私密标签页、从“全部”中隐藏、显示所需的拉动距离</string>
+    <string name="sort_apps_title">将应用整理到标签页</string>
+    <string name="sort_apps_summary">为新应用和未分类应用提供建议</string>
+
+    <!-- Common actions -->
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">删除</string>
+    <string name="action_delete_all">全部删除</string>
+    <string name="action_delete_selected">删除所选项</string>
+    <string name="action_select_all">全选</string>
+    <plurals name="selected_count">
+        <item quantity="other">已选择 %1$d 项</item>
+    </plurals>
+
+    <!-- Feedback reports -->
+    <string name="feedback_crashed_last_time">Tessera 上次运行时崩溃了</string>
+    <string name="feedback_action_report">报告</string>
+    <string name="feedback_send_failed">无法发送：%1$s</string>
+    <string name="feedback_share_failed">无法分享：%1$s</string>
+    <string name="feedback_rendering">正在生成…</string>
+    <string name="feedback_share_as_image">以图片形式分享</string>
+    <string name="feedback_share_files">分享文件…</string>
+    <string name="feedback_select_unsent">选择未发送的</string>
+    <string name="feedback_send_to">发送到 %1$s</string>
+    <string name="feedback_send_again_to">再次发送到 %1$s</string>
+    <string name="feedback_sent_to">已发送到 %1$s ✓</string>
+    <string name="feedback_shake_title">摇一摇报告问题</string>
+    <string name="feedback_shake_summary">在 Tessera 打开时用力摇动手机即可打开报告界面</string>
+    <string name="feedback_report_issue">报告问题…</string>
+    <string name="feedback_info">报告会一直保存在这部手机上（Android/data/app.tessera.launcher/files/feedback），直到你分享它们。“在 GitHub 上报告”会先显示将要公开的内容，然后打开一个预先填好的 Issue。“以图片形式分享”会为每份报告发送一张图片，其中嵌入了完整报告。</string>
+    <string name="feedback_info_target">“发送到 %1$s”会将该图片发送到 %1$s。</string>
+    <string name="feedback_info_select">长按报告可选择多份。</string>
+    <string name="feedback_saved_reports">已保存的报告（%1$d）</string>
+    <string name="feedback_send_all_unsent">发送所有未发送的报告（%1$d）</string>
+    <string name="feedback_no_reports">还没有报告。</string>
+    <string name="feedback_no_note">（无备注）</string>
+    <string name="feedback_part_crash">崩溃</string>
+    <string name="feedback_part_screenshot">屏幕截图</string>
+    <string name="feedback_part_log">日志</string>
+    <string name="feedback_report_on_github">在 GitHub 上报告</string>
+    <string name="feedback_delete_one_title">要删除这份报告吗？</string>
+    <string name="feedback_delete_one_text">这份报告将从这部手机上删除。</string>
+    <plurals name="feedback_delete_title">
+        <item quantity="other">要删除 %1$d 份报告吗？</item>
+    </plurals>
+    <plurals name="feedback_delete_text">
+        <item quantity="other">%1$d 份已保存的报告将从这部手机上删除。</item>
+    </plurals>
+
+    <!-- Common actions 2 -->
+    <string name="action_close">关闭</string>
+    <string name="action_discard">舍弃</string>
+    <string name="action_save">保存</string>
+
+    <!-- Report screen -->
+    <string name="feedback_saved_snackbar">报告已保存（%1$s）· 设置 › 问题报告</string>
+    <string name="feedback_report_title">报告问题</string>
+    <string name="feedback_captured">记录于 %1$s · %2$s</string>
+    <string name="feedback_trigger_shake">摇一摇</string>
+    <string name="feedback_trigger_settings">设置 › 报告问题</string>
+    <string name="feedback_trigger_crash">上次运行时崩溃</string>
+    <string name="feedback_crash_attached">已附上崩溃信息（crash.txt）</string>
+    <string name="feedback_screenshot">屏幕截图</string>
+    <string name="feedback_no_screenshot">无屏幕截图。</string>
+    <string name="feedback_no_screenshot_sensitive">无屏幕截图：开始报告时有私密标签页处于解锁（可见）状态</string>
+    <string name="feedback_what_happened">发生了什么？</string>
+    <string name="feedback_include_log">附上日志</string>
+    <string name="feedback_include_log_summary">Tessera 自身进程的 Logcat</string>
+    <string name="feedback_report_privacy">仅保存在这部手机上。私密标签页中的应用和标签页名称会被略去，你的备注中也一样。“保存并在 GitHub 上报告”会先准确显示将要公开的内容。</string>
+    <string name="feedback_save_failed">无法保存：%1$s</string>
+    <string name="feedback_preparing">正在准备…</string>
+    <string name="feedback_saving">正在保存…</string>
+    <string name="feedback_save_and_send_to">保存并发送到 %1$s</string>
+    <string name="feedback_save_and_report_github">保存并在 GitHub 上报告</string>
+    <string name="feedback_share_chooser">分享问题报告</string>
+
+    <!-- Report on GitHub preview -->
+    <string name="github_public_notice">GitHub 上的 Issue 是公开的：任何人都能看到你发送的内容。下面就是将填入表单的全部内容。你仍可以在 GitHub 上修改，在那里点按 Submit 之前不会发送任何内容（需要 GitHub 帐号）。</string>
+    <string name="github_field_title">标题</string>
+    <string name="github_include_details">附上设置和最近的操作</string>
+    <string name="github_include_details_summary">有助于重现问题。可能包含你用过的应用名称。</string>
+    <string name="github_shortened">已缩短以放入链接。“复制完整报告”会复制全部内容，需要时可粘贴到 GitHub 上。</string>
+    <string name="github_not_sent">不会发送</string>
+    <string name="github_not_sent_screenshot">屏幕截图不包含在链接中。如有帮助，请将其分享到可以选择文件的位置（例如“文件”或云端硬盘），然后在 GitHub 上附加。请先查看一下：截图中可能出现应用名称。</string>
+    <string name="github_not_sent_with_log">屏幕截图和日志不包含在链接中。如有帮助，请将它们分享到可以选择文件的位置（例如“文件”或云端硬盘），然后在 GitHub 上附加。请先查看一下：其中可能出现应用名称。</string>
+    <string name="github_copy_full_report">复制完整报告</string>
+    <string name="github_no_browser">这部手机上没有可以打开网页链接的应用</string>
+    <string name="github_open">打开 GitHub</string>
+    <string name="github_field_empty">（空：可在 GitHub 上填写）</string>
+
+    <!-- Folder settings -->
+    <string name="folder_default_name">文件夹</string>
+    <string name="folder_settings_title">文件夹</string>
+    <string name="folder_settings_name">名称</string>
+    <string name="folder_settings_icon_preview">图标预览</string>
+    <string name="folder_preview_grid">网格</string>
+    <string name="folder_preview_stack">堆叠</string>
+    <string name="folder_preview_exact">原样</string>
+    <string name="folder_preview_exact_hint">原样布局：预览与打开的文件夹排列一致，包括空位。</string>
+    <string name="folder_settings_preview_count">预览中的应用数：%1$d</string>
+
+    <!-- Home pages -->
+    <string name="home_page_is_home">主页</string>
+    <string name="home_page_make_home">设为主页</string>
+
+    <!-- Drawer tab menu -->
+    <string name="action_rename">重命名</string>
+    <string name="tab_menu_move_left">左移</string>
+    <string name="tab_menu_move_right">右移</string>
+    <string name="tab_menu_make_visible">设为可见</string>
+    <string name="tab_menu_make_sensitive">设为私密</string>
+    <string name="tab_rename_title">重命名标签页</string>
+    <string name="tab_delete_title">要删除“%1$s”吗？</string>
+    <string name="tab_delete_text">此标签页将被移除。其中的应用仍会保留安装，并重新显示在“全部”中。</string>
+
+    <!-- Tab visibility -->
+    <string name="tab_visibility_prompt_title">打开“标签页可见性”</string>
+    <string name="tab_visibility_locked">隐藏的标签页受保护。解锁后才能更改。</string>
+    <string name="tab_visibility_intro">私密标签页在应用抽屉中处于隐藏状态，在抽屉关闭或屏幕关闭时会重新锁定。“在‘全部’中隐藏其应用”可让该标签页的应用不出现在“全部”页面中。</string>
+    <string name="tab_visibility_require_auth">显示时需要指纹或屏幕锁定</string>
+    <string name="tab_visibility_require_auth_summary">在隐藏的标签页显示之前，以及打开此页面或“隐藏的应用”之前询问。</string>
+    <string name="tab_visibility_side">隐藏标签页的位置</string>
+    <string name="tab_visibility_side_left">左侧</string>
+    <string name="tab_visibility_side_right">右侧</string>
+    <string name="tab_visibility_side_left_hint">位于“全部”之前。在第一个标签页或第一个主屏幕页面上向右拉即可显示。</string>
+    <string name="tab_visibility_side_right_hint">位于最后一个标签页之后。在最后一个标签页或最后一个主屏幕页面上向左拉即可显示。</string>
+    <string name="tab_visibility_no_tabs">还没有标签页。</string>
+    <string name="tab_visibility_order_hint">拖动 ≡（或长按标签页）可更改顺序。将“私密标签页”分组拖到标签页上方或下方，即可将其放在“全部”之前或最后一个标签页之后。</string>
+    <string name="tab_visibility_tabs_after_all">标签页（“全部”之后）</string>
+    <string name="tab_visibility_drag_group">将分组拖到标签页上方或下方</string>
+    <string name="tab_visibility_sensitive_group">私密标签页</string>
+    <string name="tab_visibility_group_before_all">在“全部”之前</string>
+    <string name="tab_visibility_group_after_last">在最后一个标签页之后</string>
+    <string name="tab_visibility_reveal_distance">显示所需的拉动距离</string>
+    <string name="tab_visibility_reveal_distance_summary">需要继续拉多远隐藏的标签页才会出现（短拉只会产生拉伸效果）。从屏幕边缘开始的拉动是系统返回手势，不计入。</string>
+    <string name="action_drag_to_reorder">拖动以重新排序</string>
+    <string name="tab_visibility_tab_sensitive">私密（显示前隐藏）</string>
+    <string name="tab_visibility_tab_hide_from_all">在“全部”中隐藏其应用</string>
+
+    <!-- Reveal lock -->
+    <string name="reveal_prompt_show_tabs">显示隐藏的标签页</string>
+    <string name="reveal_prompt_show_apps">显示隐藏的应用</string>
+    <string name="reveal_prompt_protect">保护隐藏的标签页</string>
+    <string name="reveal_prompt_unprotect">停止保护隐藏的标签页</string>
+    <string name="reveal_prompt_confirm">确认是你本人</string>
+    <string name="reveal_need_screen_lock">请先设置屏幕锁定（PIN 码、图案或密码）</string>
+    <string name="action_unlock">解锁</string>
+    <string name="reveal_hidden_apps_locked">与隐藏的标签页一样受保护</string>
+    <string name="reveal_tap_to_unlock">点按即可解锁</string>
+
+    <!-- Categories -->
+    <string name="category_games">游戏</string>
+    <string name="category_music">音乐</string>
+    <string name="category_video">视频</string>
+    <string name="category_photos">照片</string>
+    <string name="category_social">社交</string>
+    <string name="category_news">新闻</string>
+    <string name="category_travel">出行</string>
+    <string name="category_productivity">效率</string>
+    <string name="category_finance">财务</string>
+    <string name="category_shopping">购物</string>
+    <string name="category_health">健康</string>
+    <string name="category_utilities">工具</string>
+    <string name="category_accessibility">无障碍</string>
+
+    <!-- Sorting apps into tabs -->
+    <string name="menu_mark_seen">标记为已查看</string>
+    <string name="menu_move_to_tab">移至标签页…</string>
+    <string name="move_to_tab_title">将“%1$s”移至</string>
+    <string name="move_to_tab_suggested_new">建议 · 新标签页</string>
+    <string name="move_to_tab_suggested">建议</string>
+    <string name="move_to_tab_current">当前标签页</string>
+    <string name="move_to_tab_sensitive">私密标签页</string>
+    <string name="move_to_tab_new">新建标签页…</string>
+    <string name="move_to_tab_new_name">新标签页名称</string>
+    <string name="move_to_tab_remove">从标签页中移除</string>
+    <string name="move_to_tab_not_in_tab">不在任何标签页中</string>
+    <string name="action_create">创建</string>
+    <string name="action_skip">跳过</string>
+    <plurals name="sort_apps_count">
+        <item quantity="other">%1$d 个应用待整理</item>
+    </plurals>
+    <plurals name="sort_accept_suggestions">
+        <item quantity="other">接受 %1$d 条建议</item>
+    </plurals>
+    <string name="sort_all_sorted">所有应用都已整理好。🎉</string>
+    <string name="badge_new">新</string>
+    <string name="sort_new_tab_chip">+ %1$s</string>
+    <plurals name="new_apps_chip">
+        <item quantity="other">%1$d 个新应用 · 整理</item>
+    </plurals>
+
+    <!-- Import -->
+    <string name="grid_size">%1$d×%2$d</string>
+    <string name="import_error_open">无法打开文件</string>
+    <string name="import_error_not_neo">这不是 NeoLauncher 备份（未找到 lcbkp、启动器数据库或设置）</string>
+    <string name="import_error_not_nova">这不是 Nova Launcher 备份（未找到启动器数据库）</string>
+    <string name="import_neo_intro">从 NeoLauncher 备份（.zbk）导入主屏幕、Dock 栏、文件夹和抽屉标签页。请在 NeoLauncher 的 Settings → Backups 中勾选“Home screen”和“Settings”后创建备份。</string>
+    <string name="import_nova_intro">从 Nova Launcher 备份（.novabackup）导入主屏幕、Dock 栏、文件夹、抽屉标签页和隐藏的应用。请在 Nova Settings → Backup &amp; import settings → Backup 中创建备份。</string>
+    <string name="import_choose_file">选择备份文件</string>
+    <string name="import_reading">正在读取备份…</string>
+    <string name="import_importing">正在导入…</string>
+    <string name="import_finished">导入完成</string>
+    <string name="import_notes">说明</string>
+    <string name="import_backup_of">%1$s 备份</string>
+    <string name="import_pages_with_grid">%1$s（%2$s）</string>
+    <string name="import_dock_count">Dock 栏：%1$d</string>
+    <plurals name="import_pages">
+        <item quantity="other">%1$d 个页面</item>
+    </plurals>
+    <plurals name="import_items">
+        <item quantity="other">%1$d 个项目</item>
+    </plurals>
+    <plurals name="import_folders">
+        <item quantity="other">%1$d 个文件夹</item>
+    </plurals>
+    <plurals name="import_tabs">
+        <item quantity="other">%1$d 个标签页</item>
+    </plurals>
+    <plurals name="import_apps">
+        <item quantity="other">%1$d 个应用</item>
+    </plurals>
+    <plurals name="import_hidden_apps">
+        <item quantity="other">%1$d 个隐藏的应用</item>
+    </plurals>
+    <plurals name="import_custom_labels">
+        <item quantity="other">%1$d 个自定义名称</item>
+    </plurals>
+    <plurals name="import_missing_apps">
+        <item quantity="other">%1$d 个应用未在此设备上安装，将被跳过</item>
+    </plurals>
+    <string name="import_no_settings_nova">备份中没有设置：将根据布局推测网格大小。</string>
+    <string name="import_no_settings_neo">备份中没有设置：无法导入抽屉标签页、隐藏的应用和网格大小。</string>
+    <string name="import_no_database">备份中没有主屏幕数据库。</string>
+    <string name="import_option_replace">替换主屏幕和 Dock 栏</string>
+    <string name="import_option_replace_summary">当前布局将被删除</string>
+    <string name="import_option_tabs">导入抽屉标签页</string>
+    <string name="import_option_labels">自定义应用名称</string>
+    <string name="import_option_settings">标签显示、抽屉列数、Dock 栏大小</string>
+    <string name="import_tab_none_installed">均未安装</string>
+    <plurals name="import_tab_not_installed">
+        <item quantity="other">%1$d 个未安装</item>
+    </plurals>
+    <string name="import_tab_hidden_from_all">已从“全部”中隐藏</string>
+    <plurals name="import_conflicts">
+        <item quantity="other">%1$d 个应用位于多个标签页中。Tessera 会将每个应用只保留在一个标签页中：按 %2$s 的顺序，保留在第一个选中的标签页中。</item>
+    </plurals>
+    <string name="import_show_list">显示列表</string>
+    <string name="import_hide_list">隐藏列表</string>
+    <string name="import_conflict_row">%1$s：%2$s（不在 %3$s 中）</string>
+    <string name="import_not_installed">未安装：%1$s</string>
+    <plurals name="import_show_skipped">
+        <item quantity="other">显示 %1$d 个跳过的项目</item>
+    </plurals>
+    <string name="import_hide_skipped">隐藏跳过的项目</string>
+    <string name="import_action">导入</string>
+
+    <!-- Import notes -->
+    <string name="import_note_folder_item_skipped">文件夹 %1$s：已跳过不支持的项目</string>
+    <string name="import_note_folder_empty">匹配应用后，文件夹“%1$s”为空</string>
+    <string name="import_note_widget_not_installed">已跳过微件 %1$s：应用未安装</string>
+    <string name="import_note_widget_rebind">微件 %1$s 需要重新添加（点按即可绑定）</string>
+    <string name="import_note_legacy_shortcut">已跳过旧版快捷方式“%1$s”</string>
+    <string name="import_note_page_skipped">第 %1$d 页：已跳过，其中的项目均未安装</string>
+    <string name="import_note_pin_failed">无法固定 %1$s 的快捷方式（Tessera 是默认主屏幕应用吗？）</string>
+    <plurals name="import_note_unknown_container">
+        <item quantity="other">未知容器 %2$d 中有 %1$d 个项目</item>
+    </plurals>
+    <string name="import_note_app_without_component">没有组件的应用：%1$s</string>
+    <string name="import_note_shortcut_without_id">快捷方式 %1$s：没有 ID</string>
+    <string name="import_note_nested_folder">嵌套文件夹 %1$s</string>
+    <string name="import_note_empty_folder">空文件夹 %1$s</string>
+    <string name="import_note_widget_without_provider">没有提供方的微件</string>
+    <string name="import_note_app_pair">应用组合 %1$s</string>
+    <string name="import_note_unsupported_item">不支持的项目类型 %1$d（%2$s）</string>
+    <string name="import_note_widget_in_dock">Dock 栏中的微件</string>
+    <plurals name="import_note_other_containers">
+        <item quantity="other">其他容器中有 %1$d 个项目</item>
+    </plurals>
+    <string name="import_note_unreadable_groups">无法读取抽屉分组</string>
+    <string name="import_note_launcher_action">启动器操作 %1$s</string>
+    <string name="import_note_no_room">页面上没有空间放置 %1$s</string>
+    <plurals name="import_note_moved_to_whole_cell">
+        <item quantity="other">%1$d 个位于半格（子网格）或重叠的项目已移到最近的整格</item>
+    </plurals>
+    <string name="import_note_grid_enlarged">网格已扩大到 %1$s 以容纳所有项目（备份网格为 %2$s）</string>
+    <plurals name="import_note_further_dock_pages">
+        <item quantity="other">Dock 栏其他页面上有 %1$d 个项目</item>
+    </plurals>
+    <plurals name="import_note_groups_without_row">
+        <item quantity="other">%1$d 个分组没有 drawer_groups 记录</item>
+    </plurals>
+
+    <!-- Common actions 3 -->
+    <string name="action_remove">移除</string>
+    <string name="action_done">完成</string>
+    <string name="action_apply">应用</string>
+    <string name="action_reset">重置</string>
+    <string name="action_add">添加</string>
+    <string name="action_clear">清除</string>
+
+    <!-- App and item menus, drop zones -->
+    <string name="menu_app_info">应用信息</string>
+    <string name="menu_uninstall">卸载</string>
+    <string name="menu_add_to_home">添加到主屏幕</string>
+    <string name="menu_edit">编辑</string>
+    <string name="menu_hide">隐藏</string>
+    <string name="menu_widget_resize">调整大小和位置</string>
+    <string name="menu_widget_settings">微件设置</string>
+    <string name="menu_remove_folder">移除文件夹</string>
+    <string name="remove_folder_title">要移除文件夹吗？</string>
+    <plurals name="remove_folder_text">
+        <item quantity="other">该文件夹及其中的 %1$d 个应用快捷方式将从主屏幕上移除。应用仍会保留安装。</item>
+    </plurals>
+    <string name="toast_shortcut_unavailable">此快捷方式已不可用</string>
+    <string name="toast_cannot_uninstall">无法卸载此应用</string>
+    <string name="toast_no_room_here">这里没有空间</string>
+    <string name="toast_no_room_on_page">此页面上没有空间</string>
+    <string name="toast_widget_not_reconfigurable">无法重新配置此微件</string>
+    <string name="toast_added_new_page">已添加到新页面</string>
+    <string name="toast_added_to_home">已添加到主屏幕</string>
+
+    <!-- App drawer -->
+    <string name="tab_all">全部</string>
+    <string name="drawer_search_hint">搜索应用</string>
+
+    <!-- Home screen edit mode -->
+    <string name="home_new_page">新页面</string>
+    <string name="home_page_grid">网格</string>
+    <string name="home_delete_page">删除页面</string>
+    <string name="home_add_page">添加页面</string>
+    <string name="home_toolbar_widgets">微件</string>
+    <string name="home_toolbar_wallpaper">壁纸</string>
+    <string name="home_toolbar_settings">设置</string>
+
+    <!-- Edit app and page grid dialogs -->
+    <string name="toast_image_unreadable">无法读取该图片</string>
+    <string name="edit_app_title">编辑应用</string>
+    <string name="edit_app_adjust_theming_custom">调整主题 · 自定义</string>
+    <string name="edit_app_choose_icon">选择图标</string>
+    <string name="edit_app_reset_icon">重置图标</string>
+    <string name="edit_app_label">名称</string>
+    <string name="page_grid_title">页面网格</string>
+    <plurals name="page_grid_misfits">
+        <item quantity="other">%1$d 个项目将被移到空闲的格子</item>
+    </plurals>
+    <string name="page_grid_columns">列数：%1$d</string>
+    <string name="page_grid_rows">行数：%1$d</string>
+    <string name="widget_padding">内边距：%1$d dp</string>
+    <string name="widget_scale">缩放：%1$d%%</string>
+
+    <!-- Icon theming editor -->
+    <string name="theme_editor_title">调整主题</string>
+    <string name="theme_editor_auto">自动</string>
+    <string name="theme_editor_custom">自定义</string>
+    <string name="theme_editor_original">原图标</string>
+    <string name="theme_editor_themed">主题图标</string>
+    <string name="theme_editor_source">来源</string>
+    <string name="theme_editor_source_glyph">应用图形</string>
+    <string name="theme_editor_source_foreground">前景</string>
+    <string name="theme_editor_source_full">完整图标</string>
+    <string name="theme_editor_glyph_from">图形提取依据</string>
+    <string name="theme_editor_brightness">亮度</string>
+    <string name="theme_editor_shape">形状</string>
+    <string name="theme_editor_tones">色调</string>
+    <plurals name="theme_editor_tones_n">
+        <item quantity="other">%1$d 种色调</item>
+    </plurals>
+    <string name="theme_editor_invert">反色</string>
+    <string name="theme_editor_remove_background">移除背景</string>
+    <string name="theme_editor_threshold">阈值</string>
+    <string name="theme_editor_soft_edges">柔化边缘</string>
+    <string name="theme_editor_contrast">对比度</string>
+    <string name="theme_editor_size">大小</string>
+
+    <!-- Icons settings -->
+    <string name="icon_preview_themed">每个图标都已应用主题，并经过调整以接近原图标。点按图标即可调整。</string>
+    <string name="icon_preview_off">主题图标已关闭。</string>
+    <plurals name="icon_preview_bias">
+        <item quantity="other">自动主题会参考你调整过的 %1$d 个图标</item>
+    </plurals>
+    <string name="icon_preview_custom">自定义</string>
+    <string name="custom_icons_title">自定义图标</string>
+    <string name="custom_icons_count">自定义图标：%1$d</string>
+    <string name="custom_icons_how">长按应用 › 编辑 › 选择图标</string>
+    <plurals name="custom_icons_broken">
+        <item quantity="other">%1$d 个无法读取 · 点按即可查看和重置</item>
+    </plurals>
+    <string name="custom_icons_tap">点按即可查看和重置</string>
+    <string name="custom_icons_unreadable">无法读取图片 · 显示普通图标</string>
+    <string name="custom_icons_not_installed">应用未安装</string>
+    <string name="custom_icons_gone_one">一个自定义图标的图片已丢失 · 请查看“设置 › 图标和主题”</string>
+    <plurals name="custom_icons_gone">
+        <item quantity="other">%1$d 个自定义图标的图片已丢失 · 请查看“设置 › 图标和主题”</item>
+    </plurals>
+
+    <!-- Widgets and pinning -->
+    <string name="widget_unavailable">微件不可用</string>
+    <string name="widget_default_name">微件</string>
+    <string name="widget_tap_to_add">点按即可添加</string>
+    <string name="widget_not_installed">未安装</string>
+    <string name="pin_add_to_home">添加到主屏幕</string>
+    <string name="pin_add_widget">添加微件</string>
+
+    <!-- Activity labels -->
+    <string name="settings_activity_label">Tessera 设置</string>
+</resources>

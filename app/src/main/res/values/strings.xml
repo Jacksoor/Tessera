@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Tessera</string>
 
@@ -431,14 +432,14 @@
         <item quantity="other">%1$d items in other containers</item>
     </plurals>
     <string name="import_note_unreadable_groups">Unreadable drawer groups</string>
-    <!-- A launcher action is a launcher\'s own shortcut, e.g. "open drawer". -->
+    <!-- A launcher action is a launcher's own shortcut, e.g. "open drawer". -->
     <string name="import_note_launcher_action">Launcher action %1$s</string>
     <string name="import_note_no_room">No room on page for %1$s</string>
     <plurals name="import_note_moved_to_whole_cell">
         <item quantity="one">%1$d item on half cells (sub-grid) or overlapping moved to the nearest whole cell</item>
         <item quantity="other">%1$d items on half cells (sub-grid) or overlapping moved to the nearest whole cell</item>
     </plurals>
-    <!-- %1$s: new grid size, %2$s: the backup\'s grid size (or ?). -->
+    <!-- %1$s: new grid size, %2$s: the backup's grid size (or ?). -->
     <string name="import_note_grid_enlarged">Grid enlarged to %1$s to fit every item (backup grid %2$s)</string>
     <plurals name="import_note_further_dock_pages">
         <item quantity="one">%1$d item on further dock pages</item>
@@ -482,14 +483,14 @@
     <string name="toast_added_to_home">Added to home screen</string>
 
     <!-- App drawer -->
-    <!-- The drawer\'s built-in tab with every app. Keep short. -->
+    <!-- The drawer's built-in tab with every app. Keep short. -->
     <string name="tab_all">All</string>
     <string name="drawer_search_hint">Search apps</string>
 
     <!-- Home screen edit mode -->
     <!-- Label on a page that was just added. -->
     <string name="home_new_page">New page</string>
-    <!-- Button: change this page\'s grid. -->
+    <!-- Button: change this page's grid. -->
     <string name="home_page_grid">Grid</string>
     <string name="home_delete_page">Delete page</string>
     <string name="home_add_page">Add page</string>
@@ -504,7 +505,7 @@
     <string name="edit_app_adjust_theming_custom">Adjust theming · Custom</string>
     <string name="edit_app_choose_icon">Choose icon</string>
     <string name="edit_app_reset_icon">Reset icon</string>
-    <!-- The app\'s name as shown under its icon. -->
+    <!-- The app's name as shown under its icon. -->
     <string name="edit_app_label">Label</string>
     <string name="page_grid_title">Page grid</string>
     <plurals name="page_grid_misfits">

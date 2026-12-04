@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="action_back">Atrás</string>
+    <string name="percent">%1$d %%</string>
+
+    <!-- Settings -->
+    <string name="settings_group_look">Aspecto y diseño</string>
+    <string name="settings_home_title">Pantalla de inicio</string>
+    <string name="settings_home_summary">Cuadrícula, nombres, páginas</string>
+    <string name="settings_dock_title">Dock</string>
+    <string name="settings_dock_summary">Columnas, visibilidad</string>
+    <string name="settings_drawer_title">Cajón de aplicaciones</string>
+    <string name="settings_drawer_summary">Cuadrícula, pestañas, nombres</string>
+    <string name="settings_folders_title">Carpetas</string>
+    <string name="settings_folders_summary">Nombres y aspecto</string>
+    <string name="settings_icons_title">Iconos y tema</string>
+    <string name="settings_icons_summary">Iconos temáticos, Material You</string>
+    <string name="settings_group_features">Funciones</string>
+    <string name="settings_group_other">Otros</string>
+    <string name="settings_default_home_title">Aplicación de inicio predeterminada</string>
+    <string name="settings_default_home_summary">Usar Tessera como launcher</string>
+    <string name="settings_about_title">Información</string>
+    <string name="settings_about_summary">Versión, idioma</string>
+    <string name="settings_group_labels">Nombres</string>
+    <string name="settings_hide_app_labels">Ocultar nombres de aplicaciones</string>
+    <string name="settings_hide_app_labels_home_summary">En las pantallas de inicio</string>
+    <string name="settings_hide_app_labels_drawer_summary">En el cajón de aplicaciones</string>
+    <string name="settings_hide_folder_labels">Ocultar nombres de carpetas</string>
+    <string name="settings_hide_folder_labels_home_summary">En las pantallas de inicio y el dock</string>
+    <string name="settings_hide_folder_labels_summary">Nombres bajo los iconos de carpeta</string>
+    <string name="settings_group_default_grid">Cuadrícula para páginas nuevas</string>
+    <string name="settings_columns">Columnas</string>
+    <string name="settings_rows">Filas</string>
+    <string name="settings_home_grid_hint">Cada página tiene su propia cuadrícula: mantén pulsado un espacio vacío → botón de cuadrícula de la página.</string>
+    <string name="settings_show_dock">Mostrar dock</string>
+    <string name="settings_show_dock_summary">Fila fija en la parte inferior de cada página</string>
+    <string name="settings_group_scrolling">Desplazamiento</string>
+    <string name="settings_continuous_scrolling">Desplazamiento continuo</string>
+    <string name="settings_continuous_scrolling_on">Lista fluida con inercia</string>
+    <string name="settings_continuous_scrolling_off">Por páginas: una pantalla cada vez</string>
+    <string name="settings_group_grid">Cuadrícula</string>
+    <string name="settings_group_hidden_apps">Aplicaciones ocultas</string>
+    <string name="settings_hidden_app_summary">Toca para volver a mostrarla en el cajón</string>
+    <string name="settings_group_icons">Iconos</string>
+    <string name="settings_themed_icons">Iconos temáticos</string>
+    <string name="settings_themed_icons_summary">Iconos monocromos teñidos con Material You</string>
+    <string name="settings_icon_size">Tamaño de los iconos</string>
+    <string name="settings_group_colors">Colores</string>
+    <string name="settings_material_you">Material You</string>
+    <string name="settings_material_you_summary">Usar colores dinámicos basados en el fondo de pantalla</string>
+    <string name="about_app_dev_build">Tessera · Versión de desarrollo</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_language_title">Idioma</string>
+    <string name="about_language_summary">Elige el idioma de Tessera en los ajustes de Android</string>
+
+    <!-- Folders -->
+    <string name="folder_menu_settings">Ajustes de la carpeta</string>
+    <string name="folder_menu_tidy">Ordenar (cerrar huecos)</string>
+    <string name="folder_tidied_toast">Carpeta ordenada</string>
+    <string name="folder_menu_remove_app">Quitar de la carpeta</string>
+
+    <!-- Settings pages of features -->
+    <string name="feedback_settings_title">Informes de problemas</string>
+    <string name="feedback_settings_summary">Agitar para informar, Informar de un problema…, informes guardados</string>
+    <string name="import_neo_title">Importar de NeoLauncher</string>
+    <string name="import_nova_title">Importar de Nova Launcher</string>
+    <string name="import_summary">Pantallas de inicio, dock, carpetas, pestañas</string>
+    <string name="tab_visibility_title">Visibilidad de pestañas</string>
+    <string name="tab_visibility_summary">Orden de pestañas, pestañas privadas, ocultar de «Todas», distancia para mostrar</string>
+    <string name="sort_apps_title">Ordenar aplicaciones en pestañas</string>
+    <string name="sort_apps_summary">Sugerencias para aplicaciones nuevas y sin clasificar</string>
+
+    <!-- Common actions -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_delete_all">Eliminar todo</string>
+    <string name="action_delete_selected">Eliminar selección</string>
+    <string name="action_select_all">Seleccionar todo</string>
+    <plurals name="selected_count">
+        <item quantity="one">%1$d seleccionado</item>
+        <item quantity="many">%1$d seleccionados</item>
+        <item quantity="other">%1$d seleccionados</item>
+    </plurals>
+
+    <!-- Feedback reports -->
+    <string name="feedback_crashed_last_time">Tessera se cerró inesperadamente la última vez</string>
+    <string name="feedback_action_report">Informar</string>
+    <string name="feedback_send_failed">No se ha podido enviar: %1$s</string>
+    <string name="feedback_share_failed">No se ha podido compartir: %1$s</string>
+    <string name="feedback_rendering">Generando…</string>
+    <string name="feedback_share_as_image">Compartir como imagen</string>
+    <string name="feedback_share_files">Compartir archivos…</string>
+    <string name="feedback_select_unsent">Seleccionar no enviados</string>
+    <string name="feedback_send_to">Enviar a %1$s</string>
+    <string name="feedback_send_again_to">Volver a enviar a %1$s</string>
+    <string name="feedback_sent_to">Enviado a %1$s ✓</string>
+    <string name="feedback_shake_title">Agitar para informar</string>
+    <string name="feedback_shake_summary">Agita el teléfono con fuerza con Tessera abierto para abrir la pantalla de informe</string>
+    <string name="feedback_report_issue">Informar de un problema…</string>
+    <string name="feedback_info">Los informes se quedan en este teléfono (Android/data/app.tessera.launcher/files/feedback) hasta que los compartas. «Informar en GitHub» muestra qué será público y después abre una incidencia rellenada. «Compartir como imagen» envía una imagen por informe con el informe completo incrustado.</string>
+    <string name="feedback_info_target">«Enviar a %1$s» envía esa imagen a %1$s.</string>
+    <string name="feedback_info_select">Mantén pulsado un informe para seleccionar varios.</string>
+    <string name="feedback_saved_reports">Informes guardados (%1$d)</string>
+    <string name="feedback_send_all_unsent">Enviar todos los no enviados (%1$d)</string>
+    <string name="feedback_no_reports">Aún no hay informes.</string>
+    <string name="feedback_no_note">(sin nota)</string>
+    <string name="feedback_part_crash">cierre</string>
+    <string name="feedback_part_screenshot">captura</string>
+    <string name="feedback_part_log">registro</string>
+    <string name="feedback_report_on_github">Informar en GitHub</string>
+    <string name="feedback_delete_one_title">¿Eliminar este informe?</string>
+    <string name="feedback_delete_one_text">El informe se eliminará de este teléfono.</string>
+    <plurals name="feedback_delete_title">
+        <item quantity="one">¿Eliminar %1$d informe?</item>
+        <item quantity="many">¿Eliminar %1$d informes?</item>
+        <item quantity="other">¿Eliminar %1$d informes?</item>
+    </plurals>
+    <plurals name="feedback_delete_text">
+        <item quantity="one">Se eliminará %1$d informe guardado de este teléfono.</item>
+        <item quantity="many">Se eliminarán %1$d informes guardados de este teléfono.</item>
+        <item quantity="other">Se eliminarán %1$d informes guardados de este teléfono.</item>
+    </plurals>
+
+    <!-- Common actions 2 -->
+    <string name="action_close">Cerrar</string>
+    <string name="action_discard">Descartar</string>
+    <string name="action_save">Guardar</string>
+
+    <!-- Report screen -->
+    <string name="feedback_saved_snackbar">Informe guardado (%1$s) · Ajustes › Informes de problemas</string>
+    <string name="feedback_report_title">Informar de un problema</string>
+    <string name="feedback_captured">Capturado a las %1$s · %2$s</string>
+    <string name="feedback_trigger_shake">agitar</string>
+    <string name="feedback_trigger_settings">Ajustes › Informar de un problema</string>
+    <string name="feedback_trigger_crash">cierre en la ejecución anterior</string>
+    <string name="feedback_crash_attached">Cierre adjunto (crash.txt)</string>
+    <string name="feedback_screenshot">Captura de pantalla</string>
+    <string name="feedback_no_screenshot">Sin captura de pantalla.</string>
+    <string name="feedback_no_screenshot_sensitive">Sin captura de pantalla: había una pestaña privada desbloqueada (visible) al empezar el informe</string>
+    <string name="feedback_what_happened">¿Qué ha pasado?</string>
+    <string name="feedback_include_log">Incluir registro</string>
+    <string name="feedback_include_log_summary">Logcat del proceso de Tessera</string>
+    <string name="feedback_report_privacy">Solo se guarda en este teléfono. Los nombres de aplicaciones y pestañas de las pestañas privadas se omiten, también en tu nota. «Guardar e informar en GitHub» te muestra antes exactamente qué será público.</string>
+    <string name="feedback_save_failed">No se ha podido guardar: %1$s</string>
+    <string name="feedback_preparing">Preparando…</string>
+    <string name="feedback_saving">Guardando…</string>
+    <string name="feedback_save_and_send_to">Guardar y enviar a %1$s</string>
+    <string name="feedback_save_and_report_github">Guardar e informar en GitHub</string>
+    <string name="feedback_share_chooser">Compartir informe de problema</string>
+
+    <!-- Report on GitHub preview -->
+    <string name="github_public_notice">Las incidencias de GitHub son públicas: cualquiera puede leer lo que envíes. Abajo está exactamente lo que se rellenará en el formulario. Aún puedes cambiarlo en GitHub y no se envía nada hasta que pulses Submit allí (necesitas una cuenta de GitHub).</string>
+    <string name="github_field_title">Título</string>
+    <string name="github_include_details">Incluir ajustes y acciones recientes</string>
+    <string name="github_include_details_summary">Ayuda a reproducir el problema. Puede contener nombres de aplicaciones que has usado.</string>
+    <string name="github_shortened">Acortado para que quepa en un enlace. «Copiar informe completo» lo copia todo para que puedas pegarlo en GitHub si sirve de ayuda.</string>
+    <string name="github_not_sent">No se envía</string>
+    <string name="github_not_sent_screenshot">La captura de pantalla no forma parte del enlace. Si ayuda, compártela en un lugar desde el que puedas elegir archivos (por ejemplo, Archivos o Drive) y adjúntala en GitHub. Revísala antes: puede mostrar nombres de aplicaciones.</string>
+    <string name="github_not_sent_with_log">La captura de pantalla y el registro no forman parte del enlace. Si ayudan, compártelos en un lugar desde el que puedas elegir archivos (por ejemplo, Archivos o Drive) y adjúntalos en GitHub. Revísalos antes: pueden mostrar nombres de aplicaciones.</string>
+    <string name="github_copy_full_report">Copiar informe completo</string>
+    <string name="github_no_browser">Ninguna aplicación de este teléfono puede abrir enlaces web</string>
+    <string name="github_open">Abrir GitHub</string>
+    <string name="github_field_empty">(vacío: puedes rellenarlo en GitHub)</string>
+
+    <!-- Folder settings -->
+    <string name="folder_default_name">Carpeta</string>
+    <string name="folder_settings_title">Carpeta</string>
+    <string name="folder_settings_name">Nombre</string>
+    <string name="folder_settings_icon_preview">Vista previa del icono</string>
+    <string name="folder_preview_grid">Cuadrícula</string>
+    <string name="folder_preview_stack">Pila</string>
+    <string name="folder_preview_exact">Exacta</string>
+    <string name="folder_preview_exact_hint">Disposición exacta: la vista previa refleja la disposición de la carpeta abierta, huecos incluidos.</string>
+    <string name="folder_settings_preview_count">Aplicaciones en la vista previa: %1$d</string>
+
+    <!-- Home pages -->
+    <string name="home_page_is_home">Página principal</string>
+    <string name="home_page_make_home">Convertir en página principal</string>
+
+    <!-- Drawer tab menu -->
+    <string name="action_rename">Cambiar nombre</string>
+    <string name="tab_menu_move_left">Mover a la izquierda</string>
+    <string name="tab_menu_move_right">Mover a la derecha</string>
+    <string name="tab_menu_make_visible">Hacer visible</string>
+    <string name="tab_menu_make_sensitive">Hacer privada</string>
+    <string name="tab_rename_title">Cambiar nombre de la pestaña</string>
+    <string name="tab_delete_title">¿Eliminar «%1$s»?</string>
+    <string name="tab_delete_text">Se quitará la pestaña. Sus aplicaciones siguen instaladas y vuelven a aparecer en «Todas».</string>
+
+    <!-- Tab visibility -->
+    <string name="tab_visibility_prompt_title">Abrir Visibilidad de pestañas</string>
+    <string name="tab_visibility_locked">Las pestañas ocultas están protegidas. Desbloquea para cambiarlas.</string>
+    <string name="tab_visibility_intro">Las pestañas privadas están ocultas en el cajón y se vuelven a bloquear cuando el cajón se cierra o la pantalla se apaga. «Ocultar sus aplicaciones de “Todas”» deja las aplicaciones de una pestaña fuera de la página «Todas».</string>
+    <string name="tab_visibility_require_auth">Pedir huella o bloqueo de pantalla para mostrar</string>
+    <string name="tab_visibility_require_auth_summary">Pregunta antes de que aparezcan las pestañas ocultas y antes de abrir esta página o «Aplicaciones ocultas».</string>
+    <string name="tab_visibility_side">Lado de las pestañas ocultas</string>
+    <string name="tab_visibility_side_left">Izquierda</string>
+    <string name="tab_visibility_side_right">Derecha</string>
+    <string name="tab_visibility_side_left_hint">Antes de «Todas». Muéstralas tirando hacia la derecha en la primera pestaña o en la primera página de inicio.</string>
+    <string name="tab_visibility_side_right_hint">Después de la última pestaña. Muéstralas tirando hacia la izquierda en la última pestaña o en la última página de inicio.</string>
+    <string name="tab_visibility_no_tabs">Aún no hay pestañas.</string>
+    <string name="tab_visibility_order_hint">Arrastra ≡ (o mantén pulsada una pestaña) para cambiar el orden. Arrastra el grupo «Pestañas privadas» por encima o por debajo de las pestañas para ponerlo antes de «Todas» o después de la última pestaña.</string>
+    <string name="tab_visibility_tabs_after_all">Pestañas (después de «Todas»)</string>
+    <string name="tab_visibility_drag_group">Arrastra el grupo por encima o por debajo de las pestañas</string>
+    <string name="tab_visibility_sensitive_group">Pestañas privadas</string>
+    <string name="tab_visibility_group_before_all">antes de «Todas»</string>
+    <string name="tab_visibility_group_after_last">tras la última pestaña</string>
+    <string name="tab_visibility_reveal_distance">Distancia para mostrar</string>
+    <string name="tab_visibility_reveal_distance_summary">Cuánto hay que seguir tirando para que aparezcan las pestañas ocultas (un tirón corto solo estira). Los gestos que empiezan en el borde de la pantalla son el gesto Atrás del sistema y nunca cuentan.</string>
+    <string name="action_drag_to_reorder">Arrastrar para reordenar</string>
+    <string name="tab_visibility_tab_sensitive">Privada (oculta hasta mostrarla)</string>
+    <string name="tab_visibility_tab_hide_from_all">Ocultar sus aplicaciones de «Todas»</string>
+
+    <!-- Reveal lock -->
+    <string name="reveal_prompt_show_tabs">Mostrar pestañas ocultas</string>
+    <string name="reveal_prompt_show_apps">Mostrar aplicaciones ocultas</string>
+    <string name="reveal_prompt_protect">Proteger pestañas ocultas</string>
+    <string name="reveal_prompt_unprotect">Dejar de proteger pestañas ocultas</string>
+    <string name="reveal_prompt_confirm">Confirma que eres tú</string>
+    <string name="reveal_need_screen_lock">Primero configura un bloqueo de pantalla (PIN, patrón o contraseña)</string>
+    <string name="action_unlock">Desbloquear</string>
+    <string name="reveal_hidden_apps_locked">Protegidas como las pestañas ocultas</string>
+    <string name="reveal_tap_to_unlock">Toca para desbloquear</string>
+
+    <!-- Categories -->
+    <string name="category_games">Juegos</string>
+    <string name="category_music">Música</string>
+    <string name="category_video">Vídeo</string>
+    <string name="category_photos">Fotos</string>
+    <string name="category_social">Redes sociales</string>
+    <string name="category_news">Noticias</string>
+    <string name="category_travel">Viajes</string>
+    <string name="category_productivity">Productividad</string>
+    <string name="category_finance">Finanzas</string>
+    <string name="category_shopping">Compras</string>
+    <string name="category_health">Salud</string>
+    <string name="category_utilities">Herramientas</string>
+    <string name="category_accessibility">Accesibilidad</string>
+
+    <!-- Sorting apps into tabs -->
+    <string name="menu_mark_seen">Marcar como vista</string>
+    <string name="menu_move_to_tab">Mover a pestaña…</string>
+    <string name="move_to_tab_title">Mover «%1$s» a</string>
+    <string name="move_to_tab_suggested_new">Sugerencia · pestaña nueva</string>
+    <string name="move_to_tab_suggested">Sugerencia</string>
+    <string name="move_to_tab_current">Pestaña actual</string>
+    <string name="move_to_tab_sensitive">Pestaña privada</string>
+    <string name="move_to_tab_new">Pestaña nueva…</string>
+    <string name="move_to_tab_new_name">Nombre de la pestaña nueva</string>
+    <string name="move_to_tab_remove">Quitar de la pestaña</string>
+    <string name="move_to_tab_not_in_tab">No está en ninguna pestaña</string>
+    <string name="action_create">Crear</string>
+    <string name="action_skip">Omitir</string>
+    <plurals name="sort_apps_count">
+        <item quantity="one">%1$d aplicación por ordenar</item>
+        <item quantity="many">%1$d aplicaciones por ordenar</item>
+        <item quantity="other">%1$d aplicaciones por ordenar</item>
+    </plurals>
+    <plurals name="sort_accept_suggestions">
+        <item quantity="one">Aceptar %1$d sugerencia</item>
+        <item quantity="many">Aceptar %1$d sugerencias</item>
+        <item quantity="other">Aceptar %1$d sugerencias</item>
+    </plurals>
+    <string name="sort_all_sorted">Todas las aplicaciones están ordenadas. 🎉</string>
+    <string name="badge_new">nueva</string>
+    <string name="sort_new_tab_chip">+ %1$s</string>
+    <plurals name="new_apps_chip">
+        <item quantity="one">%1$d aplicación nueva · Ordenar</item>
+        <item quantity="many">%1$d aplicaciones nuevas · Ordenar</item>
+        <item quantity="other">%1$d aplicaciones nuevas · Ordenar</item>
+    </plurals>
+
+    <!-- Import -->
+    <string name="grid_size">%1$d×%2$d</string>
+    <string name="import_error_open">No se puede abrir el archivo</string>
+    <string name="import_error_not_neo">No es una copia de seguridad de NeoLauncher (no se ha encontrado lcbkp, base de datos del launcher ni ajustes)</string>
+    <string name="import_error_not_nova">No es una copia de seguridad de Nova Launcher (no se ha encontrado la base de datos del launcher)</string>
+    <string name="import_neo_intro">Importa pantallas de inicio, dock, carpetas y pestañas desde una copia de seguridad de NeoLauncher (.zbk). Créala en NeoLauncher en Settings → Backups con «Home screen» y «Settings» marcados.</string>
+    <string name="import_nova_intro">Importa pantallas de inicio, dock, carpetas, pestañas y aplicaciones ocultas desde una copia de seguridad de Nova Launcher (.novabackup). Créala en Nova Settings → Backup &amp; import settings → Backup.</string>
+    <string name="import_choose_file">Elegir archivo de copia</string>
+    <string name="import_reading">Leyendo copia…</string>
+    <string name="import_importing">Importando…</string>
+    <string name="import_finished">Importación completada</string>
+    <string name="import_notes">Notas</string>
+    <string name="import_backup_of">Copia de %1$s</string>
+    <string name="import_pages_with_grid">%1$s (%2$s)</string>
+    <string name="import_dock_count">Dock: %1$d</string>
+    <plurals name="import_pages">
+        <item quantity="one">%1$d página</item>
+        <item quantity="many">%1$d páginas</item>
+        <item quantity="other">%1$d páginas</item>
+    </plurals>
+    <plurals name="import_items">
+        <item quantity="one">%1$d elemento</item>
+        <item quantity="many">%1$d elementos</item>
+        <item quantity="other">%1$d elementos</item>
+    </plurals>
+    <plurals name="import_folders">
+        <item quantity="one">%1$d carpeta</item>
+        <item quantity="many">%1$d carpetas</item>
+        <item quantity="other">%1$d carpetas</item>
+    </plurals>
+    <plurals name="import_tabs">
+        <item quantity="one">%1$d pestaña</item>
+        <item quantity="many">%1$d pestañas</item>
+        <item quantity="other">%1$d pestañas</item>
+    </plurals>
+    <plurals name="import_apps">
+        <item quantity="one">%1$d aplicación</item>
+        <item quantity="many">%1$d aplicaciones</item>
+        <item quantity="other">%1$d aplicaciones</item>
+    </plurals>
+    <plurals name="import_hidden_apps">
+        <item quantity="one">%1$d aplicación oculta</item>
+        <item quantity="many">%1$d aplicaciones ocultas</item>
+        <item quantity="other">%1$d aplicaciones ocultas</item>
+    </plurals>
+    <plurals name="import_custom_labels">
+        <item quantity="one">%1$d nombre personalizado</item>
+        <item quantity="many">%1$d nombres personalizados</item>
+        <item quantity="other">%1$d nombres personalizados</item>
+    </plurals>
+    <plurals name="import_missing_apps">
+        <item quantity="one">%1$d aplicación no está instalada aquí y se omitirá</item>
+        <item quantity="many">%1$d aplicaciones no están instaladas aquí y se omitirán</item>
+        <item quantity="other">%1$d aplicaciones no están instaladas aquí y se omitirán</item>
+    </plurals>
+    <string name="import_no_settings_nova">La copia no tiene ajustes: el tamaño de la cuadrícula se deduce del diseño.</string>
+    <string name="import_no_settings_neo">La copia no tiene ajustes: no se pueden importar las pestañas, las aplicaciones ocultas ni el tamaño de la cuadrícula.</string>
+    <string name="import_no_database">La copia no tiene base de datos de la pantalla de inicio.</string>
+    <string name="import_option_replace">Sustituir pantallas de inicio y dock</string>
+    <string name="import_option_replace_summary">Se eliminará el diseño actual</string>
+    <string name="import_option_tabs">Importar pestañas</string>
+    <string name="import_option_labels">Nombres personalizados de aplicaciones</string>
+    <string name="import_option_settings">Visibilidad de nombres, columnas del cajón, tamaño del dock</string>
+    <string name="import_tab_none_installed">ninguna instalada</string>
+    <plurals name="import_tab_not_installed">
+        <item quantity="one">%1$d no instalada</item>
+        <item quantity="many">%1$d no instaladas</item>
+        <item quantity="other">%1$d no instaladas</item>
+    </plurals>
+    <string name="import_tab_hidden_from_all">oculta de «Todas»</string>
+    <plurals name="import_conflicts">
+        <item quantity="one">%1$d aplicación está en varias pestañas. Tessera deja cada aplicación en una sola pestaña: la primera seleccionada según el orden de %2$s.</item>
+        <item quantity="many">%1$d aplicaciones están en varias pestañas. Tessera deja cada aplicación en una sola pestaña: la primera seleccionada según el orden de %2$s.</item>
+        <item quantity="other">%1$d aplicaciones están en varias pestañas. Tessera deja cada aplicación en una sola pestaña: la primera seleccionada según el orden de %2$s.</item>
+    </plurals>
+    <string name="import_show_list">Mostrar lista</string>
+    <string name="import_hide_list">Ocultar lista</string>
+    <string name="import_conflict_row">%1$s: %2$s (no en %3$s)</string>
+    <string name="import_not_installed">No instalada: %1$s</string>
+    <plurals name="import_show_skipped">
+        <item quantity="one">Mostrar %1$d elemento omitido</item>
+        <item quantity="many">Mostrar %1$d elementos omitidos</item>
+        <item quantity="other">Mostrar %1$d elementos omitidos</item>
+    </plurals>
+    <string name="import_hide_skipped">Ocultar elementos omitidos</string>
+    <string name="import_action">Importar</string>
+
+    <!-- Import notes -->
+    <string name="import_note_folder_item_skipped">Carpeta %1$s: se ha omitido un elemento no compatible</string>
+    <string name="import_note_folder_empty">La carpeta «%1$s» queda vacía tras buscar las aplicaciones</string>
+    <string name="import_note_widget_not_installed">Widget %1$s omitido: aplicación no instalada</string>
+    <string name="import_note_widget_rebind">Hay que volver a añadir el widget %1$s (toca para vincularlo)</string>
+    <string name="import_note_legacy_shortcut">Acceso directo antiguo «%1$s» omitido</string>
+    <string name="import_note_page_skipped">Página %1$d: omitida, ninguno de sus elementos está instalado</string>
+    <string name="import_note_pin_failed">No se han podido fijar los accesos directos de %1$s (¿es Tessera la aplicación de inicio predeterminada?)</string>
+    <plurals name="import_note_unknown_container">
+        <item quantity="one">%1$d elemento en el contenedor desconocido %2$d</item>
+        <item quantity="many">%1$d elementos en el contenedor desconocido %2$d</item>
+        <item quantity="other">%1$d elementos en el contenedor desconocido %2$d</item>
+    </plurals>
+    <string name="import_note_app_without_component">Aplicación sin componente: %1$s</string>
+    <string name="import_note_shortcut_without_id">Acceso directo %1$s: sin ID</string>
+    <string name="import_note_nested_folder">Carpeta anidada %1$s</string>
+    <string name="import_note_empty_folder">Carpeta vacía %1$s</string>
+    <string name="import_note_widget_without_provider">Widget sin proveedor</string>
+    <string name="import_note_app_pair">Par de aplicaciones %1$s</string>
+    <string name="import_note_unsupported_item">Tipo de elemento no compatible %1$d (%2$s)</string>
+    <string name="import_note_widget_in_dock">Widget en el dock</string>
+    <plurals name="import_note_other_containers">
+        <item quantity="one">%1$d elemento en otros contenedores</item>
+        <item quantity="many">%1$d elementos en otros contenedores</item>
+        <item quantity="other">%1$d elementos en otros contenedores</item>
+    </plurals>
+    <string name="import_note_unreadable_groups">Grupos del cajón ilegibles</string>
+    <string name="import_note_launcher_action">Acción del launcher %1$s</string>
+    <string name="import_note_no_room">No hay espacio en la página para %1$s</string>
+    <plurals name="import_note_moved_to_whole_cell">
+        <item quantity="one">%1$d elemento en medias celdas (subcuadrícula) o superpuesto se ha movido a la celda completa más cercana</item>
+        <item quantity="many">%1$d elementos en medias celdas (subcuadrícula) o superpuestos se han movido a la celda completa más cercana</item>
+        <item quantity="other">%1$d elementos en medias celdas (subcuadrícula) o superpuestos se han movido a la celda completa más cercana</item>
+    </plurals>
+    <string name="import_note_grid_enlarged">Cuadrícula ampliada a %1$s para que quepa todo (cuadrícula de la copia: %2$s)</string>
+    <plurals name="import_note_further_dock_pages">
+        <item quantity="one">%1$d elemento en otras páginas del dock</item>
+        <item quantity="many">%1$d elementos en otras páginas del dock</item>
+        <item quantity="other">%1$d elementos en otras páginas del dock</item>
+    </plurals>
+    <plurals name="import_note_groups_without_row">
+        <item quantity="one">%1$d grupo sin fila en drawer_groups</item>
+        <item quantity="many">%1$d grupos sin fila en drawer_groups</item>
+        <item quantity="other">%1$d grupos sin fila en drawer_groups</item>
+    </plurals>
+
+    <!-- Common actions 3 -->
+    <string name="action_remove">Quitar</string>
+    <string name="action_done">Hecho</string>
+    <string name="action_apply">Aplicar</string>
+    <string name="action_reset">Restablecer</string>
+    <string name="action_add">Añadir</string>
+    <string name="action_clear">Borrar</string>
+
+    <!-- App and item menus, drop zones -->
+    <string name="menu_app_info">Información de la aplicación</string>
+    <string name="menu_uninstall">Desinstalar</string>
+    <string name="menu_add_to_home">Añadir a la pantalla de inicio</string>
+    <string name="menu_edit">Editar</string>
+    <string name="menu_hide">Ocultar</string>
+    <string name="menu_widget_resize">Cambiar tamaño y mover</string>
+    <string name="menu_widget_settings">Ajustes del widget</string>
+    <string name="menu_remove_folder">Quitar carpeta</string>
+    <string name="remove_folder_title">¿Quitar la carpeta?</string>
+    <plurals name="remove_folder_text">
+        <item quantity="one">La carpeta y su %1$d acceso directo se quitarán de la pantalla de inicio. Las aplicaciones siguen instaladas.</item>
+        <item quantity="many">La carpeta y sus %1$d accesos directos se quitarán de la pantalla de inicio. Las aplicaciones siguen instaladas.</item>
+        <item quantity="other">La carpeta y sus %1$d accesos directos se quitarán de la pantalla de inicio. Las aplicaciones siguen instaladas.</item>
+    </plurals>
+    <string name="toast_shortcut_unavailable">El acceso directo ya no está disponible</string>
+    <string name="toast_cannot_uninstall">Esta aplicación no se puede desinstalar</string>
+    <string name="toast_no_room_here">No hay espacio aquí</string>
+    <string name="toast_no_room_on_page">No hay espacio en esta página</string>
+    <string name="toast_widget_not_reconfigurable">Este widget no se puede volver a configurar</string>
+    <string name="toast_added_new_page">Añadido en una página nueva</string>
+    <string name="toast_added_to_home">Añadido a la pantalla de inicio</string>
+
+    <!-- App drawer -->
+    <string name="tab_all">Todas</string>
+    <string name="drawer_search_hint">Buscar aplicaciones</string>
+
+    <!-- Home screen edit mode -->
+    <string name="home_new_page">Página nueva</string>
+    <string name="home_page_grid">Cuadrícula</string>
+    <string name="home_delete_page">Eliminar página</string>
+    <string name="home_add_page">Añadir página</string>
+    <string name="home_toolbar_widgets">Widgets</string>
+    <string name="home_toolbar_wallpaper">Fondo</string>
+    <string name="home_toolbar_settings">Ajustes</string>
+
+    <!-- Edit app and page grid dialogs -->
+    <string name="toast_image_unreadable">No se ha podido leer la imagen</string>
+    <string name="edit_app_title">Editar aplicación</string>
+    <string name="edit_app_adjust_theming_custom">Ajustar tema · Personalizado</string>
+    <string name="edit_app_choose_icon">Elegir icono</string>
+    <string name="edit_app_reset_icon">Restablecer icono</string>
+    <string name="edit_app_label">Nombre</string>
+    <string name="page_grid_title">Cuadrícula de la página</string>
+    <plurals name="page_grid_misfits">
+        <item quantity="one">%1$d elemento se moverá a una celda libre</item>
+        <item quantity="many">%1$d elementos se moverán a celdas libres</item>
+        <item quantity="other">%1$d elementos se moverán a celdas libres</item>
+    </plurals>
+    <string name="page_grid_columns">Columnas: %1$d</string>
+    <string name="page_grid_rows">Filas: %1$d</string>
+    <string name="widget_padding">Margen: %1$d dp</string>
+    <string name="widget_scale">Escala: %1$d %%</string>
+
+    <!-- Icon theming editor -->
+    <string name="theme_editor_title">Ajustar tema</string>
+    <string name="theme_editor_auto">Automático</string>
+    <string name="theme_editor_custom">Personalizado</string>
+    <string name="theme_editor_original">Original</string>
+    <string name="theme_editor_themed">Con tema</string>
+    <string name="theme_editor_source">Origen</string>
+    <string name="theme_editor_source_glyph">Glifo</string>
+    <string name="theme_editor_source_foreground">Primer plano</string>
+    <string name="theme_editor_source_full">Icono entero</string>
+    <string name="theme_editor_glyph_from">Glifo a partir de</string>
+    <string name="theme_editor_brightness">Brillo</string>
+    <string name="theme_editor_shape">Forma</string>
+    <string name="theme_editor_tones">Tonos</string>
+    <plurals name="theme_editor_tones_n">
+        <item quantity="one">%1$d tono</item>
+        <item quantity="many">%1$d tonos</item>
+        <item quantity="other">%1$d tonos</item>
+    </plurals>
+    <string name="theme_editor_invert">Invertir</string>
+    <string name="theme_editor_remove_background">Quitar fondo</string>
+    <string name="theme_editor_threshold">Umbral</string>
+    <string name="theme_editor_soft_edges">Bordes suaves</string>
+    <string name="theme_editor_contrast">Contraste</string>
+    <string name="theme_editor_size">Tamaño</string>
+
+    <!-- Icons settings -->
+    <string name="icon_preview_themed">Todos los iconos llevan tema y se ajustan para parecerse al original. Toca uno para ajustarlo.</string>
+    <string name="icon_preview_off">Los iconos temáticos están desactivados.</string>
+    <plurals name="icon_preview_bias">
+        <item quantity="one">El tema automático se adapta a tu %1$d icono ajustado</item>
+        <item quantity="many">El tema automático se adapta a tus %1$d iconos ajustados</item>
+        <item quantity="other">El tema automático se adapta a tus %1$d iconos ajustados</item>
+    </plurals>
+    <string name="icon_preview_custom">propio</string>
+    <string name="custom_icons_title">Iconos personalizados</string>
+    <string name="custom_icons_count">Iconos personalizados: %1$d</string>
+    <string name="custom_icons_how">Mantén pulsada una aplicación › Editar › Elegir icono</string>
+    <plurals name="custom_icons_broken">
+        <item quantity="one">%1$d no se puede leer · toca para ver y restablecer</item>
+        <item quantity="many">%1$d no se pueden leer · toca para ver y restablecer</item>
+        <item quantity="other">%1$d no se pueden leer · toca para ver y restablecer</item>
+    </plurals>
+    <string name="custom_icons_tap">Toca para ver y restablecer</string>
+    <string name="custom_icons_unreadable">No se puede leer la imagen · se muestra el icono normal</string>
+    <string name="custom_icons_not_installed">Aplicación no instalada</string>
+    <string name="custom_icons_gone_one">Falta la imagen de un icono personalizado · consulta Ajustes › Iconos y tema</string>
+    <plurals name="custom_icons_gone">
+        <item quantity="one">Falta %1$d imagen de iconos personalizados · consulta Ajustes › Iconos y tema</item>
+        <item quantity="many">Faltan %1$d imágenes de iconos personalizados · consulta Ajustes › Iconos y tema</item>
+        <item quantity="other">Faltan %1$d imágenes de iconos personalizados · consulta Ajustes › Iconos y tema</item>
+    </plurals>
+
+    <!-- Widgets and pinning -->
+    <string name="widget_unavailable">Widget no disponible</string>
+    <string name="widget_default_name">Widget</string>
+    <string name="widget_tap_to_add">Toca para añadir</string>
+    <string name="widget_not_installed">No instalado</string>
+    <string name="pin_add_to_home">Añadir a la pantalla de inicio</string>
+    <string name="pin_add_widget">Añadir widget</string>
+
+    <!-- Activity labels -->
+    <string name="settings_activity_label">Ajustes de Tessera</string>
+</resources>

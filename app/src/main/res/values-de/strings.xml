@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="action_back">Zurück</string>
+    <string name="percent">%1$d %%</string>
+
+    <!-- Settings -->
+    <string name="settings_group_look">Aussehen &amp; Layout</string>
+    <string name="settings_home_title">Startbildschirm</string>
+    <string name="settings_home_summary">Raster, Beschriftungen, Seiten</string>
+    <string name="settings_dock_title">Dock</string>
+    <string name="settings_dock_summary">Spalten, Sichtbarkeit</string>
+    <string name="settings_drawer_title">App-Übersicht</string>
+    <string name="settings_drawer_summary">Raster, Tabs, Beschriftungen</string>
+    <string name="settings_folders_title">Ordner</string>
+    <string name="settings_folders_summary">Beschriftungen und Aussehen</string>
+    <string name="settings_icons_title">Symbole &amp; Design</string>
+    <string name="settings_icons_summary">Designsymbole, Material You</string>
+    <string name="settings_group_features">Funktionen</string>
+    <string name="settings_group_other">Sonstiges</string>
+    <string name="settings_default_home_title">Standard-Start-App</string>
+    <string name="settings_default_home_summary">Tessera als Launcher festlegen</string>
+    <string name="settings_about_title">Über</string>
+    <string name="settings_about_summary">Version, Sprache</string>
+    <string name="settings_group_labels">Beschriftungen</string>
+    <string name="settings_hide_app_labels">App-Namen ausblenden</string>
+    <string name="settings_hide_app_labels_home_summary">Auf den Startbildschirmen</string>
+    <string name="settings_hide_app_labels_drawer_summary">In der App-Übersicht</string>
+    <string name="settings_hide_folder_labels">Ordnernamen ausblenden</string>
+    <string name="settings_hide_folder_labels_home_summary">Auf den Startbildschirmen und im Dock</string>
+    <string name="settings_hide_folder_labels_summary">Namen unter Ordnersymbolen</string>
+    <string name="settings_group_default_grid">Standardraster für neue Seiten</string>
+    <string name="settings_columns">Spalten</string>
+    <string name="settings_rows">Zeilen</string>
+    <string name="settings_home_grid_hint">Jede Seite hat ihr eigenes Raster: Leere Stelle lange drücken → Raster-Schaltfläche der Seite.</string>
+    <string name="settings_show_dock">Dock anzeigen</string>
+    <string name="settings_show_dock_summary">Feste Leiste unten auf jeder Seite</string>
+    <string name="settings_group_scrolling">Scrollen</string>
+    <string name="settings_continuous_scrolling">Durchgehend scrollen</string>
+    <string name="settings_continuous_scrolling_on">Fließende Liste mit Schwung</string>
+    <string name="settings_continuous_scrolling_off">Seitenweise: ein Bildschirm nach dem anderen</string>
+    <string name="settings_group_grid">Raster</string>
+    <string name="settings_group_hidden_apps">Ausgeblendete Apps</string>
+    <string name="settings_hidden_app_summary">Tippen, um sie wieder in der App-Übersicht zu zeigen</string>
+    <string name="settings_group_icons">Symbole</string>
+    <string name="settings_themed_icons">Designsymbole</string>
+    <string name="settings_themed_icons_summary">Einfarbige Symbole in Material-You-Farben</string>
+    <string name="settings_icon_size">Symbolgröße</string>
+    <string name="settings_group_colors">Farben</string>
+    <string name="settings_material_you">Material You</string>
+    <string name="settings_material_you_summary">Dynamische Farben aus dem Hintergrund verwenden</string>
+    <string name="about_app_dev_build">Tessera · Entwicklerversion</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_language_title">Sprache</string>
+    <string name="about_language_summary">Sprache von Tessera in den Android-Einstellungen wählen</string>
+
+    <!-- Folders -->
+    <string name="folder_menu_settings">Ordnereinstellungen</string>
+    <string name="folder_menu_tidy">Aufräumen (Lücken schließen)</string>
+    <string name="folder_tidied_toast">Ordner aufgeräumt</string>
+    <string name="folder_menu_remove_app">Aus Ordner entfernen</string>
+
+    <!-- Settings pages of features -->
+    <string name="feedback_settings_title">Problemberichte</string>
+    <string name="feedback_settings_summary">Schütteln zum Melden, Problem melden…, gespeicherte Berichte</string>
+    <string name="import_neo_title">Aus NeoLauncher importieren</string>
+    <string name="import_nova_title">Aus Nova Launcher importieren</string>
+    <string name="import_summary">Startbildschirme, Dock, Ordner, Tabs</string>
+    <string name="tab_visibility_title">Tab-Sichtbarkeit</string>
+    <string name="tab_visibility_summary">Tab-Reihenfolge, private Tabs, aus „Alle“ ausblenden, Ziehweg</string>
+    <string name="sort_apps_title">Apps in Tabs sortieren</string>
+    <string name="sort_apps_summary">Vorschläge für neue und unsortierte Apps</string>
+
+    <!-- Common actions -->
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_delete_all">Alle löschen</string>
+    <string name="action_delete_selected">Auswahl löschen</string>
+    <string name="action_select_all">Alle auswählen</string>
+    <plurals name="selected_count">
+        <item quantity="one">%1$d ausgewählt</item>
+        <item quantity="other">%1$d ausgewählt</item>
+    </plurals>
+
+    <!-- Feedback reports -->
+    <string name="feedback_crashed_last_time">Tessera ist beim letzten Mal abgestürzt</string>
+    <string name="feedback_action_report">Melden</string>
+    <string name="feedback_send_failed">Senden fehlgeschlagen: %1$s</string>
+    <string name="feedback_share_failed">Teilen fehlgeschlagen: %1$s</string>
+    <string name="feedback_rendering">Wird erstellt…</string>
+    <string name="feedback_share_as_image">Als Bild teilen</string>
+    <string name="feedback_share_files">Dateien teilen…</string>
+    <string name="feedback_select_unsent">Ungesendete auswählen</string>
+    <string name="feedback_send_to">An %1$s senden</string>
+    <string name="feedback_send_again_to">Erneut an %1$s senden</string>
+    <string name="feedback_sent_to">An %1$s gesendet ✓</string>
+    <string name="feedback_shake_title">Schütteln zum Melden</string>
+    <string name="feedback_shake_summary">Kräftiges Schütteln bei geöffnetem Tessera öffnet den Problembericht</string>
+    <string name="feedback_report_issue">Problem melden…</string>
+    <string name="feedback_info">Berichte bleiben auf diesem Smartphone (Android/data/app.tessera.launcher/files/feedback), bis du sie teilst. „Auf GitHub melden“ zeigt, was öffentlich wird, und öffnet dann ein vorausgefülltes Issue. „Als Bild teilen“ sendet pro Bericht ein Bild, in dem der ganze Bericht steckt.</string>
+    <string name="feedback_info_target">„An %1$s senden“ schickt dieses Bild an %1$s.</string>
+    <string name="feedback_info_select">Bericht lange drücken, um mehrere auszuwählen.</string>
+    <string name="feedback_saved_reports">Gespeicherte Berichte (%1$d)</string>
+    <string name="feedback_send_all_unsent">Alle ungesendeten senden (%1$d)</string>
+    <string name="feedback_no_reports">Noch keine Berichte.</string>
+    <string name="feedback_no_note">(keine Notiz)</string>
+    <string name="feedback_part_crash">Absturz</string>
+    <string name="feedback_part_screenshot">Screenshot</string>
+    <string name="feedback_part_log">Log</string>
+    <string name="feedback_report_on_github">Auf GitHub melden</string>
+    <string name="feedback_delete_one_title">Diesen Bericht löschen?</string>
+    <string name="feedback_delete_one_text">Der Bericht wird von diesem Smartphone gelöscht.</string>
+    <plurals name="feedback_delete_title">
+        <item quantity="one">%1$d Bericht löschen?</item>
+        <item quantity="other">%1$d Berichte löschen?</item>
+    </plurals>
+    <plurals name="feedback_delete_text">
+        <item quantity="one">%1$d gespeicherter Bericht wird von diesem Smartphone gelöscht.</item>
+        <item quantity="other">%1$d gespeicherte Berichte werden von diesem Smartphone gelöscht.</item>
+    </plurals>
+
+    <!-- Common actions 2 -->
+    <string name="action_close">Schließen</string>
+    <string name="action_discard">Verwerfen</string>
+    <string name="action_save">Speichern</string>
+
+    <!-- Report screen -->
+    <string name="feedback_saved_snackbar">Bericht gespeichert (%1$s) · Einstellungen › Problemberichte</string>
+    <string name="feedback_report_title">Problem melden</string>
+    <string name="feedback_captured">Aufgenommen %1$s · %2$s</string>
+    <string name="feedback_trigger_shake">Schütteln</string>
+    <string name="feedback_trigger_settings">Einstellungen › Problem melden</string>
+    <string name="feedback_trigger_crash">Absturz beim letzten Start</string>
+    <string name="feedback_crash_attached">Absturz angehängt (crash.txt)</string>
+    <string name="feedback_screenshot">Screenshot</string>
+    <string name="feedback_no_screenshot">Kein Screenshot.</string>
+    <string name="feedback_no_screenshot_sensitive">Kein Screenshot: Beim Start des Berichts war ein privater Tab entsperrt (sichtbar)</string>
+    <string name="feedback_what_happened">Was ist passiert?</string>
+    <string name="feedback_include_log">Log anhängen</string>
+    <string name="feedback_include_log_summary">Logcat des Tessera-Prozesses</string>
+    <string name="feedback_report_privacy">Wird nur auf diesem Smartphone gespeichert. Namen von Apps und Tabs in privaten Tabs werden weggelassen, auch aus deiner Notiz. „Speichern &amp; auf GitHub melden“ zeigt dir vorher genau, was öffentlich wird.</string>
+    <string name="feedback_save_failed">Speichern fehlgeschlagen: %1$s</string>
+    <string name="feedback_preparing">Wird vorbereitet…</string>
+    <string name="feedback_saving">Wird gespeichert…</string>
+    <string name="feedback_save_and_send_to">Speichern &amp; an %1$s senden</string>
+    <string name="feedback_save_and_report_github">Speichern &amp; auf GitHub melden</string>
+    <string name="feedback_share_chooser">Problembericht teilen</string>
+
+    <!-- Report on GitHub preview -->
+    <string name="github_public_notice">GitHub-Issues sind öffentlich: Jeder kann lesen, was du sendest. Unten steht genau, was ins Formular eingetragen wird. Du kannst es auf GitHub noch ändern, und nichts wird gesendet, bevor du dort auf „Submit“ tippst (du brauchst ein GitHub-Konto).</string>
+    <string name="github_field_title">Titel</string>
+    <string name="github_include_details">Einstellungen und letzte Aktionen anhängen</string>
+    <string name="github_include_details_summary">Hilft, das Problem nachzustellen. Kann Namen von Apps enthalten, die du benutzt hast.</string>
+    <string name="github_shortened">Gekürzt, damit es in einen Link passt. „Ganzen Bericht kopieren“ kopiert alles, sodass du es bei Bedarf auf GitHub einfügen kannst.</string>
+    <string name="github_not_sent">Nicht gesendet</string>
+    <string name="github_not_sent_screenshot">Der Screenshot ist nicht Teil des Links. Wenn er hilft, teile ihn an einen Ort, aus dem du Dateien auswählen kannst (zum Beispiel Dateien oder Drive), und hänge ihn auf GitHub an. Sieh ihn dir vorher an: Er kann Namen von Apps zeigen.</string>
+    <string name="github_not_sent_with_log">Screenshot und Log sind nicht Teil des Links. Wenn sie helfen, teile sie an einen Ort, aus dem du Dateien auswählen kannst (zum Beispiel Dateien oder Drive), und hänge sie auf GitHub an. Sieh sie dir vorher an: Sie können Namen von Apps zeigen.</string>
+    <string name="github_copy_full_report">Ganzen Bericht kopieren</string>
+    <string name="github_no_browser">Keine App auf diesem Smartphone kann Weblinks öffnen</string>
+    <string name="github_open">GitHub öffnen</string>
+    <string name="github_field_empty">(leer: du kannst es auf GitHub ausfüllen)</string>
+
+    <!-- Folder settings -->
+    <string name="folder_default_name">Ordner</string>
+    <string name="folder_settings_title">Ordner</string>
+    <string name="folder_settings_name">Name</string>
+    <string name="folder_settings_icon_preview">Symbolvorschau</string>
+    <string name="folder_preview_grid">Raster</string>
+    <string name="folder_preview_stack">Stapel</string>
+    <string name="folder_preview_exact">Exakt</string>
+    <string name="folder_preview_exact_hint">Exaktes Layout: Die Vorschau zeigt die Anordnung des geöffneten Ordners, Lücken inklusive.</string>
+    <string name="folder_settings_preview_count">Apps in der Vorschau: %1$d</string>
+
+    <!-- Home pages -->
+    <string name="home_page_is_home">Startseite</string>
+    <string name="home_page_make_home">Als Startseite festlegen</string>
+
+    <!-- Drawer tab menu -->
+    <string name="action_rename">Umbenennen</string>
+    <string name="tab_menu_move_left">Nach links</string>
+    <string name="tab_menu_move_right">Nach rechts</string>
+    <string name="tab_menu_make_visible">Sichtbar machen</string>
+    <string name="tab_menu_make_sensitive">Privat machen</string>
+    <string name="tab_rename_title">Tab umbenennen</string>
+    <string name="tab_delete_title">„%1$s“ löschen?</string>
+    <string name="tab_delete_text">Der Tab wird entfernt. Seine Apps bleiben installiert und erscheinen wieder unter „Alle“.</string>
+
+    <!-- Tab visibility -->
+    <string name="tab_visibility_prompt_title">Tab-Sichtbarkeit öffnen</string>
+    <string name="tab_visibility_locked">Versteckte Tabs sind geschützt. Entsperren, um sie zu ändern.</string>
+    <string name="tab_visibility_intro">Private Tabs sind in der App-Übersicht versteckt und sperren sich wieder, wenn die App-Übersicht schließt oder der Bildschirm ausgeht. „Apps aus ‚Alle‘ ausblenden“ hält die Apps eines Tabs aus der Seite „Alle“ heraus.</string>
+    <string name="tab_visibility_require_auth">Zum Anzeigen Fingerabdruck oder Displaysperre verlangen</string>
+    <string name="tab_visibility_require_auth_summary">Fragt, bevor versteckte Tabs erscheinen und bevor diese Seite oder „Ausgeblendete Apps“ öffnen.</string>
+    <string name="tab_visibility_side">Seite der versteckten Tabs</string>
+    <string name="tab_visibility_side_left">Links</string>
+    <string name="tab_visibility_side_right">Rechts</string>
+    <string name="tab_visibility_side_left_hint">Vor „Alle“. Zum Anzeigen auf dem ersten Tab oder der ersten Startseite nach rechts ziehen.</string>
+    <string name="tab_visibility_side_right_hint">Nach dem letzten Tab. Zum Anzeigen auf dem letzten Tab oder der letzten Startseite nach links ziehen.</string>
+    <string name="tab_visibility_no_tabs">Noch keine Tabs.</string>
+    <string name="tab_visibility_order_hint">≡ ziehen (oder einen Tab lange drücken), um die Reihenfolge zu ändern. Die Gruppe „Private Tabs“ über oder unter die Tabs ziehen, um sie vor „Alle“ oder hinter den letzten Tab zu setzen.</string>
+    <string name="tab_visibility_tabs_after_all">Tabs (nach „Alle“)</string>
+    <string name="tab_visibility_drag_group">Gruppe über oder unter die Tabs ziehen</string>
+    <string name="tab_visibility_sensitive_group">Private Tabs</string>
+    <string name="tab_visibility_group_before_all">vor „Alle“</string>
+    <string name="tab_visibility_group_after_last">nach dem letzten Tab</string>
+    <string name="tab_visibility_reveal_distance">Ziehweg zum Anzeigen</string>
+    <string name="tab_visibility_reveal_distance_summary">Wie weit du weiterziehen musst, bis versteckte Tabs erscheinen (kurzes Ziehen dehnt nur). Ziehen vom Bildschirmrand ist die Zurück-Geste des Systems und zählt nie.</string>
+    <string name="action_drag_to_reorder">Ziehen zum Neuordnen</string>
+    <string name="tab_visibility_tab_sensitive">Privat (versteckt bis zum Anzeigen)</string>
+    <string name="tab_visibility_tab_hide_from_all">Apps aus „Alle“ ausblenden</string>
+
+    <!-- Reveal lock -->
+    <string name="reveal_prompt_show_tabs">Versteckte Tabs anzeigen</string>
+    <string name="reveal_prompt_show_apps">Ausgeblendete Apps anzeigen</string>
+    <string name="reveal_prompt_protect">Versteckte Tabs schützen</string>
+    <string name="reveal_prompt_unprotect">Schutz versteckter Tabs aufheben</string>
+    <string name="reveal_prompt_confirm">Bestätige, dass du es bist</string>
+    <string name="reveal_need_screen_lock">Richte zuerst eine Displaysperre ein (PIN, Muster oder Passwort)</string>
+    <string name="action_unlock">Entsperren</string>
+    <string name="reveal_hidden_apps_locked">Geschützt wie die versteckten Tabs</string>
+    <string name="reveal_tap_to_unlock">Zum Entsperren tippen</string>
+
+    <!-- Categories -->
+    <string name="category_games">Spiele</string>
+    <string name="category_music">Musik</string>
+    <string name="category_video">Video</string>
+    <string name="category_photos">Fotos</string>
+    <string name="category_social">Soziale Netze</string>
+    <string name="category_news">Nachrichten</string>
+    <string name="category_travel">Reisen</string>
+    <string name="category_productivity">Produktivität</string>
+    <string name="category_finance">Finanzen</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_health">Gesundheit</string>
+    <string name="category_utilities">Tools</string>
+    <string name="category_accessibility">Bedienungshilfen</string>
+
+    <!-- Sorting apps into tabs -->
+    <string name="menu_mark_seen">Als gesehen markieren</string>
+    <string name="menu_move_to_tab">In Tab verschieben…</string>
+    <string name="move_to_tab_title">„%1$s“ verschieben nach</string>
+    <string name="move_to_tab_suggested_new">Vorschlag · neuer Tab</string>
+    <string name="move_to_tab_suggested">Vorschlag</string>
+    <string name="move_to_tab_current">Aktueller Tab</string>
+    <string name="move_to_tab_sensitive">Privater Tab</string>
+    <string name="move_to_tab_new">Neuer Tab…</string>
+    <string name="move_to_tab_new_name">Name des neuen Tabs</string>
+    <string name="move_to_tab_remove">Aus Tab entfernen</string>
+    <string name="move_to_tab_not_in_tab">In keinem Tab</string>
+    <string name="action_create">Erstellen</string>
+    <string name="action_skip">Überspringen</string>
+    <plurals name="sort_apps_count">
+        <item quantity="one">%1$d App zu sortieren</item>
+        <item quantity="other">%1$d Apps zu sortieren</item>
+    </plurals>
+    <plurals name="sort_accept_suggestions">
+        <item quantity="one">%1$d Vorschlag annehmen</item>
+        <item quantity="other">%1$d Vorschläge annehmen</item>
+    </plurals>
+    <string name="sort_all_sorted">Alle Apps sind sortiert. 🎉</string>
+    <string name="badge_new">neu</string>
+    <string name="sort_new_tab_chip">+ %1$s</string>
+    <plurals name="new_apps_chip">
+        <item quantity="one">%1$d neue App · Sortieren</item>
+        <item quantity="other">%1$d neue Apps · Sortieren</item>
+    </plurals>
+
+    <!-- Import -->
+    <string name="grid_size">%1$d×%2$d</string>
+    <string name="import_error_open">Datei kann nicht geöffnet werden</string>
+    <string name="import_error_not_neo">Das ist keine NeoLauncher-Sicherung (kein lcbkp, keine Launcher-Datenbank, keine Einstellungen gefunden)</string>
+    <string name="import_error_not_nova">Das ist keine Nova-Launcher-Sicherung (keine Launcher-Datenbank gefunden)</string>
+    <string name="import_neo_intro">Importiere Startbildschirme, Dock, Ordner und Tabs aus einer NeoLauncher-Sicherung (.zbk). Erstelle sie in NeoLauncher unter Settings → Backups mit „Home screen“ und „Settings“ ausgewählt.</string>
+    <string name="import_nova_intro">Importiere Startbildschirme, Dock, Ordner, Tabs und ausgeblendete Apps aus einer Nova-Launcher-Sicherung (.novabackup). Erstelle sie in Nova Settings → Backup &amp; import settings → Backup.</string>
+    <string name="import_choose_file">Sicherungsdatei auswählen</string>
+    <string name="import_reading">Sicherung wird gelesen…</string>
+    <string name="import_importing">Wird importiert…</string>
+    <string name="import_finished">Import abgeschlossen</string>
+    <string name="import_notes">Hinweise</string>
+    <string name="import_backup_of">%1$s-Sicherung</string>
+    <string name="import_pages_with_grid">%1$s (%2$s)</string>
+    <string name="import_dock_count">Dock: %1$d</string>
+    <plurals name="import_pages">
+        <item quantity="one">%1$d Seite</item>
+        <item quantity="other">%1$d Seiten</item>
+    </plurals>
+    <plurals name="import_items">
+        <item quantity="one">%1$d Element</item>
+        <item quantity="other">%1$d Elemente</item>
+    </plurals>
+    <plurals name="import_folders">
+        <item quantity="one">%1$d Ordner</item>
+        <item quantity="other">%1$d Ordner</item>
+    </plurals>
+    <plurals name="import_tabs">
+        <item quantity="one">%1$d Tab</item>
+        <item quantity="other">%1$d Tabs</item>
+    </plurals>
+    <plurals name="import_apps">
+        <item quantity="one">%1$d App</item>
+        <item quantity="other">%1$d Apps</item>
+    </plurals>
+    <plurals name="import_hidden_apps">
+        <item quantity="one">%1$d ausgeblendete App</item>
+        <item quantity="other">%1$d ausgeblendete Apps</item>
+    </plurals>
+    <plurals name="import_custom_labels">
+        <item quantity="one">%1$d eigener Name</item>
+        <item quantity="other">%1$d eigene Namen</item>
+    </plurals>
+    <plurals name="import_missing_apps">
+        <item quantity="one">%1$d App ist hier nicht installiert und wird übersprungen</item>
+        <item quantity="other">%1$d Apps sind hier nicht installiert und werden übersprungen</item>
+    </plurals>
+    <string name="import_no_settings_nova">Die Sicherung enthält keine Einstellungen: Die Rastergröße wird aus dem Layout geschätzt.</string>
+    <string name="import_no_settings_neo">Die Sicherung enthält keine Einstellungen: Tabs, ausgeblendete Apps und Rastergröße können nicht importiert werden.</string>
+    <string name="import_no_database">Die Sicherung enthält keine Startbildschirm-Datenbank.</string>
+    <string name="import_option_replace">Startbildschirme &amp; Dock ersetzen</string>
+    <string name="import_option_replace_summary">Das aktuelle Layout wird gelöscht</string>
+    <string name="import_option_tabs">Tabs importieren</string>
+    <string name="import_option_labels">Eigene App-Namen</string>
+    <string name="import_option_settings">Sichtbarkeit der Namen, Spalten der App-Übersicht, Dockgröße</string>
+    <string name="import_tab_none_installed">keine installiert</string>
+    <plurals name="import_tab_not_installed">
+        <item quantity="one">%1$d nicht installiert</item>
+        <item quantity="other">%1$d nicht installiert</item>
+    </plurals>
+    <string name="import_tab_hidden_from_all">aus „Alle“ ausgeblendet</string>
+    <plurals name="import_conflicts">
+        <item quantity="one">%1$d App ist in mehreren Tabs. Tessera behält jede App in einem Tab: im ersten ausgewählten in der Reihenfolge von %2$s.</item>
+        <item quantity="other">%1$d Apps sind in mehreren Tabs. Tessera behält jede App in einem Tab: im ersten ausgewählten in der Reihenfolge von %2$s.</item>
+    </plurals>
+    <string name="import_show_list">Liste anzeigen</string>
+    <string name="import_hide_list">Liste ausblenden</string>
+    <string name="import_conflict_row">%1$s: %2$s (nicht in %3$s)</string>
+    <string name="import_not_installed">Nicht installiert: %1$s</string>
+    <plurals name="import_show_skipped">
+        <item quantity="one">%1$d übersprungenes Element anzeigen</item>
+        <item quantity="other">%1$d übersprungene Elemente anzeigen</item>
+    </plurals>
+    <string name="import_hide_skipped">Übersprungene Elemente ausblenden</string>
+    <string name="import_action">Importieren</string>
+
+    <!-- Import notes -->
+    <string name="import_note_folder_item_skipped">Ordner %1$s: nicht unterstütztes Element übersprungen</string>
+    <string name="import_note_folder_empty">Ordner „%1$s“ ist nach dem Zuordnen der Apps leer</string>
+    <string name="import_note_widget_not_installed">Widget %1$s übersprungen: App nicht installiert</string>
+    <string name="import_note_widget_rebind">Widget %1$s muss neu hinzugefügt werden (zum Verbinden tippen)</string>
+    <string name="import_note_legacy_shortcut">Alte Verknüpfung „%1$s“ übersprungen</string>
+    <string name="import_note_page_skipped">Seite %1$d: übersprungen, keines ihrer Elemente ist installiert</string>
+    <string name="import_note_pin_failed">Verknüpfungen von %1$s konnten nicht angeheftet werden (ist Tessera die Standard-Start-App?)</string>
+    <plurals name="import_note_unknown_container">
+        <item quantity="one">%1$d Element in unbekanntem Container %2$d</item>
+        <item quantity="other">%1$d Elemente in unbekanntem Container %2$d</item>
+    </plurals>
+    <string name="import_note_app_without_component">App ohne Komponente: %1$s</string>
+    <string name="import_note_shortcut_without_id">Verknüpfung %1$s: keine ID</string>
+    <string name="import_note_nested_folder">Verschachtelter Ordner %1$s</string>
+    <string name="import_note_empty_folder">Leerer Ordner %1$s</string>
+    <string name="import_note_widget_without_provider">Widget ohne Anbieter</string>
+    <string name="import_note_app_pair">App-Paar %1$s</string>
+    <string name="import_note_unsupported_item">Nicht unterstützter Elementtyp %1$d (%2$s)</string>
+    <string name="import_note_widget_in_dock">Widget im Dock</string>
+    <plurals name="import_note_other_containers">
+        <item quantity="one">%1$d Element in anderen Containern</item>
+        <item quantity="other">%1$d Elemente in anderen Containern</item>
+    </plurals>
+    <string name="import_note_unreadable_groups">Gruppen der App-Übersicht nicht lesbar</string>
+    <string name="import_note_launcher_action">Launcher-Aktion %1$s</string>
+    <string name="import_note_no_room">Kein Platz auf der Seite für %1$s</string>
+    <plurals name="import_note_moved_to_whole_cell">
+        <item quantity="one">%1$d Element auf halben Zellen (Unterraster) oder überlappend auf die nächste ganze Zelle verschoben</item>
+        <item quantity="other">%1$d Elemente auf halben Zellen (Unterraster) oder überlappend auf die nächste ganze Zelle verschoben</item>
+    </plurals>
+    <string name="import_note_grid_enlarged">Raster auf %1$s vergrößert, damit alles passt (Raster der Sicherung %2$s)</string>
+    <plurals name="import_note_further_dock_pages">
+        <item quantity="one">%1$d Element auf weiteren Dock-Seiten</item>
+        <item quantity="other">%1$d Elemente auf weiteren Dock-Seiten</item>
+    </plurals>
+    <plurals name="import_note_groups_without_row">
+        <item quantity="one">%1$d Gruppe ohne drawer_groups-Eintrag</item>
+        <item quantity="other">%1$d Gruppen ohne drawer_groups-Eintrag</item>
+    </plurals>
+
+    <!-- Common actions 3 -->
+    <string name="action_remove">Entfernen</string>
+    <string name="action_done">Fertig</string>
+    <string name="action_apply">Übernehmen</string>
+    <string name="action_reset">Zurücksetzen</string>
+    <string name="action_add">Hinzufügen</string>
+    <string name="action_clear">Löschen</string>
+
+    <!-- App and item menus, drop zones -->
+    <string name="menu_app_info">App-Info</string>
+    <string name="menu_uninstall">Deinstallieren</string>
+    <string name="menu_add_to_home">Zum Startbildschirm hinzufügen</string>
+    <string name="menu_edit">Bearbeiten</string>
+    <string name="menu_hide">Ausblenden</string>
+    <string name="menu_widget_resize">Größe &amp; Position</string>
+    <string name="menu_widget_settings">Widget-Einstellungen</string>
+    <string name="menu_remove_folder">Ordner entfernen</string>
+    <string name="remove_folder_title">Ordner entfernen?</string>
+    <plurals name="remove_folder_text">
+        <item quantity="one">Der Ordner und seine %1$d App-Verknüpfung werden vom Startbildschirm entfernt. Die Apps bleiben installiert.</item>
+        <item quantity="other">Der Ordner und seine %1$d App-Verknüpfungen werden vom Startbildschirm entfernt. Die Apps bleiben installiert.</item>
+    </plurals>
+    <string name="toast_shortcut_unavailable">Verknüpfung ist nicht mehr verfügbar</string>
+    <string name="toast_cannot_uninstall">Diese App kann nicht deinstalliert werden</string>
+    <string name="toast_no_room_here">Hier ist kein Platz</string>
+    <string name="toast_no_room_on_page">Auf dieser Seite ist kein Platz</string>
+    <string name="toast_widget_not_reconfigurable">Dieses Widget kann nicht neu eingerichtet werden</string>
+    <string name="toast_added_new_page">Auf einer neuen Seite hinzugefügt</string>
+    <string name="toast_added_to_home">Zum Startbildschirm hinzugefügt</string>
+
+    <!-- App drawer -->
+    <string name="tab_all">Alle</string>
+    <string name="drawer_search_hint">Apps suchen</string>
+
+    <!-- Home screen edit mode -->
+    <string name="home_new_page">Neue Seite</string>
+    <string name="home_page_grid">Raster</string>
+    <string name="home_delete_page">Seite löschen</string>
+    <string name="home_add_page">Seite hinzufügen</string>
+    <string name="home_toolbar_widgets">Widgets</string>
+    <string name="home_toolbar_wallpaper">Hintergrund</string>
+    <string name="home_toolbar_settings">Einstellungen</string>
+
+    <!-- Edit app and page grid dialogs -->
+    <string name="toast_image_unreadable">Bild konnte nicht gelesen werden</string>
+    <string name="edit_app_title">App bearbeiten</string>
+    <string name="edit_app_adjust_theming_custom">Design anpassen · Eigenes</string>
+    <string name="edit_app_choose_icon">Symbol auswählen</string>
+    <string name="edit_app_reset_icon">Symbol zurücksetzen</string>
+    <string name="edit_app_label">Name</string>
+    <string name="page_grid_title">Seitenraster</string>
+    <plurals name="page_grid_misfits">
+        <item quantity="one">%1$d Element wird in eine freie Zelle verschoben</item>
+        <item quantity="other">%1$d Elemente werden in freie Zellen verschoben</item>
+    </plurals>
+    <string name="page_grid_columns">Spalten: %1$d</string>
+    <string name="page_grid_rows">Zeilen: %1$d</string>
+    <string name="widget_padding">Innenabstand: %1$d dp</string>
+    <string name="widget_scale">Skalierung: %1$d %%</string>
+
+    <!-- Icon theming editor -->
+    <string name="theme_editor_title">Design anpassen</string>
+    <string name="theme_editor_auto">Auto</string>
+    <string name="theme_editor_custom">Eigenes</string>
+    <string name="theme_editor_original">Original</string>
+    <string name="theme_editor_themed">Mit Design</string>
+    <string name="theme_editor_source">Quelle</string>
+    <string name="theme_editor_source_glyph">App-Glyphe</string>
+    <string name="theme_editor_source_foreground">Vordergrund</string>
+    <string name="theme_editor_source_full">Ganzes Symbol</string>
+    <string name="theme_editor_glyph_from">Glyphe aus</string>
+    <string name="theme_editor_brightness">Helligkeit</string>
+    <string name="theme_editor_shape">Form</string>
+    <string name="theme_editor_tones">Farbtöne</string>
+    <plurals name="theme_editor_tones_n">
+        <item quantity="one">%1$d Ton</item>
+        <item quantity="other">%1$d Töne</item>
+    </plurals>
+    <string name="theme_editor_invert">Umkehren</string>
+    <string name="theme_editor_remove_background">Hintergrund entfernen</string>
+    <string name="theme_editor_threshold">Schwelle</string>
+    <string name="theme_editor_soft_edges">Weiche Kanten</string>
+    <string name="theme_editor_contrast">Kontrast</string>
+    <string name="theme_editor_size">Größe</string>
+
+    <!-- Icons settings -->
+    <string name="icon_preview_themed">Jedes Symbol bekommt ein Design, abgestimmt auf das Original. Tippe auf eines, um es anzupassen.</string>
+    <string name="icon_preview_off">Designsymbole sind aus.</string>
+    <plurals name="icon_preview_bias">
+        <item quantity="one">Das automatische Design lernt aus deinem %1$d angepassten Symbol</item>
+        <item quantity="other">Das automatische Design lernt aus deinen %1$d angepassten Symbolen</item>
+    </plurals>
+    <string name="icon_preview_custom">eigenes</string>
+    <string name="custom_icons_title">Eigene Symbole</string>
+    <string name="custom_icons_count">Eigene Symbole: %1$d</string>
+    <string name="custom_icons_how">App lange drücken › Bearbeiten › Symbol auswählen</string>
+    <plurals name="custom_icons_broken">
+        <item quantity="one">%1$d nicht lesbar · tippen zum Ansehen und Zurücksetzen</item>
+        <item quantity="other">%1$d nicht lesbar · tippen zum Ansehen und Zurücksetzen</item>
+    </plurals>
+    <string name="custom_icons_tap">Tippen zum Ansehen und Zurücksetzen</string>
+    <string name="custom_icons_unreadable">Bild nicht lesbar · normales Symbol wird gezeigt</string>
+    <string name="custom_icons_not_installed">App nicht installiert</string>
+    <string name="custom_icons_gone_one">Das Bild eines eigenen Symbols fehlt · siehe Einstellungen › Symbole &amp; Design</string>
+    <plurals name="custom_icons_gone">
+        <item quantity="one">%1$d Bild eines eigenen Symbols fehlt · siehe Einstellungen › Symbole &amp; Design</item>
+        <item quantity="other">%1$d Bilder eigener Symbole fehlen · siehe Einstellungen › Symbole &amp; Design</item>
+    </plurals>
+
+    <!-- Widgets and pinning -->
+    <string name="widget_unavailable">Widget nicht verfügbar</string>
+    <string name="widget_default_name">Widget</string>
+    <string name="widget_tap_to_add">Zum Hinzufügen tippen</string>
+    <string name="widget_not_installed">Nicht installiert</string>
+    <string name="pin_add_to_home">Zum Startbildschirm hinzufügen</string>
+    <string name="pin_add_widget">Widget hinzufügen</string>
+
+    <!-- Activity labels -->
+    <string name="settings_activity_label">Tessera-Einstellungen</string>
+</resources>

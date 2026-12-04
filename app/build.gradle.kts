@@ -81,6 +81,11 @@ android {
         compose = true
         buildConfig = true
     }
+    // Per-app language (Android 13+): the locale list is generated from the values-xx folders;
+    // res/resources.properties names the language of the default resources.
+    androidResources {
+        generateLocaleConfig = true
+    }
     // The dependency list AGP embeds is encrypted for Google Play only; F-Droid asks to leave it out.
     dependenciesInfo {
         includeInApk = false

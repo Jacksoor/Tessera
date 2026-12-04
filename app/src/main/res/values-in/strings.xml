@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="action_back">Kembali</string>
+    <string name="percent">%1$d%%</string>
+
+    <!-- Settings -->
+    <string name="settings_group_look">Tampilan &amp; tata letak</string>
+    <string name="settings_home_title">Layar utama</string>
+    <string name="settings_home_summary">Petak, label, halaman</string>
+    <string name="settings_dock_title">Dock</string>
+    <string name="settings_dock_summary">Kolom, visibilitas</string>
+    <string name="settings_drawer_title">Laci aplikasi</string>
+    <string name="settings_drawer_summary">Petak, tab, label</string>
+    <string name="settings_folders_title">Folder</string>
+    <string name="settings_folders_summary">Label dan tampilan</string>
+    <string name="settings_icons_title">Ikon &amp; tema</string>
+    <string name="settings_icons_summary">Ikon bertema, Material You</string>
+    <string name="settings_group_features">Fitur</string>
+    <string name="settings_group_other">Lainnya</string>
+    <string name="settings_default_home_title">Aplikasi layar utama default</string>
+    <string name="settings_default_home_summary">Jadikan Tessera sebagai peluncur</string>
+    <string name="settings_about_title">Tentang</string>
+    <string name="settings_about_summary">Versi, bahasa</string>
+    <string name="settings_group_labels">Label</string>
+    <string name="settings_hide_app_labels">Sembunyikan nama aplikasi</string>
+    <string name="settings_hide_app_labels_home_summary">Di layar utama</string>
+    <string name="settings_hide_app_labels_drawer_summary">Di laci aplikasi</string>
+    <string name="settings_hide_folder_labels">Sembunyikan nama folder</string>
+    <string name="settings_hide_folder_labels_home_summary">Di layar utama dan dock</string>
+    <string name="settings_hide_folder_labels_summary">Nama di bawah ikon folder</string>
+    <string name="settings_group_default_grid">Petak default untuk halaman baru</string>
+    <string name="settings_columns">Kolom</string>
+    <string name="settings_rows">Baris</string>
+    <string name="settings_home_grid_hint">Setiap halaman punya petaknya sendiri: tekan lama ruang kosong → tombol petak di halaman.</string>
+    <string name="settings_show_dock">Tampilkan dock</string>
+    <string name="settings_show_dock_summary">Baris tetap di bagian bawah setiap halaman</string>
+    <string name="settings_group_scrolling">Scroll</string>
+    <string name="settings_continuous_scrolling">Scroll berkelanjutan</string>
+    <string name="settings_continuous_scrolling_on">Daftar mulus dengan lontaran</string>
+    <string name="settings_continuous_scrolling_off">Per halaman: satu layar setiap kali</string>
+    <string name="settings_group_grid">Petak</string>
+    <string name="settings_group_hidden_apps">Aplikasi tersembunyi</string>
+    <string name="settings_hidden_app_summary">Ketuk untuk menampilkannya lagi di laci</string>
+    <string name="settings_group_icons">Ikon</string>
+    <string name="settings_themed_icons">Ikon bertema</string>
+    <string name="settings_themed_icons_summary">Ikon monokrom yang diwarnai dengan Material You</string>
+    <string name="settings_icon_size">Ukuran ikon</string>
+    <string name="settings_group_colors">Warna</string>
+    <string name="settings_material_you">Material You</string>
+    <string name="settings_material_you_summary">Gunakan warna dinamis berdasarkan wallpaper</string>
+    <string name="about_app_dev_build">Tessera · Build pengembangan</string>
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_language_title">Bahasa</string>
+    <string name="about_language_summary">Pilih bahasa Tessera di setelan Android</string>
+
+    <!-- Folders -->
+    <string name="folder_menu_settings">Setelan folder</string>
+    <string name="folder_menu_tidy">Rapikan (tutup celah)</string>
+    <string name="folder_tidied_toast">Folder dirapikan</string>
+    <string name="folder_menu_remove_app">Hapus dari folder</string>
+
+    <!-- Settings pages of features -->
+    <string name="feedback_settings_title">Laporan masalah</string>
+    <string name="feedback_settings_summary">Guncang untuk melapor, Laporkan masalah…, laporan tersimpan</string>
+    <string name="import_neo_title">Impor dari NeoLauncher</string>
+    <string name="import_nova_title">Impor dari Nova Launcher</string>
+    <string name="import_summary">Layar utama, dock, folder, tab</string>
+    <string name="tab_visibility_title">Visibilitas tab</string>
+    <string name="tab_visibility_summary">Urutan tab, tab privat, sembunyikan dari “Semua”, jarak tarikan</string>
+    <string name="sort_apps_title">Urutkan aplikasi ke dalam tab</string>
+    <string name="sort_apps_summary">Saran untuk aplikasi baru dan yang belum dikelompokkan</string>
+
+    <!-- Common actions -->
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_delete_all">Hapus semua</string>
+    <string name="action_delete_selected">Hapus yang dipilih</string>
+    <string name="action_select_all">Pilih semua</string>
+    <plurals name="selected_count">
+        <item quantity="other">%1$d dipilih</item>
+    </plurals>
+
+    <!-- Feedback reports -->
+    <string name="feedback_crashed_last_time">Tessera mengalami error terakhir kali</string>
+    <string name="feedback_action_report">Laporkan</string>
+    <string name="feedback_send_failed">Tidak dapat mengirim: %1$s</string>
+    <string name="feedback_share_failed">Tidak dapat membagikan: %1$s</string>
+    <string name="feedback_rendering">Membuat…</string>
+    <string name="feedback_share_as_image">Bagikan sebagai gambar</string>
+    <string name="feedback_share_files">Bagikan file…</string>
+    <string name="feedback_select_unsent">Pilih yang belum terkirim</string>
+    <string name="feedback_send_to">Kirim ke %1$s</string>
+    <string name="feedback_send_again_to">Kirim lagi ke %1$s</string>
+    <string name="feedback_sent_to">Terkirim ke %1$s ✓</string>
+    <string name="feedback_shake_title">Guncang untuk melapor</string>
+    <string name="feedback_shake_summary">Guncang ponsel dengan kuat saat Tessera terbuka untuk membuka layar laporan</string>
+    <string name="feedback_report_issue">Laporkan masalah…</string>
+    <string name="feedback_info">Laporan tetap tersimpan di ponsel ini (Android/data/app.tessera.launcher/files/feedback) sampai Anda membagikannya. “Laporkan di GitHub” menampilkan apa yang akan menjadi publik, lalu membuka issue yang sudah terisi. “Bagikan sebagai gambar” mengirim satu gambar per laporan dengan seluruh laporan tersemat di dalamnya.</string>
+    <string name="feedback_info_target">“Kirim ke %1$s” mengirim gambar tersebut ke %1$s.</string>
+    <string name="feedback_info_select">Tekan lama laporan untuk memilih beberapa.</string>
+    <string name="feedback_saved_reports">Laporan tersimpan (%1$d)</string>
+    <string name="feedback_send_all_unsent">Kirim semua yang belum terkirim (%1$d)</string>
+    <string name="feedback_no_reports">Belum ada laporan.</string>
+    <string name="feedback_no_note">(tanpa catatan)</string>
+    <string name="feedback_part_crash">error</string>
+    <string name="feedback_part_screenshot">screenshot</string>
+    <string name="feedback_part_log">log</string>
+    <string name="feedback_report_on_github">Laporkan di GitHub</string>
+    <string name="feedback_delete_one_title">Hapus laporan ini?</string>
+    <string name="feedback_delete_one_text">Laporan akan dihapus dari ponsel ini.</string>
+    <plurals name="feedback_delete_title">
+        <item quantity="other">Hapus %1$d laporan?</item>
+    </plurals>
+    <plurals name="feedback_delete_text">
+        <item quantity="other">%1$d laporan tersimpan akan dihapus dari ponsel ini.</item>
+    </plurals>
+
+    <!-- Common actions 2 -->
+    <string name="action_close">Tutup</string>
+    <string name="action_discard">Buang</string>
+    <string name="action_save">Simpan</string>
+
+    <!-- Report screen -->
+    <string name="feedback_saved_snackbar">Laporan disimpan (%1$s) · Setelan › Laporan masalah</string>
+    <string name="feedback_report_title">Laporkan masalah</string>
+    <string name="feedback_captured">Direkam %1$s · %2$s</string>
+    <string name="feedback_trigger_shake">guncangan</string>
+    <string name="feedback_trigger_settings">Setelan › Laporkan masalah</string>
+    <string name="feedback_trigger_crash">error pada sesi sebelumnya</string>
+    <string name="feedback_crash_attached">Error terlampir (crash.txt)</string>
+    <string name="feedback_screenshot">Screenshot</string>
+    <string name="feedback_no_screenshot">Tidak ada screenshot.</string>
+    <string name="feedback_no_screenshot_sensitive">Tidak ada screenshot: tab privat sedang terbuka (terlihat) saat laporan dimulai</string>
+    <string name="feedback_what_happened">Apa yang terjadi?</string>
+    <string name="feedback_include_log">Sertakan log</string>
+    <string name="feedback_include_log_summary">Logcat dari proses Tessera sendiri</string>
+    <string name="feedback_report_privacy">Hanya disimpan di ponsel ini. Nama aplikasi dan tab di tab privat tidak disertakan, termasuk dari catatan Anda. “Simpan &amp; laporkan di GitHub” akan menampilkan dulu dengan tepat apa yang akan menjadi publik.</string>
+    <string name="feedback_save_failed">Tidak dapat menyimpan: %1$s</string>
+    <string name="feedback_preparing">Menyiapkan…</string>
+    <string name="feedback_saving">Menyimpan…</string>
+    <string name="feedback_save_and_send_to">Simpan &amp; kirim ke %1$s</string>
+    <string name="feedback_save_and_report_github">Simpan &amp; laporkan di GitHub</string>
+    <string name="feedback_share_chooser">Bagikan laporan masalah</string>
+
+    <!-- Report on GitHub preview -->
+    <string name="github_public_notice">Issue GitHub bersifat publik: siapa pun dapat membaca apa yang Anda kirim. Di bawah ini adalah persis apa yang akan diisikan ke formulir. Anda masih bisa mengubahnya di GitHub, dan tidak ada yang terkirim sampai Anda menekan Submit di sana (Anda memerlukan akun GitHub).</string>
+    <string name="github_field_title">Judul</string>
+    <string name="github_include_details">Sertakan setelan dan tindakan terbaru</string>
+    <string name="github_include_details_summary">Membantu mereproduksi masalah. Dapat berisi nama aplikasi yang Anda gunakan.</string>
+    <string name="github_shortened">Dipersingkat agar muat dalam link. “Salin laporan lengkap” menyalin semuanya, sehingga Anda bisa menempelkannya di GitHub jika membantu.</string>
+    <string name="github_not_sent">Tidak dikirim</string>
+    <string name="github_not_sent_screenshot">Screenshot tidak termasuk dalam link. Jika membantu, bagikan ke tempat yang file-nya bisa Anda pilih (misalnya Files atau Drive), lalu lampirkan di GitHub. Periksa dulu: screenshot dapat menampilkan nama aplikasi.</string>
+    <string name="github_not_sent_with_log">Screenshot dan log tidak termasuk dalam link. Jika membantu, bagikan ke tempat yang file-nya bisa Anda pilih (misalnya Files atau Drive), lalu lampirkan di GitHub. Periksa dulu: keduanya dapat menampilkan nama aplikasi.</string>
+    <string name="github_copy_full_report">Salin laporan lengkap</string>
+    <string name="github_no_browser">Tidak ada aplikasi di ponsel ini yang dapat membuka link web</string>
+    <string name="github_open">Buka GitHub</string>
+    <string name="github_field_empty">(kosong: Anda bisa mengisinya di GitHub)</string>
+
+    <!-- Folder settings -->
+    <string name="folder_default_name">Folder</string>
+    <string name="folder_settings_title">Folder</string>
+    <string name="folder_settings_name">Nama</string>
+    <string name="folder_settings_icon_preview">Pratinjau ikon</string>
+    <string name="folder_preview_grid">Petak</string>
+    <string name="folder_preview_stack">Tumpuk</string>
+    <string name="folder_preview_exact">Persis</string>
+    <string name="folder_preview_exact_hint">Tata letak persis: pratinjau mengikuti susunan folder saat dibuka, termasuk celahnya.</string>
+    <string name="folder_settings_preview_count">Aplikasi di pratinjau: %1$d</string>
+
+    <!-- Home pages -->
+    <string name="home_page_is_home">Halaman utama</string>
+    <string name="home_page_make_home">Jadikan halaman utama</string>
+
+    <!-- Drawer tab menu -->
+    <string name="action_rename">Ganti nama</string>
+    <string name="tab_menu_move_left">Pindah ke kiri</string>
+    <string name="tab_menu_move_right">Pindah ke kanan</string>
+    <string name="tab_menu_make_visible">Jadikan terlihat</string>
+    <string name="tab_menu_make_sensitive">Jadikan privat</string>
+    <string name="tab_rename_title">Ganti nama tab</string>
+    <string name="tab_delete_title">Hapus “%1$s”?</string>
+    <string name="tab_delete_text">Tab akan dihapus. Aplikasinya tetap terinstal dan muncul lagi di “Semua”.</string>
+
+    <!-- Tab visibility -->
+    <string name="tab_visibility_prompt_title">Buka Visibilitas tab</string>
+    <string name="tab_visibility_locked">Tab tersembunyi dilindungi. Buka kunci untuk mengubahnya.</string>
+    <string name="tab_visibility_intro">Tab privat disembunyikan di laci dan terkunci lagi saat laci ditutup atau layar mati. “Sembunyikan aplikasinya dari ‘Semua’” membuat aplikasi suatu tab tidak muncul di halaman “Semua”.</string>
+    <string name="tab_visibility_require_auth">Minta sidik jari atau kunci layar untuk menampilkan</string>
+    <string name="tab_visibility_require_auth_summary">Bertanya sebelum tab tersembunyi muncul, dan sebelum halaman ini atau “Aplikasi tersembunyi” dibuka.</string>
+    <string name="tab_visibility_side">Sisi tab tersembunyi</string>
+    <string name="tab_visibility_side_left">Kiri</string>
+    <string name="tab_visibility_side_right">Kanan</string>
+    <string name="tab_visibility_side_left_hint">Sebelum “Semua”. Tampilkan dengan menarik ke kanan di tab pertama, atau di halaman utama pertama.</string>
+    <string name="tab_visibility_side_right_hint">Setelah tab terakhir. Tampilkan dengan menarik ke kiri di tab terakhir, atau di halaman utama terakhir.</string>
+    <string name="tab_visibility_no_tabs">Belum ada tab.</string>
+    <string name="tab_visibility_order_hint">Tarik ≡ (atau tekan lama tab) untuk mengubah urutan. Tarik grup “Tab privat” ke atas atau ke bawah tab untuk menempatkannya sebelum “Semua” atau setelah tab terakhir.</string>
+    <string name="tab_visibility_tabs_after_all">Tab (setelah “Semua”)</string>
+    <string name="tab_visibility_drag_group">Tarik grup ke atas atau ke bawah tab</string>
+    <string name="tab_visibility_sensitive_group">Tab privat</string>
+    <string name="tab_visibility_group_before_all">sebelum “Semua”</string>
+    <string name="tab_visibility_group_after_last">setelah tab terakhir</string>
+    <string name="tab_visibility_reveal_distance">Jarak tarikan untuk menampilkan</string>
+    <string name="tab_visibility_reveal_distance_summary">Seberapa jauh terus menarik sebelum tab tersembunyi muncul (tarikan pendek hanya meregang). Tarikan yang dimulai dari tepi layar adalah gestur kembali sistem dan tidak pernah dihitung.</string>
+    <string name="action_drag_to_reorder">Tarik untuk mengubah urutan</string>
+    <string name="tab_visibility_tab_sensitive">Privat (tersembunyi sampai ditampilkan)</string>
+    <string name="tab_visibility_tab_hide_from_all">Sembunyikan aplikasinya dari “Semua”</string>
+
+    <!-- Reveal lock -->
+    <string name="reveal_prompt_show_tabs">Tampilkan tab tersembunyi</string>
+    <string name="reveal_prompt_show_apps">Tampilkan aplikasi tersembunyi</string>
+    <string name="reveal_prompt_protect">Lindungi tab tersembunyi</string>
+    <string name="reveal_prompt_unprotect">Berhenti melindungi tab tersembunyi</string>
+    <string name="reveal_prompt_confirm">Konfirmasi bahwa ini Anda</string>
+    <string name="reveal_need_screen_lock">Siapkan kunci layar (PIN, pola, atau sandi) terlebih dahulu</string>
+    <string name="action_unlock">Buka kunci</string>
+    <string name="reveal_hidden_apps_locked">Dilindungi seperti tab tersembunyi</string>
+    <string name="reveal_tap_to_unlock">Ketuk untuk membuka kunci</string>
+
+    <!-- Categories -->
+    <string name="category_games">Game</string>
+    <string name="category_music">Musik</string>
+    <string name="category_video">Video</string>
+    <string name="category_photos">Foto</string>
+    <string name="category_social">Sosial</string>
+    <string name="category_news">Berita</string>
+    <string name="category_travel">Perjalanan</string>
+    <string name="category_productivity">Produktivitas</string>
+    <string name="category_finance">Keuangan</string>
+    <string name="category_shopping">Belanja</string>
+    <string name="category_health">Kesehatan</string>
+    <string name="category_utilities">Utilitas</string>
+    <string name="category_accessibility">Aksesibilitas</string>
+
+    <!-- Sorting apps into tabs -->
+    <string name="menu_mark_seen">Tandai sudah dilihat</string>
+    <string name="menu_move_to_tab">Pindahkan ke tab…</string>
+    <string name="move_to_tab_title">Pindahkan “%1$s” ke</string>
+    <string name="move_to_tab_suggested_new">Disarankan · tab baru</string>
+    <string name="move_to_tab_suggested">Disarankan</string>
+    <string name="move_to_tab_current">Tab saat ini</string>
+    <string name="move_to_tab_sensitive">Tab privat</string>
+    <string name="move_to_tab_new">Tab baru…</string>
+    <string name="move_to_tab_new_name">Nama tab baru</string>
+    <string name="move_to_tab_remove">Hapus dari tab</string>
+    <string name="move_to_tab_not_in_tab">Tidak ada di tab mana pun</string>
+    <string name="action_create">Buat</string>
+    <string name="action_skip">Lewati</string>
+    <plurals name="sort_apps_count">
+        <item quantity="other">%1$d aplikasi untuk diurutkan</item>
+    </plurals>
+    <plurals name="sort_accept_suggestions">
+        <item quantity="other">Terima %1$d saran</item>
+    </plurals>
+    <string name="sort_all_sorted">Semua aplikasi sudah diurutkan. 🎉</string>
+    <string name="badge_new">baru</string>
+    <string name="sort_new_tab_chip">+ %1$s</string>
+    <plurals name="new_apps_chip">
+        <item quantity="other">%1$d aplikasi baru · Urutkan</item>
+    </plurals>
+
+    <!-- Import -->
+    <string name="grid_size">%1$d×%2$d</string>
+    <string name="import_error_open">Tidak dapat membuka file</string>
+    <string name="import_error_not_neo">Ini bukan cadangan NeoLauncher (lcbkp, database peluncur, atau setelan tidak ditemukan)</string>
+    <string name="import_error_not_nova">Ini bukan cadangan Nova Launcher (database peluncur tidak ditemukan)</string>
+    <string name="import_neo_intro">Impor layar utama, dock, folder, dan tab dari cadangan NeoLauncher (.zbk). Buat cadangan di NeoLauncher melalui Settings → Backups dengan “Home screen” dan “Settings” dicentang.</string>
+    <string name="import_nova_intro">Impor layar utama, dock, folder, tab, dan aplikasi tersembunyi dari cadangan Nova Launcher (.novabackup). Buat cadangan di Nova Settings → Backup &amp; import settings → Backup.</string>
+    <string name="import_choose_file">Pilih file cadangan</string>
+    <string name="import_reading">Membaca cadangan…</string>
+    <string name="import_importing">Mengimpor…</string>
+    <string name="import_finished">Impor selesai</string>
+    <string name="import_notes">Catatan</string>
+    <string name="import_backup_of">Cadangan %1$s</string>
+    <string name="import_pages_with_grid">%1$s (%2$s)</string>
+    <string name="import_dock_count">Dock: %1$d</string>
+    <plurals name="import_pages">
+        <item quantity="other">%1$d halaman</item>
+    </plurals>
+    <plurals name="import_items">
+        <item quantity="other">%1$d item</item>
+    </plurals>
+    <plurals name="import_folders">
+        <item quantity="other">%1$d folder</item>
+    </plurals>
+    <plurals name="import_tabs">
+        <item quantity="other">%1$d tab</item>
+    </plurals>
+    <plurals name="import_apps">
+        <item quantity="other">%1$d aplikasi</item>
+    </plurals>
+    <plurals name="import_hidden_apps">
+        <item quantity="other">%1$d aplikasi tersembunyi</item>
+    </plurals>
+    <plurals name="import_custom_labels">
+        <item quantity="other">%1$d nama kustom</item>
+    </plurals>
+    <plurals name="import_missing_apps">
+        <item quantity="other">%1$d aplikasi tidak terinstal di sini dan akan dilewati</item>
+    </plurals>
+    <string name="import_no_settings_nova">Cadangan tidak berisi setelan: ukuran petak diperkirakan dari tata letak.</string>
+    <string name="import_no_settings_neo">Cadangan tidak berisi setelan: tab, aplikasi tersembunyi, dan ukuran petak tidak dapat diimpor.</string>
+    <string name="import_no_database">Cadangan tidak berisi database layar utama.</string>
+    <string name="import_option_replace">Ganti layar utama &amp; dock</string>
+    <string name="import_option_replace_summary">Tata letak saat ini akan dihapus</string>
+    <string name="import_option_tabs">Impor tab</string>
+    <string name="import_option_labels">Nama aplikasi kustom</string>
+    <string name="import_option_settings">Visibilitas label, kolom laci, ukuran dock</string>
+    <string name="import_tab_none_installed">tidak ada yang terinstal</string>
+    <plurals name="import_tab_not_installed">
+        <item quantity="other">%1$d tidak terinstal</item>
+    </plurals>
+    <string name="import_tab_hidden_from_all">disembunyikan dari “Semua”</string>
+    <plurals name="import_conflicts">
+        <item quantity="other">%1$d aplikasi ada di beberapa tab. Tessera menyimpan setiap aplikasi di satu tab saja: tab pertama yang dipilih menurut urutan %2$s.</item>
+    </plurals>
+    <string name="import_show_list">Tampilkan daftar</string>
+    <string name="import_hide_list">Sembunyikan daftar</string>
+    <string name="import_conflict_row">%1$s: %2$s (tidak di %3$s)</string>
+    <string name="import_not_installed">Tidak terinstal: %1$s</string>
+    <plurals name="import_show_skipped">
+        <item quantity="other">Tampilkan %1$d item yang dilewati</item>
+    </plurals>
+    <string name="import_hide_skipped">Sembunyikan item yang dilewati</string>
+    <string name="import_action">Impor</string>
+
+    <!-- Import notes -->
+    <string name="import_note_folder_item_skipped">Folder %1$s: item yang tidak didukung dilewati</string>
+    <string name="import_note_folder_empty">Folder “%1$s” kosong setelah aplikasi dicocokkan</string>
+    <string name="import_note_widget_not_installed">Widget %1$s dilewati: aplikasi tidak terinstal</string>
+    <string name="import_note_widget_rebind">Widget %1$s perlu ditambahkan ulang (ketuk untuk menghubungkan)</string>
+    <string name="import_note_legacy_shortcut">Pintasan lama “%1$s” dilewati</string>
+    <string name="import_note_page_skipped">Halaman %1$d: dilewati, tidak ada item yang terinstal</string>
+    <string name="import_note_pin_failed">Tidak dapat menyematkan pintasan %1$s (apakah Tessera aplikasi layar utama default?)</string>
+    <plurals name="import_note_unknown_container">
+        <item quantity="other">%1$d item di kontainer tak dikenal %2$d</item>
+    </plurals>
+    <string name="import_note_app_without_component">Aplikasi tanpa komponen: %1$s</string>
+    <string name="import_note_shortcut_without_id">Pintasan %1$s: tanpa ID</string>
+    <string name="import_note_nested_folder">Folder bertingkat %1$s</string>
+    <string name="import_note_empty_folder">Folder kosong %1$s</string>
+    <string name="import_note_widget_without_provider">Widget tanpa penyedia</string>
+    <string name="import_note_app_pair">Pasangan aplikasi %1$s</string>
+    <string name="import_note_unsupported_item">Jenis item tidak didukung %1$d (%2$s)</string>
+    <string name="import_note_widget_in_dock">Widget di dock</string>
+    <plurals name="import_note_other_containers">
+        <item quantity="other">%1$d item di kontainer lain</item>
+    </plurals>
+    <string name="import_note_unreadable_groups">Grup laci tidak dapat dibaca</string>
+    <string name="import_note_launcher_action">Tindakan peluncur %1$s</string>
+    <string name="import_note_no_room">Tidak ada ruang di halaman untuk %1$s</string>
+    <plurals name="import_note_moved_to_whole_cell">
+        <item quantity="other">%1$d item di setengah sel (sub-petak) atau yang bertumpuk dipindahkan ke sel utuh terdekat</item>
+    </plurals>
+    <string name="import_note_grid_enlarged">Petak diperbesar menjadi %1$s agar semua item muat (petak cadangan %2$s)</string>
+    <plurals name="import_note_further_dock_pages">
+        <item quantity="other">%1$d item di halaman dock berikutnya</item>
+    </plurals>
+    <plurals name="import_note_groups_without_row">
+        <item quantity="other">%1$d grup tanpa baris drawer_groups</item>
+    </plurals>
+
+    <!-- Common actions 3 -->
+    <string name="action_remove">Hapus</string>
+    <string name="action_done">Selesai</string>
+    <string name="action_apply">Terapkan</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_add">Tambahkan</string>
+    <string name="action_clear">Hapus</string>
+
+    <!-- App and item menus, drop zones -->
+    <string name="menu_app_info">Info aplikasi</string>
+    <string name="menu_uninstall">Uninstal</string>
+    <string name="menu_add_to_home">Tambahkan ke layar utama</string>
+    <string name="menu_edit">Edit</string>
+    <string name="menu_hide">Sembunyikan</string>
+    <string name="menu_widget_resize">Ubah ukuran &amp; pindahkan</string>
+    <string name="menu_widget_settings">Setelan widget</string>
+    <string name="menu_remove_folder">Hapus folder</string>
+    <string name="remove_folder_title">Hapus folder?</string>
+    <plurals name="remove_folder_text">
+        <item quantity="other">Folder dan %1$d pintasan aplikasinya akan dihapus dari layar utama. Aplikasinya tetap terinstal.</item>
+    </plurals>
+    <string name="toast_shortcut_unavailable">Pintasan tidak tersedia lagi</string>
+    <string name="toast_cannot_uninstall">Aplikasi ini tidak dapat diuninstal</string>
+    <string name="toast_no_room_here">Tidak ada ruang di sini</string>
+    <string name="toast_no_room_on_page">Tidak ada ruang di halaman ini</string>
+    <string name="toast_widget_not_reconfigurable">Widget ini tidak dapat dikonfigurasi ulang</string>
+    <string name="toast_added_new_page">Ditambahkan di halaman baru</string>
+    <string name="toast_added_to_home">Ditambahkan ke layar utama</string>
+
+    <!-- App drawer -->
+    <string name="tab_all">Semua</string>
+    <string name="drawer_search_hint">Telusuri aplikasi</string>
+
+    <!-- Home screen edit mode -->
+    <string name="home_new_page">Halaman baru</string>
+    <string name="home_page_grid">Petak</string>
+    <string name="home_delete_page">Hapus halaman</string>
+    <string name="home_add_page">Tambah halaman</string>
+    <string name="home_toolbar_widgets">Widget</string>
+    <string name="home_toolbar_wallpaper">Wallpaper</string>
+    <string name="home_toolbar_settings">Setelan</string>
+
+    <!-- Edit app and page grid dialogs -->
+    <string name="toast_image_unreadable">Tidak dapat membaca gambar itu</string>
+    <string name="edit_app_title">Edit aplikasi</string>
+    <string name="edit_app_adjust_theming_custom">Sesuaikan tema · Kustom</string>
+    <string name="edit_app_choose_icon">Pilih ikon</string>
+    <string name="edit_app_reset_icon">Reset ikon</string>
+    <string name="edit_app_label">Label</string>
+    <string name="page_grid_title">Petak halaman</string>
+    <plurals name="page_grid_misfits">
+        <item quantity="other">%1$d item akan dipindahkan ke sel kosong</item>
+    </plurals>
+    <string name="page_grid_columns">Kolom: %1$d</string>
+    <string name="page_grid_rows">Baris: %1$d</string>
+    <string name="widget_padding">Padding: %1$d dp</string>
+    <string name="widget_scale">Skala: %1$d%%</string>
+
+    <!-- Icon theming editor -->
+    <string name="theme_editor_title">Sesuaikan tema</string>
+    <string name="theme_editor_auto">Otomatis</string>
+    <string name="theme_editor_custom">Kustom</string>
+    <string name="theme_editor_original">Asli</string>
+    <string name="theme_editor_themed">Bertema</string>
+    <string name="theme_editor_source">Sumber</string>
+    <string name="theme_editor_source_glyph">Glyph aplikasi</string>
+    <string name="theme_editor_source_foreground">Latar depan</string>
+    <string name="theme_editor_source_full">Ikon penuh</string>
+    <string name="theme_editor_glyph_from">Glyph dari</string>
+    <string name="theme_editor_brightness">Kecerahan</string>
+    <string name="theme_editor_shape">Bentuk</string>
+    <string name="theme_editor_tones">Nada warna</string>
+    <plurals name="theme_editor_tones_n">
+        <item quantity="other">%1$d nada</item>
+    </plurals>
+    <string name="theme_editor_invert">Balik warna</string>
+    <string name="theme_editor_remove_background">Hapus latar belakang</string>
+    <string name="theme_editor_threshold">Ambang</string>
+    <string name="theme_editor_soft_edges">Tepi halus</string>
+    <string name="theme_editor_contrast">Kontras</string>
+    <string name="theme_editor_size">Ukuran</string>
+
+    <!-- Icons settings -->
+    <string name="icon_preview_themed">Setiap ikon diberi tema dan disesuaikan agar mirip aslinya. Ketuk salah satu untuk menyesuaikannya.</string>
+    <string name="icon_preview_off">Ikon bertema nonaktif.</string>
+    <plurals name="icon_preview_bias">
+        <item quantity="other">Tema otomatis menyesuaikan dengan %1$d ikon yang Anda ubah</item>
+    </plurals>
+    <string name="icon_preview_custom">kustom</string>
+    <string name="custom_icons_title">Ikon kustom</string>
+    <string name="custom_icons_count">Ikon kustom: %1$d</string>
+    <string name="custom_icons_how">Tekan lama aplikasi › Edit › Pilih ikon</string>
+    <plurals name="custom_icons_broken">
+        <item quantity="other">%1$d tidak dapat dibaca · ketuk untuk melihat dan mereset</item>
+    </plurals>
+    <string name="custom_icons_tap">Ketuk untuk melihat dan mereset</string>
+    <string name="custom_icons_unreadable">Gambar tidak dapat dibaca · ikon normal ditampilkan</string>
+    <string name="custom_icons_not_installed">Aplikasi tidak terinstal</string>
+    <string name="custom_icons_gone_one">Gambar sebuah ikon kustom hilang · lihat Setelan › Ikon &amp; tema</string>
+    <plurals name="custom_icons_gone">
+        <item quantity="other">%1$d gambar ikon kustom hilang · lihat Setelan › Ikon &amp; tema</item>
+    </plurals>
+
+    <!-- Widgets and pinning -->
+    <string name="widget_unavailable">Widget tidak tersedia</string>
+    <string name="widget_default_name">Widget</string>
+    <string name="widget_tap_to_add">Ketuk untuk menambahkan</string>
+    <string name="widget_not_installed">Tidak terinstal</string>
+    <string name="pin_add_to_home">Tambahkan ke layar utama</string>
+    <string name="pin_add_widget">Tambahkan widget</string>
+
+    <!-- Activity labels -->
+    <string name="settings_activity_label">Setelan Tessera</string>
+</resources>

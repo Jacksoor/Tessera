@@ -72,6 +72,18 @@ share intent to point at your app. Builds without the folder (CI, F-Droid, relea
 - By contributing you agree that your contribution is licensed under GPL-3.0-or-later, like the rest
   of Tessera.
 
+### AI-assisted contributions
+
+Tessera itself is built with AI agents, and AI-assisted pull requests are welcome, on one condition:
+**the change has already been reviewed by a second agent with fresh context** (a new session that
+gets the diff and the goal, not the author's reasoning) before you open the pull request.
+
+- Say in the pull request which tools or models you used, and that the fresh-context review happened.
+- Include the review's findings and what you changed because of them (or why not).
+- You are responsible for the change: you've read it, run the tests and tried it on a device or
+  emulator.
+- Mark AI-written commits with a `Co-Authored-By:` trailer, as this repository does.
+
 ## Releases
 
 Maintainers release with `tools/release.sh`:

@@ -12,3 +12,10 @@
 - [ ] Database changes come with a new schema version and a migration
 - [ ] No new permissions, network access or non-free dependencies (or discussed in an issue first)
 - [ ] I agree to license my contribution under GPL-3.0-or-later
+
+## AI assistance
+
+<!-- Leave empty if you didn't use AI. Otherwise: which tools/models, and the findings of the
+     fresh-context review by a second agent (required, see CONTRIBUTING.md). -->
+
+- [ ] No AI used, or: AI-assisted, and reviewed by a second agent with fresh context before opening this PR

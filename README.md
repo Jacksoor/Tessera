@@ -98,10 +98,18 @@ instead: `TESSERA_KEYSTORE_FILE`, `TESSERA_KEYSTORE_PASSWORD`, `TESSERA_KEYSTORE
 `v1.0.1`. Pushing the tag starts the release workflow, which builds the signed APK and publishes the
 GitHub release. See [CONTRIBUTING.md](CONTRIBUTING.md#releases).
 
+## Built with AI
+
+Tessera is developed with AI assistance. Most of the code was written by Claude (Anthropic) agents,
+directed, tested and reviewed by the maintainer on real devices; that is why Claude shows up in the
+contributors list. Design decisions, priorities and releases are the maintainer's.
+
 ## Contributing
 
-Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for a tour of the code.
+Bug reports, ideas and pull requests are welcome, including AI-assisted ones (see
+[AI-assisted contributions](CONTRIBUTING.md#ai-assisted-contributions)). See
+[CONTRIBUTING.md](CONTRIBUTING.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for a tour of the
+code.
 
 ## License
 

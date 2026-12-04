@@ -39,7 +39,7 @@ object NeoImportMapper {
     fun map(backup: NeoBackup): ImportedLayout {
         val prefs = backup.prefs
         val legacy = backup.legacyPrefs
-        val skipped = ArrayList<String>()
+        val skipped = ArrayList<ImportNote>()
         val rows = backup.favorites
 
         // grid size: prefs, else derived from content
@@ -53,38 +53,38 @@ object NeoImportMapper {
 
         val children = rows.filter { it.container > 0 }.groupBy { it.container }
         val folderIds = rows.filter { it.itemType == NeoFavoriteRow.TYPE_FOLDER }.map { it.id }.toSet()
-        children.keys.filter { it !in folderIds }.forEach { skipped += "${children.getValue(it).size} item(s) in unknown container $it" }
+        children.keys.filter { it !in folderIds }.forEach { skipped += ImportNote.UnknownContainer(children.getValue(it).size, it) }
 
         fun convert(row: NeoFavoriteRow, inFolder: Boolean): ImportedItem? {
             val label = row.title?.takeIf { it.isNotBlank() }
             return when (row.itemType) {
                 NeoFavoriteRow.TYPE_APP -> {
                     val c = row.intent?.let { NeoStrings.intentComponent(it, row.profileId) }
-                    if (c == null) { skipped += "App without component: ${label ?: row.id}"; null } else ImportedItem.App(c)
+                    if (c == null) { skipped += ImportNote.AppWithoutComponent(label ?: row.id.toString()); null } else ImportedItem.App(c)
                 }
                 NeoFavoriteRow.TYPE_DEEP_SHORTCUT -> {
                     val ex = row.intent?.let(NeoStrings::intentExtras).orEmpty()
                     val pkg = ex["package"] ?: ex["component"]?.substringBefore('/')
                     val id = ex["S.shortcut_id"]
-                    if (pkg == null || id == null) { skipped += "Shortcut ${label ?: row.id}: no id"; null }
+                    if (pkg == null || id == null) { skipped += ImportNote.ShortcutWithoutId(label ?: row.id.toString()); null }
                     else ImportedItem.DeepShortcut(pkg, id, label, row.profileId)
                 }
                 NeoFavoriteRow.TYPE_SHORTCUT -> row.intent?.let { ImportedItem.LegacyShortcut(it, label, row.profileId) }
                 NeoFavoriteRow.TYPE_FOLDER -> {
-                    if (inFolder) { skipped += "Nested folder ${label ?: row.id}"; return null }
+                    if (inFolder) { skipped += ImportNote.NestedFolder(label ?: row.id.toString()); return null }
                     val kids = children[row.id].orEmpty()
                         .sortedWith(compareBy({ it.rank }, { it.cellY }, { it.cellX }, { it.id }))
                         .mapNotNull { convert(it, inFolder = true) }
-                    if (kids.isEmpty()) { skipped += "Empty folder ${label ?: row.id}"; null }
+                    if (kids.isEmpty()) { skipped += ImportNote.EmptyFolder(label ?: row.id.toString()); null }
                     else ImportedItem.Folder(label ?: "", kids)
                 }
                 NeoFavoriteRow.TYPE_APPWIDGET, NeoFavoriteRow.TYPE_CUSTOM_APPWIDGET -> {
                     if (inFolder) return null
                     val p = row.appWidgetProvider?.let { NeoStrings.parseComponent(it, row.profileId) }
-                    if (p == null) { skipped += "Widget without provider"; null } else ImportedItem.Widget(p)
+                    if (p == null) { skipped += ImportNote.WidgetWithoutProvider; null } else ImportedItem.Widget(p)
                 }
-                NeoFavoriteRow.TYPE_APP_PAIR -> { skipped += "App pair ${label ?: row.id}"; null }
-                else -> { skipped += "Unsupported item type ${row.itemType} (${label ?: row.id})"; null }
+                NeoFavoriteRow.TYPE_APP_PAIR -> { skipped += ImportNote.AppPair(label ?: row.id.toString()); null }
+                else -> { skipped += ImportNote.UnsupportedItem(row.itemType, label ?: row.id.toString()); null }
             }
         }
 
@@ -108,11 +108,11 @@ object NeoImportMapper {
             .sortedWith(compareBy({ it.screen }, { it.cellX }, { it.rank }))
             .mapNotNull { convert(it, false) }
             .filter {
-                if (it is ImportedItem.Widget) { skipped += "Widget in dock"; false } else true
+                if (it is ImportedItem.Widget) { skipped += ImportNote.WidgetInDock; false } else true
             }
 
         rows.filter { it.container < 0 && it.container != CONTAINER_DESKTOP && it.container != CONTAINER_HOTSEAT }
-            .takeIf { it.isNotEmpty() }?.let { skipped += "${it.size} item(s) in prediction/other containers" }
+            .takeIf { it.isNotEmpty() }?.let { skipped += ImportNote.OtherContainers(it.size) }
 
         // drawer tabs
         val tabs = ArrayList<ImportedTab>()
@@ -173,10 +173,10 @@ object NeoImportMapper {
     }
 
     /** Parses Neo's AppGroups JSON (`{"version":2,"tabs":[…]}`). */
-    fun parseGroups(json: String?, origin: ImportedTabOrigin, skipped: MutableList<String> = ArrayList()): List<ImportedTab> {
+    fun parseGroups(json: String?, origin: ImportedTabOrigin, skipped: MutableList<ImportNote> = ArrayList()): List<ImportedTab> {
         if (json.isNullOrBlank()) return emptyList()
         val root = runCatching { MiniJson.parse(json) as? Map<*, *> }.getOrNull() ?: run {
-            skipped += "Unreadable drawer groups JSON"
+            skipped += ImportNote.UnreadableDrawerGroups
             return emptyList()
         }
         val groups = root["tabs"] as? List<*> ?: return emptyList()

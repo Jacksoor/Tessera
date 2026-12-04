@@ -1,5 +1,6 @@
 package app.tessera.launcher.features.icons
 
+import app.tessera.launcher.R
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -117,8 +118,8 @@ class CustomIconStore(private val context: Context) {
         val n = _unreadable.value.size
         android.os.Handler(android.os.Looper.getMainLooper()).post {
             Toast.makeText(context,
-                if (n == 1) "A custom icon's image is gone · see Settings › Icons & theme"
-                else "$n custom icon images are gone · see Settings › Icons & theme",
+                if (n == 1) context.getString(R.string.custom_icons_gone_one)
+                else context.resources.getQuantityString(R.plurals.custom_icons_gone, n, n),
                 Toast.LENGTH_LONG).show()
         }
     }

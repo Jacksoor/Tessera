@@ -1,5 +1,7 @@
 package app.tessera.launcher.features.home
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import android.app.Application
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -78,7 +80,7 @@ object HomePage {
         }
         val mod = Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value }
         if (isHome) {
-            FilledIconButton(onClick = {}, modifier = mod) { Icon(Icons.Rounded.Home, "Home page") }
+            FilledIconButton(onClick = {}, modifier = mod) { Icon(Icons.Rounded.Home, stringResource(R.string.home_page_is_home)) }
         } else {
             FilledTonalIconButton(
                 onClick = {
@@ -87,7 +89,7 @@ object HomePage {
                     scope.launch { set(app, screen.id) }
                 },
                 modifier = mod,
-            ) { Icon(Icons.Outlined.Home, "Make this the home page") }
+            ) { Icon(Icons.Outlined.Home, stringResource(R.string.home_page_make_home)) }
         }
         Spacer(Modifier.width(8.dp))
     }

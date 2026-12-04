@@ -1,5 +1,7 @@
 package app.tessera.launcher.features.tabs
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import android.app.Application
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -45,21 +47,21 @@ fun DrawerTabMenu(p: DrawerTabMenuParams) {
     val tab = p.tab
     val side = app.graph.settings.settings.collectAsState(null).value?.sensitiveRevealSide ?: return
     val entries = buildList {
-        add(MenuEntry("Rename", Icons.Rounded.Edit) {
+        add(MenuEntry(stringResource(R.string.action_rename), Icons.Rounded.Edit) {
             p.host.showDialog { close -> RenameDialog(tab.name, close) { name -> scope.launch { TabActions.rename(app, tab.id, name) } } }
         })
-        if (TabActions.canStep(p.allTabs, tab.id, -1, side)) add(MenuEntry("Move left", Icons.AutoMirrored.Rounded.ArrowBack) {
+        if (TabActions.canStep(p.allTabs, tab.id, -1, side)) add(MenuEntry(stringResource(R.string.tab_menu_move_left), Icons.AutoMirrored.Rounded.ArrowBack) {
             scope.launch { TabActions.step(app, tab.id, -1) }; p.follow(tab.id)
         })
-        if (TabActions.canStep(p.allTabs, tab.id, +1, side)) add(MenuEntry("Move right", Icons.AutoMirrored.Rounded.ArrowForward) {
+        if (TabActions.canStep(p.allTabs, tab.id, +1, side)) add(MenuEntry(stringResource(R.string.tab_menu_move_right), Icons.AutoMirrored.Rounded.ArrowForward) {
             scope.launch { TabActions.step(app, tab.id, +1) }; p.follow(tab.id)
         })
-        if (tab.sensitive) add(MenuEntry("Make visible", Icons.Rounded.LockOpen) {
+        if (tab.sensitive) add(MenuEntry(stringResource(R.string.tab_menu_make_visible), Icons.Rounded.LockOpen) {
             scope.launch { TabActions.setSensitive(app, tab.id, false) }; p.follow(tab.id)
-        }) else add(MenuEntry("Make sensitive", Icons.Rounded.Lock) {
+        }) else add(MenuEntry(stringResource(R.string.tab_menu_make_sensitive), Icons.Rounded.Lock) {
             scope.launch { TabActions.setSensitive(app, tab.id, true) }; p.follow(tab.id)
         })
-        add(MenuEntry("Delete", Icons.Rounded.Delete) {
+        add(MenuEntry(stringResource(R.string.action_delete), Icons.Rounded.Delete) {
             p.host.showDialog { close -> DeleteDialog(tab.name, close) { scope.launch { TabActions.delete(app, tab.id) } } }
         })
     }
@@ -75,7 +77,7 @@ private fun RenameDialog(current: String, close: () -> Unit, onRename: (String) 
     val submit = { if (ok) { onRename(value.text); close() } }
     AlertDialog(
         onDismissRequest = close,
-        title = { Text("Rename tab") },
+        title = { Text(stringResource(R.string.tab_rename_title)) },
         text = {
             OutlinedTextField(
                 value, { value = it }, singleLine = true,
@@ -84,8 +86,8 @@ private fun RenameDialog(current: String, close: () -> Unit, onRename: (String) 
                 modifier = Modifier.focusRequester(focus),
             )
         },
-        confirmButton = { TextButton(onClick = submit, enabled = ok) { Text("Rename") } },
-        dismissButton = { TextButton(onClick = close) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = submit, enabled = ok) { Text(stringResource(R.string.action_rename)) } },
+        dismissButton = { TextButton(onClick = close) { Text(stringResource(R.string.action_cancel)) } },
     )
 }
 
@@ -93,9 +95,9 @@ private fun RenameDialog(current: String, close: () -> Unit, onRename: (String) 
 private fun DeleteDialog(name: String, close: () -> Unit, onDelete: () -> Unit) {
     AlertDialog(
         onDismissRequest = close,
-        title = { Text("Delete \"$name\"?") },
-        text = { Text("The tab is removed. Its apps stay installed and show in All again.") },
-        confirmButton = { TextButton(onClick = { onDelete(); close() }) { Text("Delete") } },
-        dismissButton = { TextButton(onClick = close) { Text("Cancel") } },
+        title = { Text(stringResource(R.string.tab_delete_title, name)) },
+        text = { Text(stringResource(R.string.tab_delete_text)) },
+        confirmButton = { TextButton(onClick = { onDelete(); close() }) { Text(stringResource(R.string.action_delete)) } },
+        dismissButton = { TextButton(onClick = close) { Text(stringResource(R.string.action_cancel)) } },
     )
 }

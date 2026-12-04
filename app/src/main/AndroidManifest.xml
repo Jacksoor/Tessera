@@ -61,7 +61,7 @@
         <activity
             android:name=".settings.SettingsActivity"
             android:exported="true"
-            android:label="Tessera settings"
+            android:label="@string/settings_activity_label"
             android:theme="@style/Theme.Tessera.Settings"
             android:taskAffinity="app.tessera.launcher.settings">
             <intent-filter>
@@ -73,7 +73,7 @@
         <activity
             android:name=".features.feedback.FeedbackActivity"
             android:exported="false"
-            android:label="Report an issue"
+            android:label="@string/feedback_report_title"
             android:theme="@style/Theme.Tessera.Settings"
             android:taskAffinity=""
             android:excludeFromRecents="true"

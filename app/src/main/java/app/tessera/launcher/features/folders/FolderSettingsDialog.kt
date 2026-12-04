@@ -1,5 +1,7 @@
 package app.tessera.launcher.features.folders
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,24 +41,33 @@ fun FolderSettingsDialog(folder: FolderEntity, manager: FolderManager, onDismiss
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Folder") },
+        title = { Text(stringResource(R.string.folder_settings_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                OutlinedTextField(name, { name = it }, label = { Text("Name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                Text("Icon preview", style = MaterialTheme.typography.labelLarge)
+                OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.folder_settings_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                Text(stringResource(R.string.folder_settings_icon_preview), style = MaterialTheme.typography.labelLarge)
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                     FolderPreviewStyle.entries.forEachIndexed { i, s ->
                         SegmentedButton(style == s, { style = s }, SegmentedButtonDefaults.itemShape(i, FolderPreviewStyle.entries.size), icon = {}) {
-                            Text(s.shortLabel, maxLines = 1)
+                            Text(
+                                stringResource(
+                                    when (s) {
+                                        FolderPreviewStyle.GRID -> R.string.folder_preview_grid
+                                        FolderPreviewStyle.STACK -> R.string.folder_preview_stack
+                                        FolderPreviewStyle.SPATIAL -> R.string.folder_preview_exact
+                                    },
+                                ),
+                                maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            )
                         }
                     }
                 }
                 if (style == FolderPreviewStyle.SPATIAL) {
-                    Text("Exact layout: the preview mirrors the open folder's arrangement, gaps included.", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.folder_preview_exact_hint), style = MaterialTheme.typography.bodySmall)
                 }
-                Text("Apps in preview: ${count.roundToInt()}", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.folder_settings_preview_count, count.roundToInt()), style = MaterialTheme.typography.labelLarge)
                 Slider(count, { count = it }, valueRange = 1f..9f, steps = 7)
-                TextButton(onClick = { scope.launch { manager.compact(folder.id) } }) { Text("Tidy up (close gaps)") }
+                TextButton(onClick = { scope.launch { manager.compact(folder.id) } }) { Text(stringResource(R.string.folder_menu_tidy)) }
             }
         },
         confirmButton = {
@@ -70,8 +81,8 @@ fun FolderSettingsDialog(folder: FolderEntity, manager: FolderManager, onDismiss
                     )
                     onDismiss()
                 }
-            }) { Text("Save") }
+            }) { Text(stringResource(R.string.action_save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
 }

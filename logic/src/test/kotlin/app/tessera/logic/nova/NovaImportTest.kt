@@ -1,5 +1,6 @@
 package app.tessera.logic.nova
 
+import app.tessera.logic.neo.ImportNote
 import app.tessera.logic.neo.ImportedItem
 import app.tessera.logic.neo.ImportedTabOrigin
 import app.tessera.logic.neo.NeoComponent
@@ -72,7 +73,7 @@ class NovaImportTest {
         assertEquals(4, widget.spanX); assertEquals(2, widget.spanY) // 1.5 rows rounded up
         val half = p0.first { (it.item as? ImportedItem.App)?.component?.packageName == "com.android.settings" }
         assertEquals(4 to 2, half.cellX to half.cellY) // y 2.5 → row 2 (free)
-        assertTrue(l.skipped.any { it.startsWith("2 item(s) on half cells") })
+        assertTrue(l.skipped.contains(ImportNote.MovedToWholeCell(2)))
         val folder = p0.map { it.item }.filterIsInstance<ImportedItem.Folder>().single()
         assertEquals("Google", folder.title)
         // by rank: Maps(0), Gmail(1), Photos(2), missing(3)
@@ -82,7 +83,7 @@ class NovaImportTest {
         )
         // page 2: YouTube (custom title), Tools folder; the Nova action is skipped
         assertEquals(2, l.pages[1].items.size)
-        assertTrue(l.skipped.any { it.startsWith("Nova action") })
+        assertTrue(l.skipped.any { it is ImportNote.LauncherAction })
         assertEquals("Tube", l.customLabels[NeoComponent("com.google.android.youtube", "com.google.android.youtube.app.honeycomb.Shell\$HomeActivity")])
         // default page 1 is an index → second page
         assertEquals(1, l.homePageIndex)
@@ -91,7 +92,7 @@ class NovaImportTest {
         assertEquals(listOf("com.google.android.dialer", "com.google.android.apps.messaging", "com.android.chrome"),
             l.dock.map { (it as ImportedItem.App).component.packageName })
         assertEquals(5, l.dockColumns)
-        assertTrue(l.skipped.any { it.contains("further dock pages") })
+        assertTrue(l.skipped.any { it is ImportNote.FurtherDockPages })
         assertEquals(5, l.drawerColumns)
 
         // drawer groups in tabOrder (Nova's own Apps tab and the -100 index are left out);
@@ -126,7 +127,7 @@ class NovaImportTest {
         val l = NovaImportMapper.map(b)
         assertEquals(6, l.pages[0].columns)
         assertEquals(7, l.pages[0].rows)
-        assertTrue(l.skipped.any { it.startsWith("Grid enlarged") })
+        assertTrue(l.skipped.any { it is ImportNote.GridEnlarged })
     }
 
     @Test
@@ -166,8 +167,8 @@ class NovaImportTest {
         val items = l.pages[0].items.map { it.item }
         assertEquals(ImportedItem.DeepShortcut("a.b", "s1", "Pin", 0), items[0])
         assertTrue(items[1] is ImportedItem.Widget)
-        assertTrue(l.skipped.any { it.startsWith("Unsupported item type 99") })
-        assertTrue(l.skipped.contains("Widget in dock"))
+        assertTrue(l.skipped.any { it is ImportNote.UnsupportedItem && it.type == 99 })
+        assertTrue(l.skipped.contains(ImportNote.WidgetInDock))
         assertTrue(l.dock.isEmpty())
     }
 
@@ -217,7 +218,7 @@ class NovaImportTest {
         val rows = (0 until 5).map { NovaFavoriteRow(it.toLong(), "T$it", intent("a.b/.A$it"), -100, 0, 0, 0, 1, 1, 0, halfCell = true) }
         val l = NovaImportMapper.map(NovaBackup(rows, prefs = mapOf("desktop_grid" to "2x2")))
         assertEquals(4, l.pages[0].items.size)
-        assertTrue(l.skipped.any { it.startsWith("No room on page") })
+        assertTrue(l.skipped.any { it is ImportNote.NoRoomOnPage })
     }
 
     @Test

@@ -1,5 +1,7 @@
 package app.tessera.launcher.ui.home
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -243,15 +245,15 @@ private fun HomePage(
                     androidx.compose.animation.AnimatedVisibility(ui.newPageId == screen.id, enter = fadeIn(), exit = fadeOut()) {
                         Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primaryContainer,
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
-                            Text("New page", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+                            Text(stringResource(R.string.home_new_page), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                         }
                     }
                 }
                 LauncherHooks.editPageAction(screen)
-                FilledTonalIconButton(onClick = { ui.gridEditorFor = screen }) { Icon(Icons.Rounded.GridView, "Grid") }
+                FilledTonalIconButton(onClick = { ui.gridEditorFor = screen }) { Icon(Icons.Rounded.GridView, stringResource(R.string.home_page_grid)) }
                 Spacer(Modifier.width(8.dp))
                 if (home.screens.size > 1) {
-                    FilledTonalIconButton(onClick = { actions.deleteScreen(screen) }) { Icon(Icons.Rounded.Delete, "Delete page") }
+                    FilledTonalIconButton(onClick = { actions.deleteScreen(screen) }) { Icon(Icons.Rounded.Delete, stringResource(R.string.home_delete_page)) }
                 }
             }
         }
@@ -515,7 +517,7 @@ private fun PageIndicator(count: Int, pager: PagerState, homeIndex: Int = 0) {
                 Box(Modifier.padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
                     Icon(Icons.Rounded.Home, null, Modifier.size(if (selected) 15.dp else 13.dp), tint = IndicatorHalo)
                     Icon(
-                        Icons.Rounded.Home, "Home page",
+                        Icons.Rounded.Home, stringResource(R.string.home_page_is_home),
                         Modifier.size(if (selected) 13.dp else 11.dp),
                         tint = Color.White.copy(alpha = if (selected) 0.95f else 0.6f),
                     )
@@ -544,7 +546,7 @@ private fun AddPageCard(onAdd: () -> Unit) {
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 Icon(Icons.Rounded.Add, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.primary)
-                Text("Add page", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.home_add_page), style = MaterialTheme.typography.titleMedium)
             }
         }
     }
@@ -555,10 +557,10 @@ private fun EditToolbar(actions: HomeActions, modifier: Modifier) {
     val ui = LocalLauncherUi.current
     Surface(shape = RoundedCornerShape(32.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, shadowElevation = 6.dp, modifier = modifier) {
         Row(Modifier.padding(horizontal = 8.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            ToolbarButton(Icons.Rounded.Widgets, "Widgets", actions.openWidgets)
-            ToolbarButton(Icons.Rounded.Wallpaper, "Wallpaper", actions.openWallpaper)
-            ToolbarButton(Icons.Rounded.Settings, "Settings", actions.openSettings)
-            ToolbarButton(Icons.Rounded.Check, "Done") { ui.editMode = false }
+            ToolbarButton(Icons.Rounded.Widgets, stringResource(R.string.home_toolbar_widgets), actions.openWidgets)
+            ToolbarButton(Icons.Rounded.Wallpaper, stringResource(R.string.home_toolbar_wallpaper), actions.openWallpaper)
+            ToolbarButton(Icons.Rounded.Settings, stringResource(R.string.home_toolbar_settings), actions.openSettings)
+            ToolbarButton(Icons.Rounded.Check, stringResource(R.string.action_done)) { ui.editMode = false }
         }
     }
 }

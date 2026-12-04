@@ -1,5 +1,6 @@
 package app.tessera.launcher.features
 
+import app.tessera.launcher.R
 import android.app.Application
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
@@ -75,19 +76,19 @@ object Features {
         }
         LauncherHooks.folderMenuContributors += FolderMenuContributor { folder, _ ->
             listOf(
-                AppMenuAction("folder_settings", "Folder settings", Icons.Outlined.Tune) { host ->
+                AppMenuAction("folder_settings", app.getString(R.string.folder_menu_settings), Icons.Outlined.Tune) { host ->
                     host.showDialog { dismiss -> FolderSettingsDialog(folder, folders, dismiss) }
                 },
-                AppMenuAction("folder_tidy", "Tidy up (close gaps)", Icons.Outlined.CleaningServices) { host ->
+                AppMenuAction("folder_tidy", app.getString(R.string.folder_menu_tidy), Icons.Outlined.CleaningServices) { host ->
                     app.graph.appScope.launch { folders.compact(folder.id) }
-                    host.toast("Folder tidied up")
+                    host.toast(app.getString(R.string.folder_tidied_toast))
                 },
             )
         }
         LauncherHooks.appMenuContributors += AppMenuContributor { ctx ->
             val fid = ctx.folderId ?: return@AppMenuContributor emptyList()
             listOf(
-                AppMenuAction("folder_remove", "Remove from folder", Icons.Outlined.Logout) { _ ->
+                AppMenuAction("folder_remove", app.getString(R.string.folder_menu_remove_app), Icons.Outlined.Logout) { _ ->
                     app.graph.appScope.launch {
                         val slot = app.graph.db.folders().getSlots(fid)
                             .firstOrNull { it.componentKey == ctx.app.key.componentKey && it.userSerial == ctx.app.key.userSerial }
@@ -154,19 +155,19 @@ object Features {
 
         // ---------------- settings pages
         LauncherHooks.settingsPages += SettingsPageEntry(
-            "feedback_reports", "Feedback reports", "Shake to report, Report an issue…, saved reports", Icons.Outlined.BugReport,
+            "feedback_reports", R.string.feedback_settings_title, R.string.feedback_settings_summary, Icons.Outlined.BugReport,
         ) { FeedbackSettingsScreen() }
         LauncherHooks.settingsPages += SettingsPageEntry(
-            "neo_import", "Import from NeoLauncher", "Home screens, dock, folders, drawer tabs", Icons.Outlined.Download,
+            "neo_import", R.string.import_neo_title, R.string.import_summary, Icons.Outlined.Download,
         ) { NeoImportScreen() }
         LauncherHooks.settingsPages += SettingsPageEntry(
-            "nova_import", "Import from Nova Launcher", "Home screens, dock, folders, drawer tabs", Icons.Outlined.Download,
+            "nova_import", R.string.import_nova_title, R.string.import_summary, Icons.Outlined.Download,
         ) { NovaImportScreen() }
         LauncherHooks.settingsPages += SettingsPageEntry(
-            "sensitive_tabs", "Tab visibility", "Tab order, sensitive tabs, hide from All, reveal distance", Icons.Outlined.Lock,
+            "sensitive_tabs", R.string.tab_visibility_title, R.string.tab_visibility_summary, Icons.Outlined.Lock,
         ) { TabVisibilityScreen() }
         LauncherHooks.settingsPages += SettingsPageEntry(
-            "sort_apps", "Sort apps into tabs", "Suggestions for new and uncategorized apps", Icons.Outlined.AutoAwesome,
+            "sort_apps", R.string.sort_apps_title, R.string.sort_apps_summary, Icons.Outlined.AutoAwesome,
         ) { QuickSortContent(app, lazy = false) }
     }
 }

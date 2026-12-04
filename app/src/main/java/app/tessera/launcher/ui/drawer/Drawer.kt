@@ -1,5 +1,7 @@
 package app.tessera.launcher.ui.drawer
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
@@ -281,7 +283,7 @@ fun AppDrawer(
                         Tab(
                             selected = tabPager.currentPage == i,
                             onClick = { scope.launch { tabPager.animateScrollToPage(i) } },
-                            text = { Text(p.tab?.name ?: "All") },
+                            text = { Text(p.tab?.name ?: stringResource(R.string.tab_all)) },
                             modifier = Modifier
                                 .graphicsLayer {
                                     alpha = appear.value.coerceIn(0f, 1f); scaleX = 0.6f + 0.4f * appear.value; scaleY = scaleX
@@ -558,10 +560,10 @@ private fun SearchBar(query: String, onQuery: (String) -> Unit, onGo: () -> Unit
         value = query,
         onValueChange = onQuery,
         modifier = modifier.fillMaxWidth(),
-        placeholder = { Text("Search apps") },
+        placeholder = { Text(stringResource(R.string.drawer_search_hint), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
         leadingIcon = { Icon(Icons.Rounded.Search, null) },
         trailingIcon = {
-            if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) { Icon(Icons.Rounded.Close, "Clear") }
+            if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) { Icon(Icons.Rounded.Close, stringResource(R.string.action_clear)) }
         },
         singleLine = true,
         shape = RoundedCornerShape(28.dp),

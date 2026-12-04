@@ -1,5 +1,9 @@
 package app.tessera.launcher.settings
 
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.material.icons.rounded.Language
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import app.tessera.launcher.BuildConfig
 import android.os.Bundle
@@ -126,7 +130,7 @@ private fun SettingsNav(s: LauncherSettings, smoke: Boolean, startRoute: String?
         composable(Routes.ICONS) { IconsPage(s) { nav.popBackStack() } }
         composable(Routes.ABOUT) { AboutPage { nav.popBackStack() } }
         LauncherHooks.settingsPages.forEach { page ->
-            composable(page.route) { SettingsScaffold(page.title, { nav.popBackStack() }) { page.content() } /* contract: see SettingsPageEntry */ }
+            composable(page.route) { SettingsScaffold(stringResource(page.title), { nav.popBackStack() }) { page.content() } /* contract: see SettingsPageEntry */ }
         }
     }
     val current by nav.currentBackStackEntryAsState()
@@ -146,7 +150,7 @@ fun SettingsScaffold(title: String, onBack: () -> Unit, content: @Composable () 
                 title = { Text(title) },
                 navigationIcon = {
                     FilledTonalIconButton(onClick = onBack, modifier = Modifier.padding(start = 8.dp)) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back))
                     }
                 },
                 scrollBehavior = behavior,
@@ -232,24 +236,24 @@ private fun <T> pref(): (Preferences.Key<T>, T) -> Unit {
 @Composable
 private fun MainPage(onBack: () -> Unit, go: (String) -> Unit) {
     val ctx = LocalContext.current
-    SettingsScaffold("Tessera", onBack) {
-        PreferenceGroup("Look & layout", listOf(
-            { i, l -> PreferenceItem("Home screen", "Grid, labels, pages", i, l, Icons.Rounded.Home) { go(Routes.HOME) } },
-            { i, l -> PreferenceItem("Dock", "Columns, visibility", i, l, Icons.Rounded.Dock) { go(Routes.DOCK) } },
-            { i, l -> PreferenceItem("App drawer", "Grid, tabs, labels", i, l, Icons.Rounded.Apps) { go(Routes.DRAWER) } },
-            { i, l -> PreferenceItem("Folders", "Labels and look", i, l, Icons.Rounded.Folder) { go(Routes.FOLDERS) } },
-            { i, l -> PreferenceItem("Icons & theme", "Themed icons, Material You", i, l, Icons.Rounded.Palette) { go(Routes.ICONS) } },
+    SettingsScaffold(stringResource(R.string.app_name), onBack) {
+        PreferenceGroup(stringResource(R.string.settings_group_look), listOf(
+            { i, l -> PreferenceItem(stringResource(R.string.settings_home_title), stringResource(R.string.settings_home_summary), i, l, Icons.Rounded.Home) { go(Routes.HOME) } },
+            { i, l -> PreferenceItem(stringResource(R.string.settings_dock_title), stringResource(R.string.settings_dock_summary), i, l, Icons.Rounded.Dock) { go(Routes.DOCK) } },
+            { i, l -> PreferenceItem(stringResource(R.string.settings_drawer_title), stringResource(R.string.settings_drawer_summary), i, l, Icons.Rounded.Apps) { go(Routes.DRAWER) } },
+            { i, l -> PreferenceItem(stringResource(R.string.settings_folders_title), stringResource(R.string.settings_folders_summary), i, l, Icons.Rounded.Folder) { go(Routes.FOLDERS) } },
+            { i, l -> PreferenceItem(stringResource(R.string.settings_icons_title), stringResource(R.string.settings_icons_summary), i, l, Icons.Rounded.Palette) { go(Routes.ICONS) } },
         ))
         if (LauncherHooks.settingsPages.isNotEmpty()) {
-            PreferenceGroup("Features", LauncherHooks.settingsPages.map { p ->
-                { i: Int, l: Int -> PreferenceItem(p.title, p.summary, i, l, p.icon) { go(p.route) } }
+            PreferenceGroup(stringResource(R.string.settings_group_features), LauncherHooks.settingsPages.map { p ->
+                { i: Int, l: Int -> PreferenceItem(stringResource(p.title), stringResource(p.summary), i, l, p.icon) { go(p.route) } }
             })
         }
-        PreferenceGroup("Other", listOf(
-            { i, l -> PreferenceItem("Default home app", "Make Tessera your launcher", i, l, Icons.Rounded.Home) {
+        PreferenceGroup(stringResource(R.string.settings_group_other), listOf(
+            { i, l -> PreferenceItem(stringResource(R.string.settings_default_home_title), stringResource(R.string.settings_default_home_summary), i, l, Icons.Rounded.Home) {
                 ctx.startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
             } },
-            { i, l -> PreferenceItem("About", "Version", i, l, Icons.Rounded.Info) { go(Routes.ABOUT) } },
+            { i, l -> PreferenceItem(stringResource(R.string.settings_about_title), stringResource(R.string.settings_about_summary), i, l, Icons.Rounded.Info) { go(Routes.ABOUT) } },
         ))
     }
 }
@@ -257,16 +261,16 @@ private fun MainPage(onBack: () -> Unit, go: (String) -> Unit) {
 @Composable
 private fun HomePage(s: LauncherSettings, onBack: () -> Unit) {
     val setB = pref<Boolean>(); val setI = pref<Int>()
-    SettingsScaffold("Home screen", onBack) {
-        PreferenceGroup("Labels", listOf(
-            { i, l -> SwitchPref("Hide app labels", "On home screens", s.hideAppLabels, i, l) { setB(Keys.hideAppLabels, it) } },
-            { i, l -> SwitchPref("Hide folder labels", "On home screens and dock", s.hideFolderLabels, i, l) { setB(Keys.hideFolderLabels, it) } },
+    SettingsScaffold(stringResource(R.string.settings_home_title), onBack) {
+        PreferenceGroup(stringResource(R.string.settings_group_labels), listOf(
+            { i, l -> SwitchPref(stringResource(R.string.settings_hide_app_labels), stringResource(R.string.settings_hide_app_labels_home_summary), s.hideAppLabels, i, l) { setB(Keys.hideAppLabels, it) } },
+            { i, l -> SwitchPref(stringResource(R.string.settings_hide_folder_labels), stringResource(R.string.settings_hide_folder_labels_home_summary), s.hideFolderLabels, i, l) { setB(Keys.hideFolderLabels, it) } },
         ))
-        PreferenceGroup("Default grid for new pages", listOf(
-            { i, l -> SliderPref("Columns", s.defaultHomeCols.toFloat(), 2f..10f, 7, i, l) { setI(Keys.defaultHomeCols, it.roundToInt()) } },
-            { i, l -> SliderPref("Rows", s.defaultHomeRows.toFloat(), 2f..12f, 9, i, l) { setI(Keys.defaultHomeRows, it.roundToInt()) } },
+        PreferenceGroup(stringResource(R.string.settings_group_default_grid), listOf(
+            { i, l -> SliderPref(stringResource(R.string.settings_columns), s.defaultHomeCols.toFloat(), 2f..10f, 7, i, l) { setI(Keys.defaultHomeCols, it.roundToInt()) } },
+            { i, l -> SliderPref(stringResource(R.string.settings_rows), s.defaultHomeRows.toFloat(), 2f..12f, 9, i, l) { setI(Keys.defaultHomeRows, it.roundToInt()) } },
         ))
-        Text("Each page has its own grid: long-press empty space → grid button on the page.",
+        Text(stringResource(R.string.settings_home_grid_hint),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(16.dp))
     }
@@ -275,10 +279,10 @@ private fun HomePage(s: LauncherSettings, onBack: () -> Unit) {
 @Composable
 private fun DockPage(s: LauncherSettings, onBack: () -> Unit) {
     val setB = pref<Boolean>(); val setI = pref<Int>()
-    SettingsScaffold("Dock", onBack) {
+    SettingsScaffold(stringResource(R.string.settings_dock_title), onBack) {
         PreferenceGroup(null, listOf(
-            { i, l -> SwitchPref("Show dock", "Pinned row at the bottom of every page", s.dockEnabled, i, l) { setB(Keys.dockEnabled, it) } },
-            { i, l -> SliderPref("Columns", s.dockColumns.toFloat(), 3f..8f, 4, i, l) { setI(Keys.dockColumns, it.roundToInt()) } },
+            { i, l -> SwitchPref(stringResource(R.string.settings_show_dock), stringResource(R.string.settings_show_dock_summary), s.dockEnabled, i, l) { setB(Keys.dockEnabled, it) } },
+            { i, l -> SliderPref(stringResource(R.string.settings_columns), s.dockColumns.toFloat(), 3f..8f, 4, i, l) { setI(Keys.dockColumns, it.roundToInt()) } },
         ))
     }
 }
@@ -286,17 +290,17 @@ private fun DockPage(s: LauncherSettings, onBack: () -> Unit) {
 @Composable
 private fun DrawerPage(s: LauncherSettings, onBack: () -> Unit) {
     val setB = pref<Boolean>(); val setI = pref<Int>()
-    SettingsScaffold("App drawer", onBack) {
-        PreferenceGroup("Scrolling", listOf(
-            { i, l -> SwitchPref("Continuous scrolling", if (s.drawerContinuous) "Smooth list with fling" else "Paged: one screen at a time",
+    SettingsScaffold(stringResource(R.string.settings_drawer_title), onBack) {
+        PreferenceGroup(stringResource(R.string.settings_group_scrolling), listOf(
+            { i, l -> SwitchPref(stringResource(R.string.settings_continuous_scrolling), if (s.drawerContinuous) stringResource(R.string.settings_continuous_scrolling_on) else stringResource(R.string.settings_continuous_scrolling_off),
                 s.drawerContinuous, i, l) { setB(Keys.drawerContinuous, it) } },
         ))
-        PreferenceGroup("Grid", listOf(
-            { i, l -> SliderPref("Columns", s.drawerCols.toFloat(), 3f..8f, 4, i, l) { setI(Keys.drawerCols, it.roundToInt()) } },
-            { i, l -> SliderPref("Rows", s.drawerRows.toFloat(), 3f..10f, 6, i, l) { setI(Keys.drawerRows, it.roundToInt()) } },
+        PreferenceGroup(stringResource(R.string.settings_group_grid), listOf(
+            { i, l -> SliderPref(stringResource(R.string.settings_columns), s.drawerCols.toFloat(), 3f..8f, 4, i, l) { setI(Keys.drawerCols, it.roundToInt()) } },
+            { i, l -> SliderPref(stringResource(R.string.settings_rows), s.drawerRows.toFloat(), 3f..10f, 6, i, l) { setI(Keys.drawerRows, it.roundToInt()) } },
         ))
-        PreferenceGroup("Labels", listOf(
-            { i, l -> SwitchPref("Hide app labels", "In the app drawer", s.hideDrawerLabels, i, l) { setB(Keys.hideDrawerLabels, it) } },
+        PreferenceGroup(stringResource(R.string.settings_group_labels), listOf(
+            { i, l -> SwitchPref(stringResource(R.string.settings_hide_app_labels), stringResource(R.string.settings_hide_app_labels_drawer_summary), s.hideDrawerLabels, i, l) { setB(Keys.hideDrawerLabels, it) } },
         ))
         HiddenAppsGroup()
     }
@@ -320,11 +324,11 @@ private fun HiddenAppsList(
 ) {
     val g = LocalContext.current.graph
     val scope = rememberCoroutineScope()
-    PreferenceGroup("Hidden apps", hidden.map { o ->
+    PreferenceGroup(stringResource(R.string.settings_group_hidden_apps), hidden.map { o ->
         { i: Int, l: Int ->
             val label = o.customLabel ?: apps.firstOrNull { it.key.componentKey == o.componentKey && it.key.userSerial == o.userSerial }?.label
                 ?: o.componentKey.substringBefore('/')
-            PreferenceItem(label, "Tap to show in the drawer again", i, l, Icons.Rounded.Apps) {
+            PreferenceItem(label, stringResource(R.string.settings_hidden_app_summary), i, l, Icons.Rounded.Apps) {
                 scope.launch(kotlinx.coroutines.Dispatchers.IO) { g.db.overrides().upsert(o.copy(hidden = false)) }
             }
         }
@@ -334,9 +338,9 @@ private fun HiddenAppsList(
 @Composable
 private fun FoldersPage(s: LauncherSettings, onBack: () -> Unit) {
     val setB = pref<Boolean>()
-    SettingsScaffold("Folders", onBack) {
+    SettingsScaffold(stringResource(R.string.settings_folders_title), onBack) {
         PreferenceGroup(null, listOf(
-            { i, l -> SwitchPref("Hide folder labels", "Folder names under folder icons", s.hideFolderLabels, i, l) { setB(Keys.hideFolderLabels, it) } },
+            { i, l -> SwitchPref(stringResource(R.string.settings_hide_folder_labels), stringResource(R.string.settings_hide_folder_labels_summary), s.hideFolderLabels, i, l) { setB(Keys.hideFolderLabels, it) } },
         ))
     }
 }
@@ -345,20 +349,21 @@ private fun FoldersPage(s: LauncherSettings, onBack: () -> Unit) {
 private fun IconsPage(s: LauncherSettings, onBack: () -> Unit) {
     val setB = pref<Boolean>(); val setS = pref<String>(); val setF = pref<Float>()
     val ctx = LocalContext.current
-    SettingsScaffold("Icons & theme", onBack) {
-        PreferenceGroup("Icons", listOf(
-            { i, l -> SwitchPref("Themed icons", "Monochrome icons tinted with Material You", s.iconTheme == IconTheme.THEMED, i, l) {
+    val res = LocalResources.current
+    SettingsScaffold(stringResource(R.string.settings_icons_title), onBack) {
+        PreferenceGroup(stringResource(R.string.settings_group_icons), listOf(
+            { i, l -> SwitchPref(stringResource(R.string.settings_themed_icons), stringResource(R.string.settings_themed_icons_summary), s.iconTheme == IconTheme.THEMED, i, l) {
                 ctx.graph.icons.invalidate()
                 setS(Keys.iconTheme, if (it) IconTheme.THEMED.name else IconTheme.ORIGINAL.name)
             } },
-            { i, l -> SliderPref("Icon size", s.iconSizeScale, 0.7f..1.3f, 11, i, l, format = { "${(it * 100).roundToInt()}%" }) {
+            { i, l -> SliderPref(stringResource(R.string.settings_icon_size), s.iconSizeScale, 0.7f..1.3f, 11, i, l, format = { pct -> res.getString(R.string.percent, (pct * 100).roundToInt()) }) {
                 setF(Keys.iconSizeScale, it)
             } },
         ))
         CustomIconsSection()
         IconThemingSection(s)
-        PreferenceGroup("Colors", listOf(
-            { i, l -> SwitchPref("Material You", "Use wallpaper-based dynamic colors", s.dynamicColor, i, l) { setB(Keys.dynamicColor, it) } },
+        PreferenceGroup(stringResource(R.string.settings_group_colors), listOf(
+            { i, l -> SwitchPref(stringResource(R.string.settings_material_you), stringResource(R.string.settings_material_you_summary), s.dynamicColor, i, l) { setB(Keys.dynamicColor, it) } },
         ))
     }
 }
@@ -367,9 +372,12 @@ private fun IconsPage(s: LauncherSettings, onBack: () -> Unit) {
 private fun AboutPage(onBack: () -> Unit) {
     val ctx = LocalContext.current
     val version = remember { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }
-    SettingsScaffold("About", onBack) {
+    SettingsScaffold(stringResource(R.string.settings_about_title), onBack) {
         PreferenceGroup(null, listOf(
-            { i, l -> PreferenceItem(if (BuildConfig.DEV_BUILD) "Tessera · Dev build" else "Tessera", "Version $version", i, l, Icons.Rounded.Info) },
+            { i, l -> PreferenceItem(if (BuildConfig.DEV_BUILD) stringResource(R.string.about_app_dev_build) else stringResource(R.string.app_name), stringResource(R.string.about_version, version.orEmpty()), i, l, Icons.Rounded.Info) },
+            { i, l -> PreferenceItem(stringResource(R.string.about_language_title), stringResource(R.string.about_language_summary), i, l, Icons.Rounded.Language) {
+                ctx.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, android.net.Uri.fromParts("package", ctx.packageName, null)))
+            } },
         ))
     }
 }

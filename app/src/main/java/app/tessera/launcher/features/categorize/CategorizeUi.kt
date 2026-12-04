@@ -1,5 +1,8 @@
 package app.tessera.launcher.features.categorize
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import android.app.Application
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
@@ -67,10 +70,10 @@ import kotlinx.coroutines.launch
 /** Long-press "Move to tab…" (Nova style). */
 fun moveToTabContributor(app: Application) = AppMenuContributor { ctx ->
     listOfNotNull(
-        AppMenuAction("mark_seen", "Mark as seen", Icons.Outlined.Visibility) { _ ->
+        AppMenuAction("mark_seen", app.getString(R.string.menu_mark_seen), Icons.Outlined.Visibility) { _ ->
             app.graph.apps.markSeen(ctx.app.key)
         }.takeIf { app.graph.apps.newKeys.value.contains(ctx.app.key) },
-        AppMenuAction("move_to_tab", "Move to tab…", Icons.AutoMirrored.Outlined.DriveFileMove) { host ->
+        AppMenuAction("move_to_tab", app.getString(R.string.menu_move_to_tab), Icons.AutoMirrored.Outlined.DriveFileMove) { host ->
             host.showDialog { dismiss -> MoveToTabDialog(app, ctx.app, dismiss) }
         },
     )
@@ -98,7 +101,8 @@ fun MoveToTabDialog(app: Application, info: AppInfo, dismiss: () -> Unit) {
 
     val visible = tabs.filter { !it.sensitive || it.id in unlocked }.sortedBy { it.position }
     val current = members.filter { it.componentKey == info.key.componentKey && it.userSerial == info.key.userSerial }.map { it.tabId }.toSet()
-    val suggestion = remember(tabs, members) { Categorization.suggest(info, Categorization.tabDescriptors(tabs, members)) }
+    val context = LocalContext.current
+    val suggestion = remember(tabs, members) { Categorization.suggest(context, info, Categorization.tabDescriptors(tabs, members)) }
     val suggestedId = suggestion?.tabId?.takeIf { it !in current }
     val suggestNew = suggestion?.takeIf { it.tabId == null && visible.none { t -> t.name.equals(it.tabName, ignoreCase = true) } }
 
@@ -109,12 +113,12 @@ fun MoveToTabDialog(app: Application, info: AppInfo, dismiss: () -> Unit) {
         onDismissRequest = dismiss,
         properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
         modifier = Modifier.padding(horizontal = 24.dp).widthIn(max = 420.dp).fillMaxWidth(),
-        title = { Text("Move “${info.label}” to", maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        title = { Text(stringResource(R.string.move_to_tab_title, info.label), maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {
             Column(Modifier.fillMaxWidth().heightIn(max = 460.dp).verticalScroll(rememberScrollState())) {
                 suggestNew?.let { sg ->
                     TabRow(
-                        title = sg.tabName, subtitle = "Suggested · new tab", selected = false, highlighted = true,
+                        title = sg.tabName, subtitle = stringResource(R.string.move_to_tab_suggested_new), selected = false, highlighted = true,
                         leading = { Icon(Icons.Outlined.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary) },
                         onClick = { create(sg.tabName) },
                     )
@@ -123,31 +127,31 @@ fun MoveToTabDialog(app: Application, info: AppInfo, dismiss: () -> Unit) {
                     TabRow(
                         title = t.name,
                         subtitle = when {
-                            t.id == suggestedId -> "Suggested"
-                            t.id in current -> "Current tab"
+                            t.id == suggestedId -> stringResource(R.string.move_to_tab_suggested)
+                            t.id in current -> stringResource(R.string.move_to_tab_current)
                             else -> null
                         },
                         selected = t.id in current,
                         highlighted = t.id == suggestedId,
-                        trailing = if (t.sensitive) ({ Icon(Icons.Outlined.Lock, "Sensitive tab", Modifier.size(18.dp)) }) else null,
+                        trailing = if (t.sensitive) ({ Icon(Icons.Outlined.Lock, stringResource(R.string.move_to_tab_sensitive), Modifier.size(18.dp)) }) else null,
                         onClick = { if (t.id in current && current.size == 1) dismiss() else move(t.id) },
                     )
                 }
                 androidx.compose.material3.HorizontalDivider(Modifier.padding(vertical = 4.dp))
                 if (newName == null) {
                     TabRow(
-                        title = "New tab…", subtitle = null, selected = false, highlighted = false,
+                        title = stringResource(R.string.move_to_tab_new), subtitle = null, selected = false, highlighted = false,
                         leading = { Icon(Icons.Outlined.Add, null) },
                         onClick = { newName = "" },
                     )
                 } else {
                     OutlinedTextField(
-                        newName!!, { newName = it }, label = { Text("New tab name") }, singleLine = true,
+                        newName!!, { newName = it }, label = { Text(stringResource(R.string.move_to_tab_new_name)) }, singleLine = true,
                         modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
                     )
                 }
                 TabRow(
-                    title = "Remove from tab", subtitle = if (current.isEmpty()) "Not in a tab" else null, selected = false, highlighted = false,
+                    title = stringResource(R.string.move_to_tab_remove), subtitle = if (current.isEmpty()) stringResource(R.string.move_to_tab_not_in_tab) else null, selected = false, highlighted = false,
                     enabled = current.isNotEmpty(),
                     leading = { Icon(Icons.Outlined.RemoveCircleOutline, null) },
                     onClick = { scope.launch { Categorization.removeFromTabs(app, info.key); dismiss() } },
@@ -155,9 +159,9 @@ fun MoveToTabDialog(app: Application, info: AppInfo, dismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            if (newName != null) TextButton(enabled = !newName.isNullOrBlank(), onClick = { create(newName!!) }) { Text("Create") }
+            if (newName != null) TextButton(enabled = !newName.isNullOrBlank(), onClick = { create(newName!!) }) { Text(stringResource(R.string.action_create)) }
         },
-        dismissButton = { TextButton(onClick = dismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = dismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
 }
 
@@ -227,21 +231,22 @@ fun QuickSortContent(
         .distinctBy { it.key }
     val open = tabs.filter { !it.sensitive }
     val descriptors = remember(tabs, members) { Categorization.tabDescriptors(tabs, members) }
-    val suggestions = remember(list, descriptors) { list.associate { it.key to Categorization.suggest(it, descriptors) } }
+    val context = LocalContext.current
+    val suggestions = remember(list, descriptors) { list.associate { it.key to Categorization.suggest(context, it, descriptors) } }
 
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(if (list.size == 1) "1 app to sort" else "${list.size} apps to sort", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text(pluralStringResource(R.plurals.sort_apps_count, list.size, list.size), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             val acceptable = list.filter { suggestions[it.key]?.tabId != null }
             if (acceptable.isNotEmpty()) {
                 Button(onClick = {
                     scope.launch { acceptable.forEach { a -> Categorization.moveToTab(app, a.key, suggestions[a.key]!!.tabId!!) } }
-                }) { Text("Accept ${acceptable.size} suggestions") }
+                }) { Text(pluralStringResource(R.plurals.sort_accept_suggestions, acceptable.size, acceptable.size)) }
             }
         }
         if (list.isEmpty()) {
-            Text("All apps are sorted. 🎉", Modifier.padding(24.dp), style = MaterialTheme.typography.bodyLarge)
-            onDone?.let { TextButton(onClick = it, modifier = Modifier.padding(horizontal = 16.dp)) { Text("Close") } }
+            Text(stringResource(R.string.sort_all_sorted), Modifier.padding(24.dp), style = MaterialTheme.typography.bodyLarge)
+            onDone?.let { TextButton(onClick = it, modifier = Modifier.padding(horizontal = 16.dp)) { Text(stringResource(R.string.action_close)) } }
         }
         val row: @Composable (AppInfo) -> Unit = { a ->
                 val s = suggestions[a.key]
@@ -250,14 +255,14 @@ fun QuickSortContent(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         AppIconImage(a.key, 40.dp)
                         Text(a.label, Modifier.padding(start = 12.dp).weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        if (isNew) Badge { Text("new") }
-                        TextButton(onClick = { scope.launch { Categorization.dismissNew(app, a.key) } }, enabled = isNew) { Text("Skip") }
+                        if (isNew) Badge { Text(stringResource(R.string.badge_new)) }
+                        TextButton(onClick = { scope.launch { Categorization.dismissNew(app, a.key) } }, enabled = isNew) { Text(stringResource(R.string.action_skip)) }
                     }
                     Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = 52.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (s != null && s.tabId == null) {
                             AssistChip(
                                 onClick = { scope.launch { Categorization.createTabAndMove(app, a.key, s.tabName) } },
-                                label = { Text("+ ${s.tabName}") },
+                                label = { Text(stringResource(R.string.sort_new_tab_chip, s.tabName)) },
                                 leadingIcon = { Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(18.dp)) },
                             )
                         }
@@ -292,7 +297,7 @@ fun NewAppsHeader(app: Application, p: app.tessera.launcher.hooks.DrawerHeaderPa
                     }
                 }
             },
-            label = { Text(if (p.newApps.size == 1) "1 new app · Sort" else "${p.newApps.size} new apps · Sort") },
+            label = { Text(pluralStringResource(R.plurals.new_apps_chip, p.newApps.size, p.newApps.size)) },
             leadingIcon = { Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(18.dp)) },
         )
     }

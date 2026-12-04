@@ -1,5 +1,7 @@
 package app.tessera.launcher.features.feedback
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -82,7 +84,7 @@ class FeedbackActivity : ComponentActivity() {
                                     .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK),
                             )
                         } else {
-                            Feedback.snackbar.tryEmit("Report saved ($name) · Settings › Feedback reports")
+                            Feedback.snackbar.tryEmit(getString(R.string.feedback_saved_snackbar, name))
                         }
                         finish()
                     },
@@ -111,7 +113,7 @@ private fun ReportScreen(capture: PendingCapture, onDiscard: () -> Unit, onSaved
     val scope = rememberCoroutineScope()
     var note by rememberSaveable { mutableStateOf("") }
     var includeLog by rememberSaveable { mutableStateOf(true) }
-    var phase by remember { mutableStateOf<String?>(null) } // null idle, "Preparing…", "Saving…"
+    var phase by remember { mutableStateOf<Int?>(null) } // null idle, else the string of "Preparing…" or "Saving…"
     var error by remember { mutableStateOf<String?>(null) }
 
     BackHandler { if (phase == null) onDiscard() }
@@ -122,16 +124,24 @@ private fun ReportScreen(capture: PendingCapture, onDiscard: () -> Unit, onSaved
                 Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Text("Report an issue", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 16.dp))
+                Text(stringResource(R.string.feedback_report_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 16.dp))
                 Text(
-                    "Captured " + java.text.DateFormat.getTimeInstance().format(java.util.Date(capture.snapshot.capturedAt)) +
-                        " · " + capture.snapshot.trigger,
+                    stringResource(
+                        R.string.feedback_captured,
+                        java.text.DateFormat.getTimeInstance().format(java.util.Date(capture.snapshot.capturedAt)),
+                        when (capture.snapshot.trigger) {
+                            Feedback.TRIGGER_SHAKE -> stringResource(R.string.feedback_trigger_shake)
+                            Feedback.TRIGGER_SETTINGS -> stringResource(R.string.feedback_trigger_settings)
+                            Feedback.TRIGGER_CRASH -> stringResource(R.string.feedback_trigger_crash)
+                            else -> capture.snapshot.trigger
+                        },
+                    ),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 capture.snapshot.crash?.let { crash ->
                     Card(colors = CardDefaults.cardColors(MaterialTheme.colorScheme.errorContainer)) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text("Crash attached (crash.txt)", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onErrorContainer)
+                            Text(stringResource(R.string.feedback_crash_attached), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onErrorContainer)
                             Text(
                                 app.tessera.logic.feedback.CrashText.summary(crash, frames = 2).take(4).joinToString("\n"),
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onErrorContainer,
@@ -144,7 +154,7 @@ private fun ReportScreen(capture: PendingCapture, onDiscard: () -> Unit, onSaved
                 if (shot != null) {
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         Image(
-                            shot.asImageBitmap(), "Screenshot",
+                            shot.asImageBitmap(), stringResource(R.string.feedback_screenshot),
                             contentScale = ContentScale.Fit,
                             modifier = Modifier.heightIn(max = 320.dp).clip(RoundedCornerShape(16.dp))
                                 .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)),
@@ -155,37 +165,36 @@ private fun ReportScreen(capture: PendingCapture, onDiscard: () -> Unit, onSaved
                         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Outlined.VisibilityOff, null)
                             Spacer(Modifier.width(12.dp))
-                            Text(capture.snapshot.screenshotOmitted?.let { "No screenshot: " + it.removePrefix("omitted: ") } ?: "No screenshot.")
+                            Text(if (capture.snapshot.screenshotOmitted != null) stringResource(R.string.feedback_no_screenshot_sensitive) else stringResource(R.string.feedback_no_screenshot))
                         }
                     }
                 }
                 OutlinedTextField(
-                    note, { note = it }, label = { Text("What happened?") },
+                    note, { note = it }, label = { Text(stringResource(R.string.feedback_what_happened)) },
                     minLines = 3, modifier = Modifier.fillMaxWidth(), enabled = phase == null,
                 )
                 ListItem(
-                    headlineContent = { Text("Include log") },
-                    supportingContent = { Text("Logcat of Tessera's own process") },
+                    headlineContent = { Text(stringResource(R.string.feedback_include_log)) },
+                    supportingContent = { Text(stringResource(R.string.feedback_include_log_summary)) },
                     trailingContent = { Switch(includeLog, { includeLog = it }, enabled = phase == null) },
                 )
                 Text(
-                    "Saved on this phone only. Names of apps and tabs in sensitive tabs are left out, also from your note. " +
-                        "\"Save & report on GitHub\" first shows you exactly what will be public.",
+                    stringResource(R.string.feedback_report_privacy),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 error?.let {
                     Card(colors = CardDefaults.cardColors(MaterialTheme.colorScheme.errorContainer)) {
-                        Text("Couldn't save: $it", Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onErrorContainer)
+                        Text(stringResource(R.string.feedback_save_failed, it), Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onErrorContainer)
                     }
                 }
             }
             fun save(then: String?) {
                 error = null
-                phase = if (capture.prepared.isCompleted) "Saving…" else "Preparing…"
+                phase = if (capture.prepared.isCompleted) R.string.feedback_saving else R.string.feedback_preparing
                 scope.launch {
                     runCatching {
                         capture.prepared.await()
-                        phase = "Saving…"
+                        phase = R.string.feedback_saving
                         FeedbackStore.save(context.applicationContext, capture, note, includeLog)
                     }.onSuccess { onSaved(it, then) }.onFailure { error = it.message ?: it.toString(); phase = null }
                 }
@@ -195,7 +204,7 @@ private fun ReportScreen(capture: PendingCapture, onDiscard: () -> Unit, onSaved
                 Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
             ) {
-                targets.forEach { t -> Button(onClick = { save(t.id) }, enabled = phase == null) { Text("Save & send to ${t.label}") } }
+                targets.forEach { t -> Button(onClick = { save(t.id) }, enabled = phase == null) { Text(stringResource(R.string.feedback_save_and_send_to, t.label)) } }
             }
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
@@ -204,12 +213,12 @@ private fun ReportScreen(capture: PendingCapture, onDiscard: () -> Unit, onSaved
             ) {
                 phase?.let {
                     CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                    Text(it, style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(it), style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.weight(1f))
                 }
-                if (phase == null) TextButton(onClick = onDiscard) { Text("Discard") }
-                OutlinedButton(onClick = { save(null) }, enabled = phase == null) { Text("Save") }
-                Button(onClick = { save(FeedbackActivity.GITHUB) }, enabled = phase == null) { Text("Save & report on GitHub") }
+                if (phase == null) TextButton(onClick = onDiscard) { Text(stringResource(R.string.action_discard)) }
+                OutlinedButton(onClick = { save(null) }, enabled = phase == null) { Text(stringResource(R.string.action_save)) }
+                Button(onClick = { save(FeedbackActivity.GITHUB) }, enabled = phase == null) { Text(stringResource(R.string.feedback_save_and_report_github)) }
             }
         }
     }

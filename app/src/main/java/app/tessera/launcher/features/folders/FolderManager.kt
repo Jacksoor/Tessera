@@ -1,5 +1,6 @@
 package app.tessera.launcher.features.folders
 
+import app.tessera.launcher.R
 import android.content.Context
 import android.content.pm.LauncherApps
 import androidx.room.withTransaction
@@ -30,7 +31,7 @@ class FolderManager(private val context: Context) {
     private val db get() = context.graph.db
 
     /** App [dropped] was dropped on the home app [target]: replace [target] by a new folder with both. */
-    suspend fun createFolder(target: HomeItemEntity, dropped: AppKey, draggedItem: HomeItemEntity?, name: String = "Folder"): Long =
+    suspend fun createFolder(target: HomeItemEntity, dropped: AppKey, draggedItem: HomeItemEntity?, name: String = context.getString(R.string.folder_default_name)): Long =
         db.withTransaction {
             val targetKey = target.componentKey ?: error("target has no component")
             val id = db.folders().insert(FolderEntity(name = name, shape = defaultShape()))

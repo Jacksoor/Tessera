@@ -164,8 +164,8 @@ class NeoImportTest {
         assertEquals(ImportedItem.DeepShortcut("com.foo", "abc d", "Shortcut", 0), folder.children[2])
         // page 2 (screen 7): clock only, app pair skipped
         assertEquals(1, layout.pages[1].items.size)
-        assertTrue(layout.skipped.any { "App pair" in it })
-        assertTrue(layout.skipped.any { "prediction" in it })
+        assertTrue(layout.skipped.any { it is ImportNote.AppPair })
+        assertTrue(layout.skipped.any { it is ImportNote.OtherContainers })
 
         // dock: folder at 0, chrome at 1
         assertEquals(2, layout.dock.size)

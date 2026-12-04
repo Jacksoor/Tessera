@@ -1,5 +1,7 @@
 package app.tessera.launcher.pin
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import android.appwidget.AppWidgetManager
 import android.content.pm.LauncherApps
 import android.os.Bundle
@@ -68,16 +70,16 @@ class PinItemActivity : ComponentActivity() {
                 }
                 Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                     Column(Modifier.padding(24.dp).width(300.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(if (isShortcut) "Add to home screen" else "Add widget", style = MaterialTheme.typography.titleLarge)
+                        Text(if (isShortcut) stringResource(R.string.pin_add_to_home) else stringResource(R.string.pin_add_widget), style = MaterialTheme.typography.titleLarge)
                         Spacer(Modifier.height(16.dp))
                         icon?.let { Image(it, null, Modifier.size(if (isShortcut) 72.dp else 140.dp)) }
                         Spacer(Modifier.height(8.dp))
                         Text(label, style = MaterialTheme.typography.titleMedium)
                         Spacer(Modifier.height(20.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                            TextButton(onClick = { finish() }) { Text("Cancel") }
+                            TextButton(onClick = { finish() }) { Text(stringResource(R.string.action_cancel)) }
                             Spacer(Modifier.width(8.dp))
-                            Button(onClick = { accept(request) }) { Text("Add") }
+                            Button(onClick = { accept(request) }) { Text(stringResource(R.string.action_add)) }
                         }
                     }
                 }
@@ -119,7 +121,7 @@ class PinItemActivity : ComponentActivity() {
                     ))
                 }
             }
-            Toast.makeText(this@PinItemActivity, "Added to home screen", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this@PinItemActivity, getString(R.string.toast_added_to_home), Toast.LENGTH_SHORT).show()
             finish()
         }
     }

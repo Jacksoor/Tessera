@@ -101,10 +101,36 @@ data class ImportedLayout(
     val customLabels: Map<NeoComponent, String>,
     val hideDesktopLabels: Boolean?,
     val hideDrawerLabels: Boolean?,
-    /** Human readable notes on things that could not be imported. */
-    val skipped: List<String>,
+    /** Things that could not be imported as they were (the app words them). */
+    val skipped: List<ImportNote>,
     /** Index into [pages] of Neo's default (home) page (`desktop_default_page`), null if unknown or empty. */
     val homePageIndex: Int? = null,
     /** Apps in more than one tab (tabs themselves are left unresolved; see [NeoImportMapper.resolveTabConflicts]). */
     val tabConflicts: List<TabConflict> = emptyList(),
 )
+
+/**
+ * A note on something an import left out or changed. Plain data: the app turns it into text in the
+ * user's language. [name] is the item's title from the backup, or its row id when it has none.
+ */
+sealed interface ImportNote {
+    data class UnknownContainer(val count: Int, val container: Long) : ImportNote
+    data class AppWithoutComponent(val name: String) : ImportNote
+    data class ShortcutWithoutId(val name: String) : ImportNote
+    data class NestedFolder(val name: String) : ImportNote
+    data class EmptyFolder(val name: String) : ImportNote
+    data object WidgetWithoutProvider : ImportNote
+    data class AppPair(val name: String) : ImportNote
+    data class UnsupportedItem(val type: Int, val name: String) : ImportNote
+    data object WidgetInDock : ImportNote
+    /** Items in containers Tessera has no counterpart for (Neo's predictions, Nova's others). */
+    data class OtherContainers(val count: Int) : ImportNote
+    data object UnreadableDrawerGroups : ImportNote
+    data class LauncherAction(val name: String) : ImportNote
+    data class NoRoomOnPage(val name: String) : ImportNote
+    /** Items on half cells or overlapping others, moved to the nearest whole cell. */
+    data class MovedToWholeCell(val count: Int) : ImportNote
+    data class GridEnlarged(val columns: Int, val rows: Int, val sourceColumns: Int?, val sourceRows: Int?) : ImportNote
+    data class FurtherDockPages(val count: Int) : ImportNote
+    data class DrawerGroupsWithoutRow(val count: Int) : ImportNote
+}

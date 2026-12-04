@@ -54,6 +54,16 @@ class CategorizerTest {
     }
 
     @Test
+    fun localTabNamesNameNewTabsAndMatch() {
+        val es: (AppCategory) -> String = { if (it == AppCategory.MUSIC) "Música" else it.defaultTabName }
+        val m = Categorizer.suggest(AppDescriptor("com.foo", "Foo", Categorizer.CATEGORY_AUDIO), tabs, es)!!
+        assertNull(m.tabId)
+        assertEquals("Música", m.tabName)
+        val withTab = tabs + TabDescriptor(9, "música", emptySet())
+        assertEquals(9L, Categorizer.suggest(AppDescriptor("com.foo", "Foo", Categorizer.CATEGORY_AUDIO), withTab, es)!!.tabId)
+    }
+
+    @Test
     fun sensitiveTabsNeverSuggested() {
         val s = Categorizer.suggest(AppDescriptor("com.example.other", "Other"), tabs)
         assertNull(s?.tabId)

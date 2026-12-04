@@ -1,5 +1,8 @@
 package app.tessera.launcher.ui.icons
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -94,51 +97,51 @@ fun ThemeEditorDialog(app: AppInfo, manual: String?, onSave: (String?) -> Unit, 
         Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier.padding(16.dp).fillMaxWidth()) {
             Column(Modifier.padding(20.dp).verticalScroll(rememberScrollState())) {
-                Text("Adjust theming", style = MaterialTheme.typography.titleLarge)
-                Text(app.label + if (auto) " · Auto" else " · Custom", style = MaterialTheme.typography.bodyMedium,
+                Text(stringResource(R.string.theme_editor_title), style = MaterialTheme.typography.titleLarge)
+                Text(app.label + " · " + if (auto) stringResource(R.string.theme_editor_auto) else stringResource(R.string.theme_editor_custom), style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(16.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    Preview("Original", original)
-                    Preview("Themed", themed)
+                    Preview(stringResource(R.string.theme_editor_original), original)
+                    Preview(stringResource(R.string.theme_editor_themed), themed)
                 }
                 Spacer(Modifier.height(16.dp))
 
-                Label("Source")
+                Label(stringResource(R.string.theme_editor_source))
                 Segments(
                     listOfNotNull(
-                        (GlyphSource.MONOCHROME to "App glyph").takeIf { planes?.monoA != null },
-                        (GlyphSource.FOREGROUND to "Foreground").takeIf { planes?.fgA != null },
-                        GlyphSource.FULL to "Full icon",
+                        (GlyphSource.MONOCHROME to stringResource(R.string.theme_editor_source_glyph)).takeIf { planes?.monoA != null },
+                        (GlyphSource.FOREGROUND to stringResource(R.string.theme_editor_source_foreground)).takeIf { planes?.fgA != null },
+                        GlyphSource.FULL to stringResource(R.string.theme_editor_source_full),
                     ), params.source,
                 ) { set(params.copy(source = it)) }
                 if (params.source != GlyphSource.MONOCHROME) {
-                    Label("Glyph from")
-                    Segments(listOf(Extraction.LUMINANCE to "Brightness", Extraction.ALPHA to "Shape"), params.extraction) {
+                    Label(stringResource(R.string.theme_editor_glyph_from))
+                    Segments(listOf(Extraction.LUMINANCE to stringResource(R.string.theme_editor_brightness), Extraction.ALPHA to stringResource(R.string.theme_editor_shape)), params.extraction) {
                         set(params.copy(extraction = it))
                     }
                 }
-                Label("Tones")
-                Segments(listOf(2 to "2 tones", 3 to "3 tones"), params.levels) { set(params.copy(levels = it)) }
-                Toggle("Invert", params.invert) { set(params.copy(invert = it)) }
-                if (params.source != GlyphSource.MONOCHROME) Toggle("Remove background", params.removeBackground) {
+                Label(stringResource(R.string.theme_editor_tones))
+                Segments(listOf(2 to pluralStringResource(R.plurals.theme_editor_tones_n, 2, 2), 3 to pluralStringResource(R.plurals.theme_editor_tones_n, 3, 3)), params.levels) { set(params.copy(levels = it)) }
+                Toggle(stringResource(R.string.theme_editor_invert), params.invert) { set(params.copy(invert = it)) }
+                if (params.source != GlyphSource.MONOCHROME) Toggle(stringResource(R.string.theme_editor_remove_background), params.removeBackground) {
                     set(params.copy(removeBackground = it))
                 }
-                SliderRow("Threshold", params.threshold, 0.02f..0.98f) { set(params.copy(threshold = it)) }
-                SliderRow("Soft edges", params.softness, 0f..0.3f) { set(params.copy(softness = it)) }
-                SliderRow("Contrast", params.gamma, 0.4f..2.5f) { set(params.copy(gamma = it)) }
-                SliderRow("Size", params.scale, 0.6f..1.2f) { set(params.copy(scale = it)) }
+                SliderRow(stringResource(R.string.theme_editor_threshold), params.threshold, 0.02f..0.98f) { set(params.copy(threshold = it)) }
+                SliderRow(stringResource(R.string.theme_editor_soft_edges), params.softness, 0f..0.3f) { set(params.copy(softness = it)) }
+                SliderRow(stringResource(R.string.theme_editor_contrast), params.gamma, 0.4f..2.5f) { set(params.copy(gamma = it)) }
+                SliderRow(stringResource(R.string.theme_editor_size), params.scale, 0.6f..1.2f) { set(params.copy(scale = it)) }
 
                 Spacer(Modifier.height(8.dp))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     OutlinedButton(onClick = {
                         auto = true
                         params = loader.autoParams(app, colors) ?: params
-                    }) { Text("Auto") }
+                    }) { Text(stringResource(R.string.theme_editor_auto)) }
                     Spacer(Modifier.weight(1f))
-                    TextButton(onClick = onDismiss) { Text("Cancel") }
+                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
                     Spacer(Modifier.width(8.dp))
-                    Button(onClick = { onSave(if (auto) null else params.encode()); onDismiss() }) { Text("Save") }
+                    Button(onClick = { onSave(if (auto) null else params.encode()); onDismiss() }) { Text(stringResource(R.string.action_save)) }
                 }
             }
         }
@@ -163,7 +166,7 @@ private fun <T> Segments(opts: List<Pair<T, String>>, selected: T, onSelect: (T)
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
         opts.forEachIndexed { i, (v, l) ->
             SegmentedButton(selected = selected == v, onClick = { onSelect(v) },
-                shape = SegmentedButtonDefaults.itemShape(i, opts.size)) { Text(l, maxLines = 1) }
+                shape = SegmentedButtonDefaults.itemShape(i, opts.size)) { Text(l, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
         }
     }
 }

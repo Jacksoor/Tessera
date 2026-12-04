@@ -1,5 +1,6 @@
 package app.tessera.launcher.features.importer
 
+import app.tessera.launcher.R
 import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
@@ -25,8 +26,8 @@ class NovaImporter(private val context: Context) {
 
     suspend fun read(uri: Uri): NeoImportPreview = withContext(Dispatchers.IO) {
         val zip = context.contentResolver.openInputStream(uri)?.use { NovaZip.read(it) }
-            ?: throw IllegalArgumentException("Cannot open file")
-        val dbBytes = zip.db ?: throw IllegalArgumentException("This is not a Nova Launcher backup (no launcher database found)")
+            ?: throw IllegalArgumentException(context.getString(R.string.import_error_open))
+        val dbBytes = zip.db ?: throw IllegalArgumentException(context.getString(R.string.import_error_not_nova))
         // fixed file names in our own cache dir: entry names never become paths
         val dir = File(context.cacheDir, "nova-import").apply { deleteRecursively(); mkdirs() }
         val dbFile = File(dir, "nova.db").apply { writeBytes(dbBytes) }

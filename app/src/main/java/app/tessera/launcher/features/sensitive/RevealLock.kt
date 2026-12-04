@@ -1,5 +1,7 @@
 package app.tessera.launcher.features.sensitive
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import android.app.Application
 import android.content.Context
 import android.hardware.biometrics.BiometricManager
@@ -115,7 +117,7 @@ object RevealLock {
     fun runGuarded(context: Context, scope: CoroutineScope, action: () -> Unit) {
         if (!required) { action(); return }
         scope.launch {
-            val ok = authenticate(context, "Show hidden tabs")
+            val ok = authenticate(context, context.getString(R.string.reveal_prompt_show_tabs))
             Feedback.action(if (ok) "reveal: authenticated" else "reveal: prompt cancelled")
             if (ok) withContext(Dispatchers.Main) { action() }
         }
@@ -124,13 +126,13 @@ object RevealLock {
     /** Turns the setting on or off; both directions ask first. */
     suspend fun setRequired(context: Context, on: Boolean) {
         if (on && !available(context)) {
-            Toast.makeText(context, "Set a screen lock (PIN, pattern or password) first", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, context.getString(R.string.reveal_need_screen_lock), Toast.LENGTH_LONG).show()
             return
         }
         val ok = authenticate(
             context,
-            if (on) "Protect hidden tabs" else "Stop protecting hidden tabs",
-            if (on) "Confirm it's you" else null,
+            context.getString(if (on) R.string.reveal_prompt_protect else R.string.reveal_prompt_unprotect),
+            if (on) context.getString(R.string.reveal_prompt_confirm) else null,
         )
         if (ok) context.graph.settings.set(KEY, on.toString())
     }
@@ -145,7 +147,7 @@ object RevealLock {
     fun Guarded(guarded: Boolean?, title: String, locked: @Composable (unlock: () -> Unit) -> Unit, content: @Composable () -> Unit) {
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
-        val lockOn by context.graph.settings.raw.map { it[KEY] == "true" }.collectAsState(null)
+        val lockOn by remember(context) { context.graph.settings.raw.map { it[KEY] == "true" } }.collectAsState(null)
         var open by remember { mutableStateOf(false) }
         var asking by remember { mutableStateOf(false) }
         val owner = LocalLifecycleOwner.current
@@ -188,7 +190,7 @@ object RevealLock {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            FilledTonalButton(onClick = unlock) { Text("Unlock") }
+            FilledTonalButton(onClick = unlock) { Text(stringResource(R.string.action_unlock)) }
         }
     }
 }
@@ -200,11 +202,11 @@ fun HiddenAppsGuard(content: @Composable () -> Unit) {
     val tabs by graph.db.tabs().observeTabs().collectAsState(null)
     RevealLock.Guarded(
         guarded = tabs?.any { it.sensitive },
-        title = "Show hidden apps",
+        title = stringResource(R.string.reveal_prompt_show_apps),
         locked = { unlock ->
-            PreferenceGroup("Hidden apps", listOf { i, l ->
+            PreferenceGroup(stringResource(R.string.settings_group_hidden_apps), listOf { i, l ->
                 PreferenceItem(
-                    "Protected like the hidden tabs", "Tap to unlock", i, l,
+                    stringResource(R.string.reveal_hidden_apps_locked), stringResource(R.string.reveal_tap_to_unlock), i, l,
                     Icons.Outlined.Lock, onClick = unlock,
                 )
             })

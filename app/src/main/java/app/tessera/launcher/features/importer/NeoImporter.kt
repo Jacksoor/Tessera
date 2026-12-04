@@ -1,5 +1,6 @@
 package app.tessera.launcher.features.importer
 
+import app.tessera.launcher.R
 import android.app.Application
 import android.content.ComponentName
 import android.content.Context
@@ -75,9 +76,9 @@ class NeoImporter(private val context: Context) {
 
     suspend fun read(uri: Uri): NeoImportPreview = withContext(Dispatchers.IO) {
         val zip = context.contentResolver.openInputStream(uri)?.use { NeoZip.read(it) }
-            ?: throw IllegalArgumentException("Cannot open file")
+            ?: throw IllegalArgumentException(context.getString(R.string.import_error_open))
         if (zip.meta == null && zip.workspaceDbNames.isEmpty() && zip.prefs.isEmpty()) {
-            throw IllegalArgumentException("This is not a NeoLauncher backup (no lcbkp / launcher DB / settings found)")
+            throw IllegalArgumentException(context.getString(R.string.import_error_not_neo))
         }
         val dir = File(context.cacheDir, "neo-import").apply { deleteRecursively(); mkdirs() }
         val rowCounts = HashMap<String, Int>()
@@ -210,10 +211,10 @@ class NeoImporter(private val context: Context) {
                         when (child) {
                             is ImportedItem.App -> resolve(child.component)?.let { FolderSlotEntity(0, 0, ItemType.APP, it.componentKey, it.userSerial) }
                             is ImportedItem.DeepShortcut -> shortcutSlot(child, shortcutsToPin)
-                            else -> { notes += "Folder ${f.title}: skipped ${child::class.simpleName}"; null }
+                            else -> { notes += context.getString(R.string.import_note_folder_item_skipped, f.title); null }
                         }
                     }.distinctBy { it.componentKey to it.shortcutId }
-                    if (slots.isEmpty()) { notes += "Folder \"${f.title}\" is empty after resolving apps"; return null }
+                    if (slots.isEmpty()) { notes += context.getString(R.string.import_note_folder_empty, f.title); return null }
                     val id = db.folders().insert(FolderEntity(name = f.title, shape = app.tessera.launcher.data.db.FolderShape.SQUARE))
                     // Neo rank order → square lattice cells in ring order, growing toward the sides with room
                     val cells = app.tessera.logic.folder.FolderLattice.cellsFor(slots.size, room)
@@ -234,13 +235,13 @@ class NeoImporter(private val context: Context) {
                             userSerial = it.userSerial, shortcutId = item.shortcutId, shortcutPackage = item.packageName, label = item.title)
                     }
                     is ImportedItem.Widget -> if (widgetProviders.none { it.packageName == item.provider.packageName }) {
-                        notes += "Widget ${item.provider.packageName} skipped: app not installed"; null
+                        notes += context.getString(R.string.import_note_widget_not_installed, item.provider.packageName); null
                     } else HomeItemEntity(
                         container = container, type = ItemType.WIDGET, cellX = x, cellY = y, spanX = sx, spanY = sy,
                         widgetProvider = ComponentName(item.provider.packageName, item.provider.className).flattenToString(),
                         userSerial = mapSerial(item.provider.userSerial),
-                    ).also { notes += "Widget ${item.provider.packageName} needs to be re-added (tap to bind)" }
-                    is ImportedItem.LegacyShortcut -> { notes += "Legacy shortcut \"${item.title}\" skipped"; null }
+                    ).also { notes += context.getString(R.string.import_note_widget_rebind, item.provider.packageName) }
+                    is ImportedItem.LegacyShortcut -> { notes += context.getString(R.string.import_note_legacy_shortcut, item.title); null }
                 }
 
                 layout.pages.forEach { page ->
@@ -251,7 +252,7 @@ class NeoImporter(private val context: Context) {
                         entity(p.item, sid, p.cellX, p.cellY, p.spanX, p.spanY)?.let { db.homeItems().insert(it); items++; placed++ }
                     }
                     // a page whose apps are all missing here would stay empty: drop it
-                    if (placed == 0) { db.screens().delete(screen.copy(id = sid)); importedScreenIds += null; notes += "Page ${page.index + 1} skipped: none of its items is installed" }
+                    if (placed == 0) { db.screens().delete(screen.copy(id = sid)); importedScreenIds += null; notes += context.getString(R.string.import_note_page_skipped, page.index + 1) }
                     else { importedScreenIds += sid; pages++ }
                 }
                 if (pages == 0) db.screens().insert(ScreenEntity(position = 0))
@@ -320,10 +321,10 @@ class NeoImporter(private val context: Context) {
                     LauncherApps.ShortcutQuery().setPackage(pkgUser.first).setQueryFlags(LauncherApps.ShortcutQuery.FLAG_MATCH_PINNED), user,
                 )?.map { it.id }.orEmpty()
                 launcherApps.pinShortcuts(pkgUser.first, (already + ids).distinct(), user)
-            }.onFailure { notes += "Could not pin shortcuts of ${pkgUser.first} (is Tessera the default home app?)" }
+            }.onFailure { notes += context.getString(R.string.import_note_pin_failed, pkgUser.first) }
         }
 
-        notes += layout.skipped
+        notes += layout.skipped.map { ImportNotes.text(context, it) }
         NeoImportResult(pages, items, folders, tabs, notes)
     }
 

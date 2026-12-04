@@ -1,5 +1,7 @@
 package app.tessera.launcher.features.folders
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -241,12 +243,12 @@ fun TesseraFolderPopup(p: FolderPopupParams) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        p.folder.name.ifBlank { "Folder" },
+                        p.folder.name.ifBlank { stringResource(R.string.folder_default_name) },
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f).clickable { editing = true },
                     )
-                    IconButton(onClick = { editing = true }) { Icon(Icons.Outlined.Tune, "Folder settings") }
+                    IconButton(onClick = { editing = true }) { Icon(Icons.Outlined.Tune, stringResource(R.string.folder_menu_settings)) }
                 }
 
                 // empty drop spots while dragging

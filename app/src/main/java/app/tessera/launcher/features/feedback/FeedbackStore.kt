@@ -1,5 +1,6 @@
 package app.tessera.launcher.features.feedback
 
+import app.tessera.launcher.R
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -233,7 +234,7 @@ object FeedbackStore {
     /** "Share as image": the composite PNGs of [reports] through the share sheet. */
     suspend fun shareAsImage(context: Context, reports: List<SavedReport>) {
         if (reports.isEmpty()) return
-        start(context, Intent.createChooser(imageIntent(context, reports), "Share feedback report"))
+        start(context, Intent.createChooser(imageIntent(context, reports), context.getString(R.string.feedback_share_chooser)))
     }
 
     /** Opens [url] (the prefilled GitHub issue form) in the browser. False when nothing can open it. */
@@ -264,7 +265,7 @@ object FeedbackStore {
             clipData = ClipData.newRawUri("Tessera feedback", uris.first()).also { cd -> uris.drop(1).forEach { cd.addItem(ClipData.Item(it)) } }
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        val chooser = Intent.createChooser(send, "Share feedback report")
+        val chooser = Intent.createChooser(send, context.getString(R.string.feedback_share_chooser))
         if (context.findActivity() == null) chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         context.startActivity(chooser)
     }

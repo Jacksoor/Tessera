@@ -1,5 +1,7 @@
 package app.tessera.launcher.features.sensitive
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import android.app.Application
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -58,8 +60,8 @@ fun TabVisibilityScreen() {
     val tabs by LocalContext.current.graph.db.tabs().observeTabs().collectAsState(null)
     RevealLock.Guarded(
         guarded = tabs?.any { it.sensitive },
-        title = "Open Tab visibility",
-        locked = { unlock -> RevealLock.LockedPage("Hidden tabs are protected. Unlock to change them.", unlock) },
+        title = stringResource(R.string.tab_visibility_prompt_title),
+        locked = { unlock -> RevealLock.LockedPage(stringResource(R.string.tab_visibility_locked), unlock) },
     ) { TabVisibilityContent() }
 }
 
@@ -80,21 +82,20 @@ private fun TabVisibilityContent() {
 
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            "Sensitive tabs are hidden in the drawer and lock again when the drawer closes or the screen turns off. " +
-                "\"Hide its apps from All\" keeps a tab's apps out of the All page.",
+            stringResource(R.string.tab_visibility_intro),
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp),
         )
-        val lockOn by graph.settings.raw.map { it[RevealLock.KEY] == "true" }.collectAsState(false)
+        val lockOn by remember(graph) { graph.settings.raw.map { it[RevealLock.KEY] == "true" } }.collectAsState(false)
         val toggleLock = { on: Boolean -> scope.launch { RevealLock.setRequired(context, on) }; Unit }
         Row(
             Modifier.fillMaxWidth().clickable { toggleLock(!lockOn) }.padding(horizontal = 16.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                Text("Require fingerprint or screen lock to reveal", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.tab_visibility_require_auth), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    "Asks before hidden tabs appear, and before this page or Hidden apps open.",
+                    stringResource(R.string.tab_visibility_require_auth_summary),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -103,9 +104,9 @@ private fun TabVisibilityContent() {
         // the side of the hidden tabs is the stored setting; dragging the group block just writes it
         val side = settings?.sensitiveRevealSide ?: TabOrder.Side.RIGHT
         val setSide = { s: TabOrder.Side -> if (s != side) scope.launch { TabActions.setSide(app, s) } }
-        SectionLabel("Hidden tabs side")
+        SectionLabel(stringResource(R.string.tab_visibility_side))
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-            listOf(TabOrder.Side.LEFT to "Left", TabOrder.Side.RIGHT to "Right").forEachIndexed { i, (s, label) ->
+            listOf(TabOrder.Side.LEFT to stringResource(R.string.tab_visibility_side_left), TabOrder.Side.RIGHT to stringResource(R.string.tab_visibility_side_right)).forEachIndexed { i, (s, label) ->
                 SegmentedButton(
                     selected = side == s, onClick = { setSide(s) },
                     shape = SegmentedButtonDefaults.itemShape(i, 2),
@@ -113,13 +114,13 @@ private fun TabVisibilityContent() {
             }
         }
         Text(
-            if (side == TabOrder.Side.LEFT) "Before All. Reveal them by pulling right on the first tab, or on the first home page."
-            else "After the last tab. Reveal them by pulling left on the last tab, or on the last home page.",
+            if (side == TabOrder.Side.LEFT) stringResource(R.string.tab_visibility_side_left_hint)
+            else stringResource(R.string.tab_visibility_side_right_hint),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp),
         )
 
-        if (tabs.isEmpty()) Text("No drawer tabs yet.", Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyMedium)
+        if (tabs.isEmpty()) Text(stringResource(R.string.tab_visibility_no_tabs), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyMedium)
         else {
             // drawer order, left to right: the hidden group before All (LEFT) or after the last tab (RIGHT)
             val ordered = TabActions.displayOrder(tabs, side)
@@ -127,7 +128,7 @@ private fun TabVisibilityContent() {
             val hidden = ordered.filter { it.sensitive }
             val save = { newVisible: List<Long>, newHidden: List<Long> -> scope.launch { TabActions.applyOrder(app, newVisible + newHidden) } }
             Text(
-                "Drag ≡ (or long-press a tab) to change the drawer order. Drag the Sensitive tabs group above or below the tabs to put it before All or after the last tab.",
+                stringResource(R.string.tab_visibility_order_hint),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
@@ -140,7 +141,7 @@ private fun TabVisibilityContent() {
                 onReorder = { keys -> setSide(if (keys.first() == GROUP_HIDDEN) TabOrder.Side.LEFT else TabOrder.Side.RIGHT) },
             ) { group, dragging, handle ->
                 if (group == GROUP_VISIBLE) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SectionLabel("Tabs (after All)")
+                    SectionLabel(stringResource(R.string.tab_visibility_tabs_after_all))
                     ReorderableColumn(visible, key = { it.id }, onReorder = { ids -> save(ids, hidden.map { it.id }) }) { tab, d, h ->
                         TabCard(
                             tab, d, h,
@@ -157,13 +158,13 @@ private fun TabVisibilityContent() {
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            Icons.Rounded.DragHandle, contentDescription = "Drag the group above or below the tabs",
+                            Icons.Rounded.DragHandle, contentDescription = stringResource(R.string.tab_visibility_drag_group),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = handle.padding(start = 4.dp).size(48.dp).padding(12.dp),
                         )
-                        Text("Sensitive tabs", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                        Text(stringResource(R.string.tab_visibility_sensitive_group), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                         Text(
-                            if (side == TabOrder.Side.LEFT) "before All" else "after the last tab",
+                            if (side == TabOrder.Side.LEFT) stringResource(R.string.tab_visibility_group_before_all) else stringResource(R.string.tab_visibility_group_after_last),
                             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(end = 16.dp),
                         )
@@ -179,10 +180,9 @@ private fun TabVisibilityContent() {
             }
         }
 
-        Text("Reveal pull distance", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp))
+        Text(stringResource(R.string.tab_visibility_reveal_distance), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp))
         Text(
-            "How far to keep pulling before hidden tabs appear (a short pull just stretches). " +
-                "Pulls that start at the screen edge are the system back gesture and never count.",
+            stringResource(R.string.tab_visibility_reveal_distance_summary),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp),
         )
@@ -192,7 +192,7 @@ private fun TabVisibilityContent() {
                 onValueChangeFinished = { scope.launch { graph.settings.set(SensitiveTabs.REVEAL_THRESHOLD_KEY, "%.2f".format(java.util.Locale.ROOT, reveal)) } },
                 modifier = Modifier.weight(1f),
             )
-            Text("${(reveal * 100).roundToInt()} %", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(start = 12.dp))
+            Text(stringResource(R.string.percent, (reveal * 100).roundToInt()), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(start = 12.dp))
         }
     }
 }
@@ -219,19 +219,19 @@ private fun TabCard(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                Icons.Rounded.DragHandle, contentDescription = "Drag to reorder",
+                Icons.Rounded.DragHandle, contentDescription = stringResource(R.string.action_drag_to_reorder),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = handle.padding(start = 4.dp).size(48.dp).padding(12.dp),
             )
             Column(Modifier.weight(1f).padding(top = 12.dp, bottom = 12.dp, end = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(tab.name, style = MaterialTheme.typography.titleMedium)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Sensitive (hidden until revealed)", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.tab_visibility_tab_sensitive), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                     Switch(tab.sensitive, onSensitive)
                 }
                 if (!tab.sensitive) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Hide its apps from All", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                        Text(stringResource(R.string.tab_visibility_tab_hide_from_all), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                         Switch(tab.id in LauncherHooks.tabsHiddenFromAll, onHideFromAll)
                     }
                 }

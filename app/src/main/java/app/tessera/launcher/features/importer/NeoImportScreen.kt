@@ -1,5 +1,8 @@
 package app.tessera.launcher.features.importer
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
@@ -56,8 +59,7 @@ fun NeoImportScreen() {
     val context = LocalContext.current
     val importer = remember { NeoImporter(context.applicationContext) }
     ImportScreen(
-        intro = "Import home screens, dock, folders and drawer tabs from a NeoLauncher backup (.zbk). " +
-            "Create it in NeoLauncher under Settings → Backups with \"Home screen\" and \"Settings\" checked.",
+        intro = stringResource(R.string.import_neo_intro),
         read = importer::read,
         apply = importer::apply,
     )
@@ -69,8 +71,7 @@ fun NovaImportScreen() {
     val context = LocalContext.current
     val importer = remember { NovaImporter(context.applicationContext) }
     ImportScreen(
-        intro = "Import home screens, dock, folders, drawer tabs and hidden apps from a Nova Launcher backup (.novabackup). " +
-            "Create it in Nova Settings → Backup & import settings → Backup.",
+        intro = stringResource(R.string.import_nova_intro),
         read = importer::read,
         apply = importer::apply,
     )
@@ -118,7 +119,7 @@ private fun ImportScreen(
         FilledTonalButton(onClick = { picker.launch(arrayOf("*/*")) }, enabled = state !is ImportState.Loading && state !is ImportState.Writing) {
             Icon(Icons.Outlined.FileOpen, null)
             Spacer(Modifier.size(8.dp))
-            Text("Choose backup file")
+            Text(stringResource(R.string.import_choose_file))
         }
 
         AnimatedContent(state, label = "import") { s ->
@@ -127,7 +128,7 @@ private fun ImportScreen(
                 ImportState.Loading, ImportState.Writing -> Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(Modifier.size(24.dp))
                     Spacer(Modifier.size(12.dp))
-                    Text(if (s == ImportState.Loading) "Reading backup…" else "Importing…")
+                    Text(if (s == ImportState.Loading) stringResource(R.string.import_reading) else stringResource(R.string.import_importing))
                 }
                 is ImportState.Error -> Card(colors = CardDefaults.cardColors(MaterialTheme.colorScheme.errorContainer)) {
                     Text(s.message, Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onErrorContainer)
@@ -141,13 +142,17 @@ private fun ImportScreen(
                 }
                 is ImportState.Done -> Card {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("Import finished", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.import_finished), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "${plural(s.result.pages, "page")} · ${plural(s.result.items, "item")} · " +
-                                "${plural(s.result.folders, "folder")} · ${plural(s.result.tabs, "tab")}",
+                            listOf(
+                                pluralStringResource(R.plurals.import_pages, s.result.pages, s.result.pages),
+                                pluralStringResource(R.plurals.import_items, s.result.items, s.result.items),
+                                pluralStringResource(R.plurals.import_folders, s.result.folders, s.result.folders),
+                                pluralStringResource(R.plurals.import_tabs, s.result.tabs, s.result.tabs),
+                            ).joinToString(" · "),
                         )
                         if (s.result.notes.isNotEmpty()) {
-                            Text("Notes", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
+                            Text(stringResource(R.string.import_notes), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
                             s.result.notes.distinct().take(30).forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
                         }
                     }
@@ -168,36 +173,41 @@ private fun PreviewContent(
     fun count(items: List<ImportedItem>): Int = items.sumOf { if (it is ImportedItem.Folder) 1 else 1 }
     val folderCount = l.pages.sumOf { pg -> pg.items.count { it.item is ImportedItem.Folder } } + l.dock.count { it is ImportedItem.Folder }
     var showSkipped by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Card {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(p.meta?.name ?: "${p.source} backup", style = MaterialTheme.typography.titleMedium)
+                Text(p.meta?.name ?: stringResource(R.string.import_backup_of, p.source), style = MaterialTheme.typography.titleMedium)
                 p.meta?.let { Text(it.timestamp, style = MaterialTheme.typography.bodySmall) }
                 Text(
-                    "${plural(l.pages.size, "page")} (${l.pages.firstOrNull()?.let { "${it.columns}×${it.rows}" } ?: "–"}) · " +
-                        "dock ${count(l.dock)} · $folderCount folders · ${l.tabs.size} tabs",
+                    listOf(
+                        stringResource(R.string.import_pages_with_grid, pluralStringResource(R.plurals.import_pages, l.pages.size, l.pages.size), l.pages.firstOrNull()?.let { stringResource(R.string.grid_size, it.columns, it.rows) } ?: "–"),
+                        stringResource(R.string.import_dock_count, count(l.dock)),
+                        pluralStringResource(R.plurals.import_folders, folderCount, folderCount),
+                        pluralStringResource(R.plurals.import_tabs, l.tabs.size, l.tabs.size),
+                    ).joinToString(" · "),
                 )
-                Text("${l.hiddenApps.size} hidden apps · ${l.customLabels.size} custom labels", style = MaterialTheme.typography.bodySmall)
+                Text(pluralStringResource(R.plurals.import_hidden_apps, l.hiddenApps.size, l.hiddenApps.size) + " · " + pluralStringResource(R.plurals.import_custom_labels, l.customLabels.size, l.customLabels.size), style = MaterialTheme.typography.bodySmall)
                 if (p.missingApps.isNotEmpty()) {
-                    Text("${appCount(p.missingApps.size)} ${if (p.missingApps.size == 1) "is" else "are"} not installed here and will be skipped", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    Text(pluralStringResource(R.plurals.import_missing_apps, p.missingApps.size, p.missingApps.size), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                 }
                 if (p.meta?.hasSettings == false || !p.hasPrefs) {
                     Text(
-                        if (p.source == NovaImporter.SOURCE) "Backup has no settings: the grid size is guessed from the layout."
-                        else "Backup has no settings: drawer tabs, hidden apps and grid size can't be imported.",
+                        if (p.source == NovaImporter.SOURCE) stringResource(R.string.import_no_settings_nova)
+                        else stringResource(R.string.import_no_settings_neo),
                         color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                 }
                 if (p.databaseName == null) {
-                    Text("Backup has no home screen database.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.import_no_database), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
 
-        OptionRow("Replace home screens & dock", "Current layout will be deleted", options.replaceLayout, p.databaseName != null) {
+        OptionRow(stringResource(R.string.import_option_replace), stringResource(R.string.import_option_replace_summary), options.replaceLayout, p.databaseName != null) {
             onOptions(options.copy(replaceLayout = it))
         }
-        OptionRow("Import drawer tabs", null, options.importTabs, l.tabs.isNotEmpty()) { onOptions(options.copy(importTabs = it)) }
+        OptionRow(stringResource(R.string.import_option_tabs), null, options.importTabs, l.tabs.isNotEmpty()) { onOptions(options.copy(importTabs = it)) }
         if (options.importTabs) {
             val missing = p.missingApps.toSet()
             l.tabs.forEachIndexed { i, t ->
@@ -205,17 +215,21 @@ private fun PreviewContent(
                     headlineContent = { Text(t.name) },
                     supportingContent = {
                         Text(
-                            appCount(t.apps.size) + t.apps.count { it.flattened in missing }.let { m ->
+                            listOfNotNull(
+                                pluralStringResource(R.plurals.import_apps, t.apps.size, t.apps.size),
+                                t.apps.count { it.flattened in missing }.let { m ->
+                                    when {
+                                        m == 0 -> null
+                                        m == t.apps.size -> stringResource(R.string.import_tab_none_installed)
+                                        else -> pluralStringResource(R.plurals.import_tab_not_installed, m, m)
+                                    }
+                                },
                                 when {
-                                    m == 0 -> ""
-                                    m == t.apps.size -> " · none installed"
-                                    else -> " · $m not installed"
-                                }
-                            } + when {
-                                t.sensitive -> " · sensitive (hidden until revealed)"
-                                t.hideFromAllApps -> " · hidden from All"
-                                else -> ""
-                            },
+                                    t.sensitive -> stringResource(R.string.tab_visibility_tab_sensitive)
+                                    t.hideFromAllApps -> stringResource(R.string.import_tab_hidden_from_all)
+                                    else -> null
+                                },
+                            ).joinToString(" · "),
                         )
                     },
                     leadingContent = { if (t.sensitive) Icon(Icons.Outlined.Lock, null) },
@@ -233,27 +247,26 @@ private fun PreviewContent(
             Card(colors = CardDefaults.cardColors(MaterialTheme.colorScheme.secondaryContainer)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        "${p.tabConflicts.size} " + (if (p.tabConflicts.size == 1) "app is" else "apps are") +
-                            " in several tabs. Tessera keeps each app in one tab: the first selected one in ${p.source}'s order.",
+                        pluralStringResource(R.plurals.import_conflicts, p.tabConflicts.size, p.tabConflicts.size, p.source),
                         style = MaterialTheme.typography.bodyMedium,
                     )
-                    TextButton(onClick = { showConflicts = !showConflicts }) { Text(if (showConflicts) "Hide list" else "Show list") }
+                    TextButton(onClick = { showConflicts = !showConflicts }) { Text(if (showConflicts) stringResource(R.string.import_hide_list) else stringResource(R.string.import_show_list)) }
                     if (showConflicts) p.tabConflicts.forEach { c ->
-                        Text("• ${c.label}: ${c.keptIn} (not in ${c.removedFrom.joinToString()})", style = MaterialTheme.typography.bodySmall)
+                        Text("• " + stringResource(R.string.import_conflict_row, c.label, c.keptIn, c.removedFrom.joinToString()), style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
         }
-        OptionRow("Hidden apps", null, options.importHidden, l.hiddenApps.isNotEmpty()) { onOptions(options.copy(importHidden = it)) }
-        OptionRow("Custom app labels", null, options.importLabels, l.customLabels.isNotEmpty()) { onOptions(options.copy(importLabels = it)) }
-        OptionRow("Label visibility, drawer columns, dock size", null, options.importSettings, p.hasPrefs) { onOptions(options.copy(importSettings = it)) }
+        OptionRow(stringResource(R.string.settings_group_hidden_apps), null, options.importHidden, l.hiddenApps.isNotEmpty()) { onOptions(options.copy(importHidden = it)) }
+        OptionRow(stringResource(R.string.import_option_labels), null, options.importLabels, l.customLabels.isNotEmpty()) { onOptions(options.copy(importLabels = it)) }
+        OptionRow(stringResource(R.string.import_option_settings), null, options.importSettings, p.hasPrefs) { onOptions(options.copy(importSettings = it)) }
 
-        val skippedAll = l.skipped + p.missingApps.map { "Not installed: $it" }
+        val skippedAll = l.skipped.map { ImportNotes.text(context, it) } + p.missingApps.map { stringResource(R.string.import_not_installed, it) }
         if (skippedAll.isNotEmpty()) {
-            TextButton(onClick = { showSkipped = !showSkipped }) { Text(if (showSkipped) "Hide skipped items" else "Show ${skippedAll.size} skipped items") }
+            TextButton(onClick = { showSkipped = !showSkipped }) { Text(if (showSkipped) stringResource(R.string.import_hide_skipped) else pluralStringResource(R.plurals.import_show_skipped, skippedAll.size, skippedAll.size)) }
             if (showSkipped) skippedAll.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
         }
-        Button(onClick = onImport, modifier = Modifier.fillMaxWidth()) { Text("Import") }
+        Button(onClick = onImport, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.import_action)) }
     }
 }
 
@@ -267,6 +280,3 @@ private fun OptionRow(title: String, summary: String?, checked: Boolean, enabled
     )
 }
 
-private fun appCount(n: Int) = plural(n, "app")
-
-private fun plural(n: Int, noun: String) = if (n == 1) "1 $noun" else "$n ${noun}s"

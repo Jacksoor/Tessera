@@ -6,10 +6,10 @@ import kotlin.math.sqrt
 data class CellOffset(val x: Float, val y: Float)
 
 /** How the closed folder icon previews its first apps. */
-enum class FolderPreviewStyle(val label: String, val shortLabel: String = label) {
-    GRID("Grid"), STACK("Stack"),
+enum class FolderPreviewStyle {
+    GRID, STACK,
     /** The open folder's lattice arrangement in miniature (gaps included). */
-    SPATIAL("Exact layout", "Exact"),
+    SPATIAL,
 }
 
 /** One preview icon: centre and size in a unit square (0..1). */

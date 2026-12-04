@@ -1,5 +1,7 @@
 package app.tessera.launcher.widgets
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import android.appwidget.AppWidgetProviderInfo
 import android.os.Process
 import androidx.compose.foundation.Image
@@ -76,7 +78,7 @@ fun WidgetHostComposable(appWidgetId: Int, paddingDp: Int, gestures: WidgetGestu
         if (info == null) {
             Box(Modifier.fillMaxSize().clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.6f)),
                 contentAlignment = Alignment.Center) {
-                Text("Widget unavailable", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
+                Text(stringResource(R.string.widget_unavailable), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
             }
             return@Box
         }
@@ -181,7 +183,7 @@ private fun WidgetPreviewCard(info: AppWidgetProviderInfo, onClick: () -> Unit) 
             Spacer(Modifier.size(6.dp))
             Text(info.loadLabel(ctx.packageManager), style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row {
-                Text("${info.targetCellWidth.takeIf { it > 0 } ?: "?"}×${info.targetCellHeight.takeIf { it > 0 } ?: "?"}",
+                Text("${info.targetCellWidth.takeIf { it > 0 } ?: "?"}×${info.targetCellHeight.takeIf { it > 0 } ?: "?"}", // grid size, language-neutral
                     style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
@@ -229,7 +231,7 @@ fun WidgetPlaceholder(item: app.tessera.launcher.data.db.HomeItemEntity, onAdd: 
         }
     }
     val installed = info != null
-    val label = info?.loadLabel(ctx.packageManager) ?: item.widgetProvider?.substringBefore('/') ?: "Widget"
+    val label = info?.loadLabel(ctx.packageManager) ?: item.widgetProvider?.substringBefore('/') ?: stringResource(R.string.widget_default_name)
     Box(
         modifier.fillMaxSize().padding((item.widgetPaddingDp + 4).coerceAtLeast(0).dp)
             .clip(RoundedCornerShape(20.dp))
@@ -244,7 +246,7 @@ fun WidgetPlaceholder(item: app.tessera.launcher.data.db.HomeItemEntity, onAdd: 
             Icon(Icons.Rounded.Widgets, null, tint = MaterialTheme.colorScheme.primary.copy(alpha = if (installed) 1f else 0.5f))
             Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (installed) 1f else 0.5f))
-            Text(if (installed) "Tap to add" else "Not installed", style = MaterialTheme.typography.labelSmall,
+            Text(if (installed) stringResource(R.string.widget_tap_to_add) else stringResource(R.string.widget_not_installed), style = MaterialTheme.typography.labelSmall,
                 color = if (installed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
         }
     }

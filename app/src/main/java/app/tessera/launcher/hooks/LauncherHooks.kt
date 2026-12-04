@@ -243,8 +243,8 @@ data class DrawerOverlayParams(
  */
 data class SettingsPageEntry(
     val route: String,
-    val title: String,
-    val summary: String,
+    @param:androidx.annotation.StringRes val title: Int,
+    @param:androidx.annotation.StringRes val summary: Int,
     val icon: ImageVector,
     val content: @Composable () -> Unit,
 )

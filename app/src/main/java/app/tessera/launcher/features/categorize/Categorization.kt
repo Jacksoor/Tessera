@@ -1,5 +1,8 @@
 package app.tessera.launcher.features.categorize
 
+import app.tessera.logic.category.AppCategory
+import android.content.Context
+import app.tessera.launcher.R
 import android.app.Application
 import app.tessera.launcher.data.apps.AppInfo
 import app.tessera.launcher.data.apps.AppKey
@@ -26,8 +29,27 @@ object Categorization {
         }
     }
 
-    fun suggest(app: AppInfo, tabs: List<TabDescriptor>): TabSuggestion? =
-        Categorizer.suggest(AppDescriptor(app.packageName, app.label, app.category), tabs)
+    fun suggest(context: Context, app: AppInfo, tabs: List<TabDescriptor>): TabSuggestion? =
+        Categorizer.suggest(AppDescriptor(app.packageName, app.label, app.category), tabs) { tabName(context, it) }
+
+    /** A category's tab name in the user's language (names new tabs; existing tabs match it too). */
+    fun tabName(context: Context, category: AppCategory): String = context.getString(
+        when (category) {
+            AppCategory.GAMES -> R.string.category_games
+            AppCategory.MUSIC -> R.string.category_music
+            AppCategory.VIDEO -> R.string.category_video
+            AppCategory.PHOTOS -> R.string.category_photos
+            AppCategory.SOCIAL -> R.string.category_social
+            AppCategory.NEWS -> R.string.category_news
+            AppCategory.TRAVEL -> R.string.category_travel
+            AppCategory.PRODUCTIVITY -> R.string.category_productivity
+            AppCategory.FINANCE -> R.string.category_finance
+            AppCategory.SHOPPING -> R.string.category_shopping
+            AppCategory.HEALTH -> R.string.category_health
+            AppCategory.UTILITIES -> R.string.category_utilities
+            AppCategory.ACCESSIBILITY -> R.string.category_accessibility
+        },
+    )
 
     private val STALE_CLEANUP_KEY = app.tessera.launcher.data.settings.SettingsRepository.Keys.custom("new_dot_cleanup_v1")
 
@@ -66,7 +88,7 @@ object Categorization {
                     val byKey = apps.associateBy { it.key }
                     for (n in news) {
                         val info = byKey[AppKey(n.componentKey, n.userSerial)] ?: continue
-                        val s = suggest(info, descriptors)?.tabId
+                        val s = suggest(app, info, descriptors)?.tabId
                         if (s != n.suggestedTabId) graph.db.newApps().update(n.copy(suggestedTabId = s))
                     }
                 }

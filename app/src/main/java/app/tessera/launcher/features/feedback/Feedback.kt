@@ -57,6 +57,10 @@ class PendingCapture(
  */
 object Feedback {
     const val TAG = "TesseraFeedback"
+    // How a report started; written to report.md in English, translated on the report screen
+    const val TRIGGER_SHAKE = "shake"
+    const val TRIGGER_SETTINGS = "Settings › Report an issue"
+    const val TRIGGER_CRASH = "crash on the previous run"
     private const val DEBUG_ACTION = "app.tessera.launcher.debug.SHAKE"
     val SHAKE_KEY = SettingsRepository.Keys.custom("shake_reports")
 
@@ -84,7 +88,7 @@ object Feedback {
 
     fun install(application: Application) {
         app = application
-        sensor = ShakeSensor(application) { onShake("shake") }
+        sensor = ShakeSensor(application) { onShake(TRIGGER_SHAKE) }
         application.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityResumed(activity: Activity) { resumed = activity; updateSensor() }
             override fun onActivityPaused(activity: Activity) { if (resumed === activity) resumed = null; updateSensor() }
@@ -118,13 +122,13 @@ object Feedback {
     }
 
     /** Settings › Report an issue… */
-    fun startFromSettings(activity: Activity) = capture(activity, "Settings › Report an issue")
+    fun startFromSettings(activity: Activity) = capture(activity, TRIGGER_SETTINGS)
 
     /** "Tessera crashed last time" › Report: the report screen with crash.txt attached. */
     fun reportCrash(activity: Activity) {
         val crash = CrashCapture.lastCrash ?: return
         CrashCapture.consume()
-        capture(activity, "crash on the previous run", crash)
+        capture(activity, TRIGGER_CRASH, crash)
     }
 
     private fun onShake(trigger: String) {

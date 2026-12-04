@@ -1,5 +1,9 @@
 package app.tessera.launcher.ui.edit
 
+import androidx.compose.ui.platform.LocalResources
+import app.tessera.launcher.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloatAsState
@@ -79,6 +83,7 @@ import kotlin.math.roundToInt
 @Composable
 fun EditAppDialog(key: AppKey, apps: AppsState, onSave: (label: String?, iconUri: String?) -> Unit, onSaveTheme: (String?) -> Unit, onDismiss: () -> Unit) {
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val ov = apps.overrides[key]
     var label by remember { mutableStateOf(ov?.customLabel ?: "") }
     var iconUri by remember { mutableStateOf(ov?.customIconUri) }
@@ -91,38 +96,38 @@ fun EditAppDialog(key: AppKey, apps: AppsState, onSave: (label: String?, iconUri
             // the next colour change).
             val ref = withContext(Dispatchers.IO) { ctx.graph.customIcons.importImage(uri.toString(), key) }
             if (ref != null) iconUri = ref
-            else android.widget.Toast.makeText(ctx, "Couldn't read that image", android.widget.Toast.LENGTH_SHORT).show()
+            else android.widget.Toast.makeText(ctx, res.getString(R.string.toast_image_unreadable), android.widget.Toast.LENGTH_SHORT).show()
         }
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Edit app") },
+        title = { Text(stringResource(R.string.edit_app_title)) },
         text = {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 AppIconImage(apps.byKey[key], iconUri, 72.dp)
                 Spacer(Modifier.height(12.dp))
                 if (iconUri == null && apps.byKey[key] != null) {
                     OutlinedButton(onClick = { editingTheme = true }) {
-                        Text(if (ov?.themeParams != null) "Adjust theming · Custom" else "Adjust theming")
+                        Text(if (ov?.themeParams != null) stringResource(R.string.edit_app_adjust_theming_custom) else stringResource(R.string.theme_editor_title))
                     }
                     Spacer(Modifier.height(8.dp))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { picker.launch(arrayOf("image/*")) }) { Text("Choose icon") }
-                    if (iconUri != null) TextButton(onClick = { iconUri = null }) { Text("Reset icon") }
+                    OutlinedButton(onClick = { picker.launch(arrayOf("image/*")) }) { Text(stringResource(R.string.edit_app_choose_icon)) }
+                    if (iconUri != null) TextButton(onClick = { iconUri = null }) { Text(stringResource(R.string.edit_app_reset_icon)) }
                 }
                 Spacer(Modifier.height(12.dp))
                 OutlinedTextField(
                     value = label,
                     onValueChange = { label = it },
-                    label = { Text("Label") },
+                    label = { Text(stringResource(R.string.edit_app_label)) },
                     placeholder = { Text(apps.byKey[key]?.label ?: "") },
                     singleLine = true,
                 )
             }
         },
-        confirmButton = { Button(onClick = { onSave(label, iconUri); onDismiss() }) { Text("Save") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { Button(onClick = { onSave(label, iconUri); onDismiss() }) { Text(stringResource(R.string.action_save)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
     if (editingTheme) apps.byKey[key]?.let { info ->
         ThemeEditorDialog(info, ov?.themeParams, onSave = onSaveTheme, onDismiss = { editingTheme = false })
@@ -138,7 +143,7 @@ fun GridEditorSheet(screen: ScreenEntity, items: List<HomeItemEntity>, settings:
     val misfits = items.count { !it.rect().fitsIn(cols, rows) }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.padding(horizontal = 24.dp).navigationBarsPadding()) {
-            Text("Page grid", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.page_grid_title), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(12.dp))
             // Live preview
             Surface(
@@ -155,18 +160,18 @@ fun GridEditorSheet(screen: ScreenEntity, items: List<HomeItemEntity>, settings:
                 }
             }
             if (misfits > 0) {
-                Text("$misfits item(s) will be moved to free cells", color = MaterialTheme.colorScheme.error,
+                Text(pluralStringResource(R.plurals.page_grid_misfits, misfits, misfits), color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp).align(Alignment.CenterHorizontally))
             }
             Spacer(Modifier.height(16.dp))
-            Text("Columns: $cols", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.page_grid_columns, cols), style = MaterialTheme.typography.titleSmall)
             Slider(value = cols.toFloat(), onValueChange = { cols = it.roundToInt() }, valueRange = 2f..10f, steps = 7)
-            Text("Rows: $rows", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.page_grid_rows, rows), style = MaterialTheme.typography.titleSmall)
             Slider(value = rows.toFloat(), onValueChange = { rows = it.roundToInt() }, valueRange = 2f..12f, steps = 9)
             Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onDismiss) { Text("Cancel") }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
                 Spacer(Modifier.width(8.dp))
-                Button(onClick = { onApply(rows, cols); onDismiss() }) { Text("Apply") }
+                Button(onClick = { onApply(rows, cols); onDismiss() }) { Text(stringResource(R.string.action_apply)) }
             }
         }
     }
@@ -281,7 +286,7 @@ fun WidgetResizeOverlay(item: HomeItemEntity, geometry: GridGeometry?, vm: Launc
         ) {
             Column(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
                 // live preview: the widget reads these while dragging; persisted on release
-                Text("Padding: ${padding.roundToInt()} dp", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.widget_padding, padding.roundToInt()), style = MaterialTheme.typography.titleSmall)
                 Slider(
                     value = padding,
                     onValueChange = { padding = it; tuning.livePadding[item.id] = it.roundToInt() },
@@ -292,7 +297,7 @@ fun WidgetResizeOverlay(item: HomeItemEntity, geometry: GridGeometry?, vm: Launc
                     },
                 )
                 item.appWidgetId?.let { wid ->
-                    Text("Scale: ${(scale * 100).roundToInt()} %", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.widget_scale, (scale * 100).roundToInt()), style = MaterialTheme.typography.titleSmall)
                     Slider(
                         value = scale,
                         onValueChange = { scale = (it * 20).roundToInt() / 20f; tuning.scales[wid] = scale },
@@ -301,7 +306,7 @@ fun WidgetResizeOverlay(item: HomeItemEntity, geometry: GridGeometry?, vm: Launc
                     )
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    Button(onClick = onDone) { Text("Done") }
+                    Button(onClick = onDone) { Text(stringResource(R.string.action_done)) }
                 }
             }
         }

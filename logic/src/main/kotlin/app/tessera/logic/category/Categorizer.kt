@@ -1,6 +1,9 @@
 package app.tessera.logic.category
 
-/** Canonical categories used for suggestions. Tabs are matched to these by name/synonyms. */
+/**
+ * Canonical categories used for suggestions. Tabs are matched to these by name/synonyms.
+ * [defaultTabName] and [synonyms] are matching keys; the app shows its own translated tab names.
+ */
 enum class AppCategory(val defaultTabName: String, val synonyms: List<String>) {
     GAMES("Games", listOf("game", "games", "spiele", "spiel", "gaming", "play")),
     MUSIC("Music", listOf("music", "audio", "musik", "podcast", "podcasts", "radio", "sound")),
@@ -106,11 +109,19 @@ object Categorizer {
         return null
     }
 
-    /** Finds the tab that represents [category] (by name or synonym), skipping sensitive tabs. */
-    fun tabFor(category: AppCategory, tabs: List<TabDescriptor>): TabDescriptor? {
+    /**
+     * Finds the tab that represents [category] (by name or synonym), skipping sensitive tabs.
+     * [localName] is the category's tab name in the user's language; it matches too.
+     */
+    fun tabFor(
+        category: AppCategory,
+        tabs: List<TabDescriptor>,
+        localName: (AppCategory) -> String = AppCategory::defaultTabName,
+    ): TabDescriptor? {
         val candidates = tabs.filter { !it.sensitive }
         fun norm(s: String) = s.lowercase().trim()
-        candidates.firstOrNull { norm(it.name) == norm(category.defaultTabName) }?.let { return it }
+        val names = setOf(norm(category.defaultTabName), norm(localName(category)))
+        candidates.firstOrNull { norm(it.name) in names }?.let { return it }
         candidates.firstOrNull { norm(it.name) in category.synonyms }?.let { return it }
         // partial: "Games & Fun" contains "games"
         return candidates.firstOrNull { t ->
@@ -128,9 +139,14 @@ object Categorizer {
     }
 
     /**
-     * Suggests a tab for [app]. Returns null if nothing sensible is known.
+     * Suggests a tab for [app]. Returns null if nothing sensible is known. [localName] names a
+     * category's new tab in the user's language (the app passes its translations).
      */
-    fun suggest(app: AppDescriptor, tabs: List<TabDescriptor>): TabSuggestion? {
+    fun suggest(
+        app: AppDescriptor,
+        tabs: List<TabDescriptor>,
+        localName: (AppCategory) -> String = AppCategory::defaultTabName,
+    ): TabSuggestion? {
         val open = tabs.filter { !it.sensitive }
         // 1. siblings from the same vendor already sorted
         val vendor = vendorPrefix(app.packageName)
@@ -147,12 +163,12 @@ object Categorizer {
         }
         // 2./3. metadata
         val (category, source) = categorize(app) ?: return null
-        val tab = tabFor(category, open)
+        val tab = tabFor(category, open, localName)
         val conf = when (source) {
             SuggestionSource.ANDROID_CATEGORY -> 0.8f
             SuggestionSource.PACKAGE_PATTERN -> 0.6f
             else -> 0.4f
         }
-        return TabSuggestion(tab?.id, category, tab?.name ?: category.defaultTabName, conf, source)
+        return TabSuggestion(tab?.id, category, tab?.name ?: localName(category), conf, source)
     }
 }

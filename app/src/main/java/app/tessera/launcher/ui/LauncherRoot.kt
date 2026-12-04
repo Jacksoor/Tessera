@@ -1,5 +1,9 @@
 package app.tessera.launcher.ui
 
+import androidx.compose.ui.platform.LocalResources
+import app.tessera.launcher.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Intent
 import android.content.pm.LauncherApps
@@ -138,6 +142,7 @@ fun LauncherRoot(vm: LauncherViewModel, activity: ActivityActions, homePresses: 
     val drag = remember { DragController() }
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val dark = isSystemInDarkTheme()
 
     TesseraTheme(dynamicColor = settings.dynamicColor) {
@@ -232,7 +237,7 @@ fun LauncherRoot(vm: LauncherViewModel, activity: ActivityActions, homePresses: 
                                 android.app.ActivityOptions.makeClipRevealAnimation(view, bounds.left - loc[0], bounds.top - loc[1], bounds.width(), bounds.height()).toBundle()
                             }.getOrNull()
                             if (pkg == null || id == null || !vm.appRepo.launchShortcut(pkg, id, item.userSerial, bounds, opts)) {
-                                Toast.makeText(ctx, "Shortcut is no longer available", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(ctx, res.getString(R.string.toast_shortcut_unavailable), Toast.LENGTH_SHORT).show()
                             }
                         },
                     )
@@ -427,9 +432,9 @@ private fun DropZones(drag: DragController) {
         Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
-        if (existing != null) Zone(drag, DropZone.REMOVE, "Remove", Icons.Rounded.Close)
-        if (isApp) Zone(drag, DropZone.APP_INFO, "App info", Icons.Rounded.Info)
-        if (isApp) Zone(drag, DropZone.UNINSTALL, "Uninstall", Icons.Rounded.Delete)
+        if (existing != null) Zone(drag, DropZone.REMOVE, stringResource(R.string.action_remove), Icons.Rounded.Close)
+        if (isApp) Zone(drag, DropZone.APP_INFO, stringResource(R.string.menu_app_info), Icons.Rounded.Info)
+        if (isApp) Zone(drag, DropZone.UNINSTALL, stringResource(R.string.menu_uninstall), Icons.Rounded.Delete)
     }
 }
 
@@ -459,7 +464,7 @@ private fun Zone(drag: DragController, zone: DropZone, label: String, icon: andr
     ) {
         Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, null, Modifier.size(20.dp))
-            Text("  $label", style = MaterialTheme.typography.labelLarge)
+            Text(label, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(start = 8.dp), maxLines = 1)
         }
     }
 }
@@ -512,7 +517,7 @@ private suspend fun handleDrop(
         DropZone.REMOVE -> { (payload as? DragPayload.Existing)?.let { vm.removeItem(it.item) }; return }
         DropZone.APP_INFO -> { key?.let { vm.appRepo.openAppInfo(it) }; return }
         DropZone.UNINSTALL -> {
-            key?.let { if (!vm.appRepo.uninstall(it)) Toast.makeText(ctx, "This app can't be uninstalled", Toast.LENGTH_SHORT).show() }
+            key?.let { if (!vm.appRepo.uninstall(it)) Toast.makeText(ctx, ctx.getString(R.string.toast_cannot_uninstall), Toast.LENGTH_SHORT).show() }
             return
         }
         null -> {}
@@ -527,7 +532,7 @@ private suspend fun handleDrop(
     val free = if (vm.isFree(target.container, cell, existing?.id)) cell
     else vm.findFree(target.container, cell.spanX, cell.spanY, cell, existing?.id)
     if (free == null) {
-        Toast.makeText(ctx, "No room here", Toast.LENGTH_SHORT).show(); return
+        Toast.makeText(ctx, ctx.getString(R.string.toast_no_room_here), Toast.LENGTH_SHORT).show(); return
     }
     when (payload) {
         is DragPayload.NewApp -> vm.addApp(payload.key, target.container, free)
@@ -549,12 +554,12 @@ private fun ItemMenuFor(req: MenuRequest, vm: LauncherViewModel, ui: LauncherUi,
             val app = apps.byKey[req.key]
             val shortcuts = remember(req.key) { loadShortcuts(ctx, vm, req.key) }
             val entries = buildList {
-                if (req.homeItem != null) add(MenuEntry("Remove", Icons.Rounded.Close) { vm.removeItem(req.homeItem) })
-                if (req.source == MenuSource.DRAWER || req.source == MenuSource.SEARCH) add(MenuEntry("Add to home", Icons.Rounded.Home) {
+                if (req.homeItem != null) add(MenuEntry(stringResource(R.string.action_remove), Icons.Rounded.Close) { vm.removeItem(req.homeItem) })
+                if (req.source == MenuSource.DRAWER || req.source == MenuSource.SEARCH) add(MenuEntry(stringResource(R.string.menu_add_to_home), Icons.Rounded.Home) {
                     val c = home.screens.getOrNull(ui.currentPage)?.id ?: home.screens.firstOrNull()?.id ?: return@MenuEntry
-                    vm.findFree(c, 1, 1)?.let { vm.addApp(req.key, c, it) } ?: host.toast("No room on this page")
+                    vm.findFree(c, 1, 1)?.let { vm.addApp(req.key, c, it) } ?: host.toast(ctx.getString(R.string.toast_no_room_on_page))
                 })
-                add(MenuEntry("Edit", Icons.Rounded.Edit) { ui.editAppFor = req.key })
+                add(MenuEntry(stringResource(R.string.menu_edit), Icons.Rounded.Edit) { ui.editAppFor = req.key })
                 if (app != null) {
                     LauncherHooks.appMenuContributors.forEach { c ->
                         c.actions(AppMenuContext(app, req.homeItem, req.folderId, req.source)).forEach { a ->
@@ -562,36 +567,36 @@ private fun ItemMenuFor(req: MenuRequest, vm: LauncherViewModel, ui: LauncherUi,
                         }
                     }
                 }
-                if (req.source == MenuSource.DRAWER) add(MenuEntry("Hide", Icons.Rounded.VisibilityOff) { vm.setHidden(req.key, true) })
-                add(MenuEntry("App info", Icons.Rounded.Info) { vm.appRepo.openAppInfo(req.key) })
-                if (app != null && vm.appRepo.canUninstall(req.key)) add(MenuEntry("Uninstall", Icons.Rounded.Delete) {
-                    if (!vm.appRepo.uninstall(req.key)) host.toast("This app can't be uninstalled")
+                if (req.source == MenuSource.DRAWER) add(MenuEntry(stringResource(R.string.menu_hide), Icons.Rounded.VisibilityOff) { vm.setHidden(req.key, true) })
+                add(MenuEntry(stringResource(R.string.menu_app_info), Icons.Rounded.Info) { vm.appRepo.openAppInfo(req.key) })
+                if (app != null && vm.appRepo.canUninstall(req.key)) add(MenuEntry(stringResource(R.string.menu_uninstall), Icons.Rounded.Delete) {
+                    if (!vm.appRepo.uninstall(req.key)) host.toast(ctx.getString(R.string.toast_cannot_uninstall))
                 })
             }
             ItemMenuPopup(req.anchor, null, shortcuts, entries, onShortcut = { s -> startShortcut(ctx, s, req.anchor) }, onDismiss = dismiss)
         }
         is MenuRequest.Widget -> {
             ItemMenuPopup(req.anchor, null, emptyList(), listOf(
-                MenuEntry("Resize & move", Icons.Rounded.OpenWith) { ui.resizingWidget = req.item.id },
+                MenuEntry(stringResource(R.string.menu_widget_resize), Icons.Rounded.OpenWith) { ui.resizingWidget = req.item.id },
             ) + listOfNotNull(
                 req.item.appWidgetId?.takeIf { ctx.graph.widgets.info(it)?.configure != null }?.let { id ->
-                    MenuEntry("Widget settings", Icons.Rounded.Settings) { reconfigure(id) }
+                    MenuEntry(stringResource(R.string.menu_widget_settings), Icons.Rounded.Settings) { reconfigure(id) }
                 },
-                MenuEntry("Remove", Icons.Rounded.Close) { vm.removeItem(req.item) },
+                MenuEntry(stringResource(R.string.action_remove), Icons.Rounded.Close) { vm.removeItem(req.item) },
             ), onShortcut = {}, onDismiss = dismiss)
         }
         is MenuRequest.Folder -> {
             ItemMenuPopup(req.anchor, req.item.folderId?.let { home.folders[it]?.name }, emptyList(), listOf(
-                MenuEntry("Remove folder", Icons.Rounded.Close) {
+                MenuEntry(stringResource(R.string.menu_remove_folder), Icons.Rounded.Close) {
                     val count = req.item.folderId?.let { home.slots[it]?.size } ?: 0
                     if (count == 0) vm.removeItem(req.item)
                     else host.showDialog { close ->
                         androidx.compose.material3.AlertDialog(
                             onDismissRequest = close,
-                            title = { Text("Remove folder?") },
-                            text = { Text("The folder and its $count app shortcut${if (count == 1) "" else "s"} will be removed from the home screen. The apps stay installed.") },
-                            confirmButton = { androidx.compose.material3.TextButton(onClick = { vm.removeItem(req.item); close() }) { Text("Remove") } },
-                            dismissButton = { androidx.compose.material3.TextButton(onClick = close) { Text("Cancel") } },
+                            title = { Text(stringResource(R.string.remove_folder_title)) },
+                            text = { Text(pluralStringResource(R.plurals.remove_folder_text, count, count)) },
+                            confirmButton = { androidx.compose.material3.TextButton(onClick = { vm.removeItem(req.item); close() }) { Text(stringResource(R.string.action_remove)) } },
+                            dismissButton = { androidx.compose.material3.TextButton(onClick = close) { Text(stringResource(R.string.action_cancel)) } },
                         )
                     }
                 },

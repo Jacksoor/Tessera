@@ -1,5 +1,8 @@
 package app.tessera.launcher.settings
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -54,11 +57,11 @@ fun CustomIconsSection() {
     PreferenceGroup(null, listOf(
         { i, l ->
             PreferenceItem(
-                "Custom icons: ${custom.size}",
+                stringResource(R.string.custom_icons_count, custom.size),
                 when {
-                    custom.isEmpty() -> "Long-press an app › Edit › Choose icon"
-                    broken > 0 -> "$broken can't be read · tap to see and reset"
-                    else -> "Tap to see and reset"
+                    custom.isEmpty() -> stringResource(R.string.custom_icons_how)
+                    broken > 0 -> pluralStringResource(R.plurals.custom_icons_broken, broken, broken)
+                    else -> stringResource(R.string.custom_icons_tap)
                 },
                 i, l, Icons.Rounded.Image,
                 onClick = if (custom.isEmpty()) null else ({ open = true }),
@@ -69,7 +72,7 @@ fun CustomIconsSection() {
     if (open && custom.isNotEmpty()) {
         AlertDialog(
             onDismissRequest = { open = false },
-            title = { Text("Custom icons") },
+            title = { Text(stringResource(R.string.custom_icons_title)) },
             text = {
                 CompositionLocalProvider(LocalIconColors provides rememberIconColors(isSystemInDarkTheme())) {
                     Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -81,9 +84,9 @@ fun CustomIconsSection() {
                                 Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                                     Text(o.customLabel ?: app?.label ?: o.componentKey.substringBefore('/'),
                                         maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyLarge)
-                                    if (key.toString() in unreadable) Text("Image can't be read · normal icon shown",
+                                    if (key.toString() in unreadable) Text(stringResource(R.string.custom_icons_unreadable),
                                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                                    else if (app == null) Text("App not installed", style = MaterialTheme.typography.bodySmall,
+                                    else if (app == null) Text(stringResource(R.string.custom_icons_not_installed), style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                                 TextButton(onClick = {
@@ -92,13 +95,13 @@ fun CustomIconsSection() {
                                         g.customIcons.clearUnreadable(key)
                                         g.icons.invalidate()
                                     }
-                                }) { Text("Reset") }
+                                }) { Text(stringResource(R.string.action_reset)) }
                             }
                         }
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { open = false }) { Text("Done") } },
+            confirmButton = { TextButton(onClick = { open = false }) { Text(stringResource(R.string.action_done)) } },
         )
     }
 }

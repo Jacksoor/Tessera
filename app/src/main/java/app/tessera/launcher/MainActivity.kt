@@ -55,7 +55,7 @@ class MainActivity : ComponentActivity() {
                     reconfigureWidget = ::reconfigureWidget,
                     openSettings = { startActivity(Intent(this, SettingsActivity::class.java)) },
                     openWallpaper = {
-                        runCatching { startActivity(Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), "Wallpaper")) }
+                        runCatching { startActivity(Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), getString(R.string.home_toolbar_wallpaper))) }
                     },
                     expandNotifications = ::expandNotifications,
                 ),
@@ -157,7 +157,7 @@ class MainActivity : ComponentActivity() {
         runCatching { graph.widgets.host.startAppWidgetConfigureActivityForResult(this, id, 0, REQ_RECONFIGURE, null) }
             .onFailure {
                 reconfiguring = null
-                Toast.makeText(this, "This widget can't be reconfigured", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.toast_widget_not_reconfigurable), Toast.LENGTH_SHORT).show()
             }
     }
 
@@ -178,7 +178,7 @@ class MainActivity : ComponentActivity() {
         if (free == null) {
             // No room: put it on a new page.
             vm.addScreen { newId -> vm.addWidget(id, info.provider.flattenToString(), newId, app.tessera.launcher.ui.grid.CellRect(0, 0, sx, sy)) }
-            Toast.makeText(this, "Added on a new page", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_added_new_page), Toast.LENGTH_SHORT).show()
         } else {
             vm.addWidget(id, info.provider.flattenToString(), container, free)
         }

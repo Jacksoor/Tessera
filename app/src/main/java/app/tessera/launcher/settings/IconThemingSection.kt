@@ -1,5 +1,8 @@
 package app.tessera.launcher.settings
 
+import app.tessera.launcher.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -68,13 +71,13 @@ fun IconThemingSection(s: LauncherSettings) {
     val visible = apps.filter { a -> overrides.none { it.componentKey == a.key.componentKey && it.userSerial == a.key.userSerial && it.hidden } }
     var editing by remember { mutableStateOf<AppInfo?>(null) }
 
-    PreferenceGroup("Icon preview", listOf(
+    PreferenceGroup(stringResource(R.string.folder_settings_icon_preview), listOf(
         { i, l ->
             Surface(color = MaterialTheme.colorScheme.surfaceContainerHighest, shape = GroupItemShape(i, l)) {
                 Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        if (themed) "Every icon is themed and tuned to look like the original. Tap one to adjust it."
-                        else "Themed icons are off.",
+                        if (themed) stringResource(R.string.icon_preview_themed)
+                        else stringResource(R.string.icon_preview_off),
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 4.dp),
                     )
@@ -82,10 +85,10 @@ fun IconThemingSection(s: LauncherSettings) {
                     if (themed && bias.active) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                "Auto-theming adapts to your ${bias.edits} adjusted icons",
+                                pluralStringResource(R.plurals.icon_preview_bias, bias.edits, bias.edits),
                                 style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f),
                             )
-                            androidx.compose.material3.TextButton(onClick = { loader.resetBias() }) { Text("Reset") }
+                            androidx.compose.material3.TextButton(onClick = { loader.resetBias() }) { Text(stringResource(R.string.action_reset)) }
                         }
                     }
                     visible.chunked(5).forEach { row ->
@@ -126,6 +129,6 @@ private fun PreviewIcon(app: AppInfo, mode: IconMode, colors: IconColors, custom
         Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
             bmp?.let { Image(it, app.label, Modifier.size(44.dp)) }
         }
-        Text(if (custom) "custom" else " ", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(if (custom) stringResource(R.string.icon_preview_custom) else " ", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

@@ -1,5 +1,6 @@
 package app.tessera.logic.nova
 
+import app.tessera.logic.neo.ImportNote
 import app.tessera.logic.neo.ImportedItem
 import app.tessera.logic.neo.ImportedLayout
 import app.tessera.logic.neo.ImportedPage
@@ -38,13 +39,13 @@ object NovaImportMapper {
 
     fun map(backup: NovaBackup): ImportedLayout {
         val prefs = backup.prefs
-        val skipped = ArrayList<String>()
+        val skipped = ArrayList<ImportNote>()
         val rows = backup.favorites
         val labels = LinkedHashMap<NeoComponent, String>()
 
         val children = rows.filter { it.container >= 0 }.groupBy { it.container }
         val folderIds = rows.filter { it.itemType == NovaFavoriteRow.TYPE_FOLDER }.map { it.id }.toSet()
-        children.keys.filter { it !in folderIds }.forEach { skipped += "${children.getValue(it).size} item(s) in unknown container $it" }
+        children.keys.filter { it !in folderIds }.forEach { skipped += ImportNote.UnknownContainer(children.getValue(it).size, it) }
 
         fun component(row: NovaFavoriteRow): NeoComponent? {
             val intent = row.intent ?: return null
@@ -60,39 +61,39 @@ object NovaImportMapper {
             val label = row.title?.takeIf { it.isNotBlank() }
             return when {
                 row.itemType == NovaFavoriteRow.TYPE_FOLDER -> {
-                    if (inFolder) { skipped += "Nested folder ${label ?: row.id}"; return null }
+                    if (inFolder) { skipped += ImportNote.NestedFolder(label ?: row.id.toString()); return null }
                     val kids = children[row.id].orEmpty()
                         .sortedWith(compareBy({ if (it.rank >= 0) it.rank else it.cellY * 16 + it.cellX }, { it.id }))
                         .mapNotNull { convert(it, inFolder = true) }
-                    if (kids.isEmpty()) { skipped += "Empty folder ${label ?: row.id}"; null }
+                    if (kids.isEmpty()) { skipped += ImportNote.EmptyFolder(label ?: row.id.toString()); null }
                     else ImportedItem.Folder(label ?: "", kids)
                 }
                 row.itemType == NovaFavoriteRow.TYPE_APPWIDGET || (row.appWidgetProvider != null && row.itemType != NovaFavoriteRow.TYPE_APP) -> {
                     if (inFolder) return null
                     val p = row.appWidgetProvider?.let { NeoStrings.parseComponent(it, row.profileId) }
-                    if (p == null) { skipped += "Widget without provider"; null } else ImportedItem.Widget(p)
+                    if (p == null) { skipped += ImportNote.WidgetWithoutProvider; null } else ImportedItem.Widget(p)
                 }
                 row.itemType == NovaFavoriteRow.TYPE_DEEP_SHORTCUT ||
                     (row.itemType == NovaFavoriteRow.TYPE_SHORTCUT && row.intent?.contains("S.shortcut_id=") == true) -> {
                     val ex = row.intent?.let(NeoStrings::intentExtras).orEmpty()
                     val pkg = ex["package"] ?: ex["component"]?.substringBefore('/')
                     val id = ex["S.shortcut_id"]
-                    if (pkg == null || id == null) { skipped += "Shortcut ${label ?: row.id}: no id"; null }
+                    if (pkg == null || id == null) { skipped += ImportNote.ShortcutWithoutId(label ?: row.id.toString()); null }
                     else ImportedItem.DeepShortcut(pkg, id, label, row.profileId)
                 }
                 row.itemType == NovaFavoriteRow.TYPE_SHORTCUT -> {
-                    if (isNovaAction(row)) { skipped += "Nova action ${label ?: row.id}"; null }
+                    if (isNovaAction(row)) { skipped += ImportNote.LauncherAction(label ?: row.id.toString()); null }
                     else row.intent?.let { ImportedItem.LegacyShortcut(it, label, row.profileId) }
                 }
                 row.itemType == NovaFavoriteRow.TYPE_APP -> {
                     val c = component(row)
-                    if (c == null) { skipped += "App without component: ${label ?: row.id}"; null }
+                    if (c == null) { skipped += ImportNote.AppWithoutComponent(label ?: row.id.toString()); null }
                     else {
                         if (row.hasCustomTitle && label != null) labels.putIfAbsent(c, label)
                         ImportedItem.App(c)
                     }
                 }
-                else -> { skipped += "Unsupported item type ${row.itemType} (${label ?: row.id})"; null }
+                else -> { skipped += ImportNote.UnsupportedItem(row.itemType, label ?: row.id.toString()); null }
             }
         }
 
@@ -119,7 +120,7 @@ object NovaImportMapper {
                     val sx = r.spanX.coerceAtMost(cols)
                     val sy = r.spanY.coerceAtMost(gridRows)
                     val spot = grid.nearestFree(r.cellX.coerceIn(0, cols - sx), r.cellY.coerceIn(0, gridRows - sy), sx, sy)
-                    if (spot == null) { skipped += "No room on page for ${r.title?.takeIf { it.isNotBlank() } ?: "item ${r.id}"}"; return@forEach }
+                    if (spot == null) { skipped += ImportNote.NoRoomOnPage(r.title?.takeIf { it.isNotBlank() } ?: r.id.toString()); return@forEach }
                     grid.occupy(spot.first, spot.second, sx, sy)
                     if (r.halfCell || spot != r.cellX to r.cellY || sx != r.spanX || sy != r.spanY) moved++
                     placed += ImportedPlacement(item, spot.first, spot.second, sx, sy)
@@ -127,9 +128,9 @@ object NovaImportMapper {
             val items = placed.sortedWith(compareBy({ it.cellY }, { it.cellX }))
             if (items.isEmpty()) null else { keptScreenIds += sid; ImportedPage(0, cols, gridRows, items) }
         }.mapIndexed { i, p -> p.copy(index = i) }
-        if (moved > 0) skipped += "$moved item(s) on half cells (sub-grid) or overlapping moved to the nearest whole cell"
+        if (moved > 0) skipped += ImportNote.MovedToWholeCell(moved)
         if (prefCols != null && cols > prefCols || prefRows != null && gridRows > prefRows) {
-            skipped += "Grid enlarged to ${cols}×$gridRows to fit every item (Nova grid ${prefCols ?: "?"}×${prefRows ?: "?"})"
+            skipped += ImportNote.GridEnlarged(cols, gridRows, prefCols, prefRows)
         }
         // desktop_default_page: an index when it fits, else a screen id
         val homePageIndex = prefs.int("desktop_default_page")?.let { d ->
@@ -141,11 +142,11 @@ object NovaImportMapper {
         val dockRows = rows.filter { it.container == CONTAINER_DOCK }
         val firstDockPage = dockRows.minOfOrNull { it.screen }
         val extraDock = dockRows.count { it.screen != firstDockPage }
-        if (extraDock > 0) skipped += "$extraDock item(s) on further dock pages"
+        if (extraDock > 0) skipped += ImportNote.FurtherDockPages(extraDock)
         val dock = dockRows.filter { it.screen == firstDockPage }
             .sortedWith(compareBy({ it.cellX }, { it.rank }, { it.id }))
             .mapNotNull { convert(it, false) }
-            .filter { if (it is ImportedItem.Widget) { skipped += "Widget in dock"; false } else true }
+            .filter { if (it is ImportedItem.Widget) { skipped += ImportNote.WidgetInDock; false } else true }
         val dockCols = maxOf(prefs.int("dock_grid_cols") ?: DEFAULT_DOCK, dock.size)
 
         // ---- drawer groups: tabs and drawer folders, in tab order; members from favorites or appgroups
@@ -171,7 +172,7 @@ object NovaImportMapper {
         }
         rows.filter { it.container <= CONTAINER_DRAWER_GROUP_BASE }.map { CONTAINER_DRAWER_GROUP_BASE - it.container }.distinct()
             .filter { gid -> backup.drawerGroups.none { it.id == gid } }
-            .takeIf { it.isNotEmpty() }?.let { skipped += "${it.size} drawer group(s) without a drawer_groups row" }
+            .takeIf { it.isNotEmpty() }?.let { skipped += ImportNote.DrawerGroupsWithoutRow(it.size) }
 
         // ---- drawer app rows: explicit hidden flag; titles are only candidates (the app keeps those
         // that differ from the installed label)
@@ -182,7 +183,7 @@ object NovaImportMapper {
         }
 
         rows.filter { it.container < 0 && it.container > CONTAINER_DRAWER_GROUP_BASE && it.container != CONTAINER_DESKTOP && it.container != CONTAINER_DOCK }
-            .takeIf { it.isNotEmpty() }?.let { skipped += "${it.size} item(s) in other containers" }
+            .takeIf { it.isNotEmpty() }?.let { skipped += ImportNote.OtherContainers(it.size) }
 
         return ImportedLayout(
             pages = pages,

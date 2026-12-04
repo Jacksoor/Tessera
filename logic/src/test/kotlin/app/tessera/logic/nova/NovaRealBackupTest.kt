@@ -53,7 +53,7 @@ class NovaRealBackupTest {
                 "folderChildren=${folders.sumOf { it.children.size }} tabs=${layout.tabs.size} tabApps=${layout.tabs.map { it.apps.size }} " +
                 "origins=${layout.tabs.map { it.origin }} hidden=${layout.hiddenApps.size} labels=${layout.customLabels.size} " +
                 "home=${layout.homePageIndex} conflicts=${layout.tabConflicts.size} skipped=${layout.skipped.size}")
-            layout.skipped.groupingBy { it.split(' ').take(2).joinToString(" ") }.eachCount()
+            layout.skipped.groupingBy { it::class.simpleName }.eachCount()
                 .forEach { (kind, n) -> println("  skipped: $kind… x$n") }
         }
     }

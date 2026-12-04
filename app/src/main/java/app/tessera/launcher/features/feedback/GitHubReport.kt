@@ -1,5 +1,8 @@
 package app.tessera.launcher.features.feedback
 
+import androidx.compose.ui.platform.LocalResources
+import app.tessera.launcher.R
+import androidx.compose.ui.res.stringResource
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.widget.Toast
@@ -77,6 +80,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun GitHubReportDialog(report: SavedReport, onDismiss: () -> Unit) {
     val context = LocalContext.current
+    val res = LocalResources.current
     val repo = BuildConfig.GITHUB_REPO
     val md by produceState<String?>(null, report.name) {
         value = withContext(Dispatchers.IO) { runCatching { FeedbackStore.reportMd(report) }.getOrDefault("") }
@@ -103,8 +107,8 @@ fun GitHubReportDialog(report: SavedReport, onDismiss: () -> Unit) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
                 Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, "Close") }
-                    Text("Report on GitHub", style = MaterialTheme.typography.titleLarge)
+                    IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, stringResource(R.string.action_close)) }
+                    Text(stringResource(R.string.feedback_report_on_github), style = MaterialTheme.typography.titleLarge)
                 }
                 Column(
                     Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
@@ -115,9 +119,7 @@ fun GitHubReportDialog(report: SavedReport, onDismiss: () -> Unit) {
                             Icon(Icons.Outlined.Public, null, tint = MaterialTheme.colorScheme.onTertiaryContainer)
                             Spacer(Modifier.width(12.dp))
                             Text(
-                                "GitHub issues are public: anyone can read what you send. Below is exactly what will be " +
-                                    "filled into the form. You can still change it on GitHub, and nothing is sent until you " +
-                                    "press Submit there (you need a GitHub account).",
+                                stringResource(R.string.github_public_notice),
                                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onTertiaryContainer,
                             )
                         }
@@ -127,13 +129,13 @@ fun GitHubReportDialog(report: SavedReport, onDismiss: () -> Unit) {
                     } else {
                         OutlinedTextField(
                             title ?: draft.title, { title = it.replace('\n', ' ') },
-                            label = { Text("Title") },
+                            label = { Text(stringResource(R.string.github_field_title)) },
                             placeholder = { Text(draft.title) },
                             singleLine = true, modifier = Modifier.fillMaxWidth(),
                         )
                         ListItem(
-                            headlineContent = { Text("Include settings and recent actions") },
-                            supportingContent = { Text("Helps to reproduce the problem. Can contain names of apps you used.") },
+                            headlineContent = { Text(stringResource(R.string.github_include_details)) },
+                            supportingContent = { Text(stringResource(R.string.github_include_details_summary)) },
                             trailingContent = { Switch(includeActivity, { includeActivity = it }) },
                             colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
                         )
@@ -144,15 +146,13 @@ fun GitHubReportDialog(report: SavedReport, onDismiss: () -> Unit) {
                         }
                         if (draft.shortened) {
                             Text(
-                                "Shortened to fit into a link. \"Copy full report\" copies everything, so you can paste it on GitHub if it helps.",
+                                stringResource(R.string.github_shortened),
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Text("Not sent", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.github_not_sent), style = MaterialTheme.typography.titleSmall)
                         Text(
-                            "The screenshot" + (if (report.hasLog) " and the log" else "") + " are not part of the link. If they help, " +
-                                "share them to a place you can pick files from (for example Files or Drive) and attach them on GitHub. " +
-                                "Look at them first: they can show names of apps.",
+                            if (report.hasLog) stringResource(R.string.github_not_sent_with_log) else stringResource(R.string.github_not_sent_screenshot),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -162,7 +162,7 @@ fun GitHubReportDialog(report: SavedReport, onDismiss: () -> Unit) {
                             ) {
                                 Icon(Icons.Outlined.Share, null, Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Share files…")
+                                Text(stringResource(R.string.feedback_share_files))
                             }
                             TextButton(onClick = {
                                 context.getSystemService(ClipboardManager::class.java)
@@ -171,7 +171,7 @@ fun GitHubReportDialog(report: SavedReport, onDismiss: () -> Unit) {
                             }) {
                                 Icon(Icons.Outlined.ContentCopy, null, Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Copy full report")
+                                Text(stringResource(R.string.github_copy_full_report))
                             }
                         }
                     }
@@ -180,19 +180,19 @@ fun GitHubReportDialog(report: SavedReport, onDismiss: () -> Unit) {
                     Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
                 ) {
-                    TextButton(onClick = onDismiss) { Text("Cancel") }
+                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
                     Button(enabled = draft != null, onClick = {
                         val d = draft ?: return@Button
                         if (FeedbackStore.openInBrowser(context, GitHubIssue.url(repo, d))) {
                             Feedback.action("feedback: opened GitHub issue form")
                             onDismiss()
                         } else {
-                            Toast.makeText(context, "No app on this phone can open web links", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, res.getString(R.string.github_no_browser), Toast.LENGTH_LONG).show()
                         }
                     }) {
                         Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Open GitHub")
+                        Text(stringResource(R.string.github_open))
                     }
                 }
             }
@@ -207,7 +207,7 @@ private fun FieldPreview(f: IssueField) {
         Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
             if (f.value.isEmpty()) {
                 Text(
-                    "(empty: you can fill it in on GitHub)", Modifier.padding(12.dp),
+                    stringResource(R.string.github_field_empty), Modifier.padding(12.dp),
                     style = MaterialTheme.typography.bodySmall, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {

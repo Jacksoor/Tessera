@@ -1,5 +1,9 @@
 package app.tessera.launcher.features.feedback
 
+import androidx.compose.ui.platform.LocalResources
+import app.tessera.launcher.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import android.app.Activity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -73,13 +77,15 @@ import kotlinx.coroutines.withContext
 @Composable
 fun FeedbackSnackbarHost(crashPrompt: Boolean = false) {
     val state = remember { SnackbarHostState() }
-    val activity = LocalContext.current as? Activity
+    val activity = androidx.activity.compose.LocalActivity.current
+    val crashedText = stringResource(R.string.feedback_crashed_last_time)
+    val reportText = stringResource(R.string.feedback_action_report)
     LaunchedEffect(Unit) { Feedback.snackbar.collect { state.showSnackbar(it, withDismissAction = true) } }
     if (crashPrompt) LaunchedEffect(Unit) {
         if (CrashCapture.lastCrash == null || CrashCapture.announced) return@LaunchedEffect
         CrashCapture.announced = true
         kotlinx.coroutines.delay(600) // let the home screen settle first
-        val r = state.showSnackbar("Tessera crashed last time", actionLabel = "Report", withDismissAction = true, duration = SnackbarDuration.Indefinite)
+        val r = state.showSnackbar(crashedText, actionLabel = reportText, withDismissAction = true, duration = SnackbarDuration.Indefinite)
         if (r == SnackbarResult.ActionPerformed && activity != null) {
             kotlinx.coroutines.delay(350) // the snackbar leaves the screen before the screenshot
             Feedback.reportCrash(activity)
@@ -95,6 +101,7 @@ fun FeedbackSnackbarHost(crashPrompt: Boolean = false) {
 @Composable
 fun FeedbackSettingsScreen() {
     val context = LocalContext.current
+    val res = LocalResources.current
     val app = context.applicationContext
     val scope = rememberCoroutineScope()
     var refresh by remember { mutableIntStateOf(0) }
@@ -113,7 +120,7 @@ fun FeedbackSettingsScreen() {
         scope.launch {
             runCatching { ReportTargets.send(context, target, list) }
                 .onSuccess { Feedback.action("feedback: sent ${list.size} report(s) to ${target.id}"); selection = null }
-                .onFailure { Feedback.snackbar.tryEmit("Couldn't send: ${it.message}") }
+                .onFailure { Feedback.snackbar.tryEmit(res.getString(R.string.feedback_send_failed, it.message.orEmpty())) }
             busy = emptySet()
             refresh++
         }
@@ -133,7 +140,7 @@ fun FeedbackSettingsScreen() {
         scope.launch {
             runCatching { FeedbackStore.shareAsImage(context, list) }
                 .onSuccess { Feedback.action("feedback: shared ${list.size} report(s) as image"); selection = null }
-                .onFailure { Feedback.snackbar.tryEmit("Couldn't share: ${it.message}") }
+                .onFailure { Feedback.snackbar.tryEmit(res.getString(R.string.feedback_share_failed, it.message.orEmpty())) }
             busy = emptySet()
         }
     }
@@ -154,25 +161,25 @@ fun FeedbackSettingsScreen() {
             Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                 Column(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = { selection = null }) { Icon(Icons.Outlined.Close, "Cancel") }
-                        Text("${sel.size} selected", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                        IconButton(enabled = sel.isNotEmpty(), onClick = { confirmDelete = sel.toList() }) { Icon(Icons.Outlined.Delete, "Delete selected") }
+                        IconButton(onClick = { selection = null }) { Icon(Icons.Outlined.Close, stringResource(R.string.action_cancel)) }
+                        Text(pluralStringResource(R.plurals.selected_count, sel.size, sel.size), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                        IconButton(enabled = sel.isNotEmpty(), onClick = { confirmDelete = sel.toList() }) { Icon(Icons.Outlined.Delete, stringResource(R.string.action_delete_selected)) }
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
-                        TextButton(onClick = { selection = reports.map { it.name }.toSet() }) { Text("Select all") }
+                        TextButton(onClick = { selection = reports.map { it.name }.toSet() }) { Text(stringResource(R.string.action_select_all)) }
                         FilledTonalButton(enabled = sel.isNotEmpty() && busy.isEmpty(), onClick = { shareImage(reports.filter { it.name in sel }) }) {
                             Icon(Icons.Outlined.Image, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(if (busy.isNotEmpty()) "Rendering…" else "Share as image")
+                            Text(if (busy.isNotEmpty()) stringResource(R.string.feedback_rendering) else stringResource(R.string.feedback_share_as_image))
                         }
                     }
                     if (targets.isNotEmpty()) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
-                        TextButton(onClick = { selection = reports.filter { r -> targets.none { it.id in r.sentTo } }.map { it.name }.toSet() }) { Text("Select unsent") }
+                        TextButton(onClick = { selection = reports.filter { r -> targets.none { it.id in r.sentTo } }.map { it.name }.toSet() }) { Text(stringResource(R.string.feedback_select_unsent)) }
                         targets.forEach { t ->
                             FilledTonalButton(enabled = sel.isNotEmpty() && busy.isEmpty(), onClick = { sendTo(t, reports.filter { it.name in sel }) }) {
                                 Icon(Icons.AutoMirrored.Outlined.Send, null, Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text(if (busy.isNotEmpty()) "Rendering…" else "Send to ${t.label}")
+                                Text(if (busy.isNotEmpty()) stringResource(R.string.feedback_rendering) else stringResource(R.string.feedback_send_to, t.label))
                             }
                         }
                     }
@@ -180,8 +187,8 @@ fun FeedbackSettingsScreen() {
             }
         } else {
             ListItem(
-                headlineContent = { Text("Shake to report") },
-                supportingContent = { Text("A firm shake while Tessera is open opens the report screen") },
+                headlineContent = { Text(stringResource(R.string.feedback_shake_title)) },
+                supportingContent = { Text(stringResource(R.string.feedback_shake_summary)) },
                 trailingContent = {
                     Switch(shakeOn, { on ->
                         shakeOn = on
@@ -195,28 +202,26 @@ fun FeedbackSettingsScreen() {
             ) {
                 Icon(Icons.Outlined.BugReport, null)
                 Spacer(Modifier.width(8.dp))
-                Text("Report an issue…")
+                Text(stringResource(R.string.feedback_report_issue))
             }
             Text(
-                "Reports stay on this phone (Android/data/app.tessera.launcher/files/feedback) until you share them. " +
-                    "\"Report on GitHub\" shows what will be public, then opens a prefilled issue. " +
-                    "\"Share as image\" sends one picture per report with the whole report embedded. " +
-                    targets.joinToString("") { "\"Send to ${it.label}\" sends that picture to ${it.label}. " } +
-                    "Long-press a report to select several.",
+                (listOf(stringResource(R.string.feedback_info)) +
+                    targets.map { stringResource(R.string.feedback_info_target, it.label) } +
+                    stringResource(R.string.feedback_info_select)).joinToString(" "),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("Saved reports (${reports.size})", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.feedback_saved_reports, reports.size), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 targets.singleOrNull()?.let { t ->
                     val unsent = reports.filter { t.id !in it.sentTo }
-                    if (unsent.isNotEmpty()) TextButton(enabled = busy.isEmpty(), onClick = { sendTo(t, unsent) }) { Text("Send all unsent (${unsent.size})") }
+                    if (unsent.isNotEmpty()) TextButton(enabled = busy.isEmpty(), onClick = { sendTo(t, unsent) }) { Text(stringResource(R.string.feedback_send_all_unsent, unsent.size)) }
                 }
-                if (reports.isNotEmpty()) TextButton(onClick = { confirmDelete = reports.map { it.name } }) { Text("Delete all") }
+                if (reports.isNotEmpty()) TextButton(onClick = { confirmDelete = reports.map { it.name } }) { Text(stringResource(R.string.action_delete_all)) }
             }
         }
         if (reports.isEmpty()) {
-            Text("No reports yet.", Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.feedback_no_reports), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyMedium)
         }
         reports.forEach { r ->
             val selected = sel?.contains(r.name) == true
@@ -238,13 +243,13 @@ fun FeedbackSettingsScreen() {
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(java.text.DateFormat.getDateTimeInstance().format(java.util.Date(r.time)), style = MaterialTheme.typography.titleSmall)
-                        Text(r.note.ifBlank { "(no note)" }, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
+                        Text(r.note.ifBlank { stringResource(R.string.feedback_no_note) }, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
                         Text(
-                            listOfNotNull("report.md", "crash".takeIf { r.hasCrash }, "screenshot".takeIf { r.hasScreenshot }, "log".takeIf { r.hasLog }).joinToString(" · "),
+                            listOfNotNull("report.md", stringResource(R.string.feedback_part_crash).takeIf { r.hasCrash }, stringResource(R.string.feedback_part_screenshot).takeIf { r.hasScreenshot }, stringResource(R.string.feedback_part_log).takeIf { r.hasLog }).joinToString(" · "),
                             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         ReportTargets.all.filter { it.id in r.sentTo }.forEach { t ->
-                            Text("Sent to ${t.label} ✓", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                            Text(stringResource(R.string.feedback_sent_to, t.label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                         }
                     }
                 }
@@ -253,7 +258,7 @@ fun FeedbackSettingsScreen() {
                         TextButton(enabled = busy.isEmpty(), onClick = { sendTo(t, listOf(r)) }) {
                             Icon(Icons.AutoMirrored.Outlined.Send, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(if (r.name in busy) "Rendering…" else if (t.id in r.sentTo) "Send again to ${t.label}" else "Send to ${t.label}")
+                            Text(if (r.name in busy) stringResource(R.string.feedback_rendering) else if (t.id in r.sentTo) stringResource(R.string.feedback_send_again_to, t.label) else stringResource(R.string.feedback_send_to, t.label))
                         }
                     }
                 }
@@ -261,12 +266,12 @@ fun FeedbackSettingsScreen() {
                     TextButton(onClick = { github = r }) {
                         Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Report on GitHub")
+                        Text(stringResource(R.string.feedback_report_on_github))
                     }
                     if (r.name in busy) CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp), strokeWidth = 2.dp)
-                    else IconButton(enabled = busy.isEmpty(), onClick = { shareImage(listOf(r)) }) { Icon(Icons.Outlined.Image, "Share as image") }
-                    IconButton(onClick = { FeedbackStore.shareFiles(context, r) }) { Icon(Icons.Outlined.Share, "Share files…") }
-                    IconButton(onClick = { confirmDelete = listOf(r.name) }) { Icon(Icons.Outlined.Delete, "Delete") }
+                    else IconButton(enabled = busy.isEmpty(), onClick = { shareImage(listOf(r)) }) { Icon(Icons.Outlined.Image, stringResource(R.string.feedback_share_as_image)) }
+                    IconButton(onClick = { FeedbackStore.shareFiles(context, r) }) { Icon(Icons.Outlined.Share, stringResource(R.string.feedback_share_files)) }
+                    IconButton(onClick = { confirmDelete = listOf(r.name) }) { Icon(Icons.Outlined.Delete, stringResource(R.string.action_delete)) }
                 }
             }
         }
@@ -277,15 +282,15 @@ fun FeedbackSettingsScreen() {
     confirmDelete?.let { names ->
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
-            title = { Text(if (names.size == 1) "Delete this report?" else "Delete ${names.size} reports?") },
-            text = { Text(if (names.size == 1) "The report will be deleted from this phone." else "${names.size} saved reports will be deleted from this phone.") },
+            title = { Text(if (names.size == 1) stringResource(R.string.feedback_delete_one_title) else pluralStringResource(R.plurals.feedback_delete_title, names.size, names.size)) },
+            text = { Text(if (names.size == 1) stringResource(R.string.feedback_delete_one_text) else pluralStringResource(R.plurals.feedback_delete_text, names.size, names.size)) },
             confirmButton = {
                 TextButton(onClick = {
                     names.forEach { FeedbackStore.delete(app, it) }
                     confirmDelete = null; selection = null; refresh++
-                }) { Text("Delete") }
+                }) { Text(stringResource(R.string.action_delete)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }

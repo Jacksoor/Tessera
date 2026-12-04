@@ -68,8 +68,8 @@ class NeoRealBackupTest {
             val mappedTop = layout.pages.sumOf { it.items.size } + layout.dock.size
             val topRows = rows.count { it.container == NeoFavoriteRow.CONTAINER_DESKTOP || it.container == NeoFavoriteRow.CONTAINER_HOTSEAT }
             val childRows = rows.count { it.container > 0 }
-            assertTrue("no unreadable groups JSON", layout.skipped.none { "Unreadable" in it })
-            assertEquals("folder children all mapped", childRows, folderChildren + layout.skipped.count { "Nested" in it || "without component" in it })
+            assertTrue("no unreadable groups JSON", layout.skipped.none { it is ImportNote.UnreadableDrawerGroups })
+            assertEquals("folder children all mapped", childRows, folderChildren + layout.skipped.count { it is ImportNote.NestedFolder || it is ImportNote.AppWithoutComponent })
             assertTrue("top-level rows mapped or skipped", mappedTop <= topRows)
             layout.pages.forEach { p -> p.items.forEach { assertTrue("in grid", it.cellX + it.spanX <= p.columns && it.cellY + it.spanY <= p.rows) } }
 
@@ -82,7 +82,7 @@ class NeoRealBackupTest {
                     "hideFromAll=${layout.tabs.map { it.hideFromAllApps }} hidden=${layout.hiddenApps.size} labels=${layout.customLabels.size} " +
                     "drawerCols=${layout.drawerColumns} neoDefaultPage=${zip.prefs["desktop_default_page"]} homePageIndex=${layout.homePageIndex} tabConflicts=${layout.tabConflicts.size} skipped=${layout.skipped.size} prefKeys=${zip.prefs.size} legacyKeys=${zip.legacyPrefs.size}",
             )
-            layout.skipped.groupingBy { it.split(' ').take(2).joinToString(" ") }.eachCount()
+            layout.skipped.groupingBy { it::class.simpleName }.eachCount()
                 .forEach { (kind, n) -> println("  skipped: $kind… x$n") }
         }
     }

@@ -48,6 +48,10 @@ android {
         versionCode = 100
         versionName = "1.0.0"
         buildConfigField("String", "GITHUB_REPO", "\"$githubRepo\"")
+        // Builds with a local overlay (below) are personal "Dev builds": same app and key, marked as such.
+        val devBuild = rootProject.file("local-overlay").isDirectory
+        buildConfigField("boolean", "DEV_BUILD", devBuild.toString())
+        if (devBuild) versionNameSuffix = "-dev"
     }
 
     signingConfigs {

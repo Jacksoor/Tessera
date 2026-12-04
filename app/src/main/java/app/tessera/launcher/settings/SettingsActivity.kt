@@ -1,6 +1,7 @@
 package app.tessera.launcher.settings
 
 import android.content.Intent
+import app.tessera.launcher.BuildConfig
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -368,7 +369,7 @@ private fun AboutPage(onBack: () -> Unit) {
     val version = remember { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }
     SettingsScaffold("About", onBack) {
         PreferenceGroup(null, listOf(
-            { i, l -> PreferenceItem("Tessera", "Version $version", i, l, Icons.Rounded.Info) },
+            { i, l -> PreferenceItem(if (BuildConfig.DEV_BUILD) "Tessera · Dev build" else "Tessera", "Version $version", i, l, Icons.Rounded.Info) },
         ))
     }
 }

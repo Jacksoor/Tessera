@@ -1,0 +1,58 @@
+# The field ids are used by the app: "Report on GitHub" prefills them through the issue link
+# (logic/src/main/kotlin/app/tessera/logic/feedback/GitHubIssue.kt). Rename them in both places.
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Issues are **public**: please don't post names of apps or anything else you'd rather keep private.
+        Tip: shake your phone in Tessera (or Settings › Feedback reports › Report an issue…) to fill this form in automatically.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If you can make it happen again, how?
+      placeholder: |
+        1. Open the drawer
+        2. Long-press an app
+        3. …
+  - type: input
+    id: version
+    attributes:
+      label: Tessera version
+      description: Settings › About
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: Android 16
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      placeholder: Google Pixel 9
+  - type: dropdown
+    id: source
+    attributes:
+      label: Installed from
+      options:
+        - GitHub release / Obtainium
+        - F-Droid
+        - Built from source
+  - type: textarea
+    id: details
+    attributes:
+      label: Technical details
+      description: Filled in by the app. Attach screenshots or logs here if they help (check them for private information first).

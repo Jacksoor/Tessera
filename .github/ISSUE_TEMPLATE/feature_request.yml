@@ -1,0 +1,22 @@
+name: Feature request
+description: An idea to make Tessera better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe the problem or the situation, not only the solution.
+      placeholder: When I …, I want to …, because …
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How could Tessera help? Sketches or examples from other launchers are welcome.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today?
+      description: Workarounds or other apps you use for this.

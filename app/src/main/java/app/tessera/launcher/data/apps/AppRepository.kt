@@ -1,0 +1,237 @@
+package app.tessera.launcher.data.apps
+
+import android.content.ComponentName
+import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.content.pm.LauncherActivityInfo
+import android.content.pm.LauncherApps
+import android.os.Handler
+import android.os.Looper
+import android.os.Process
+import android.os.UserHandle
+import android.os.UserManager
+import app.tessera.launcher.data.db.TesseraDatabase
+import app.tessera.launcher.data.db.NewAppEntity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+/** Stable identity of a launchable activity for one user profile. */
+data class AppKey(val componentKey: String, val userSerial: Long) {
+    val component: ComponentName get() = ComponentName.unflattenFromString(componentKey)!!
+    val packageName: String get() = component.packageName
+    override fun toString() = "$componentKey#$userSerial"
+
+    companion object {
+        fun parse(s: String): AppKey? {
+            val i = s.lastIndexOf('#')
+            if (i < 0) return null
+            return AppKey(s.substring(0, i), s.substring(i + 1).toLongOrNull() ?: return null)
+        }
+    }
+}
+
+/** A launchable app as seen by LauncherApps (before user overrides). */
+data class AppInfo(
+    val key: AppKey,
+    val label: String,
+    val user: UserHandle,
+    /** [ApplicationInfo.category] (e.g. CATEGORY_GAME), -1 if undefined. */
+    val category: Int,
+    val firstInstallTime: Long,
+    val isWorkProfile: Boolean,
+    val activityInfo: LauncherActivityInfo,
+) {
+    val packageName: String get() = key.packageName
+    val component: ComponentName get() = activityInfo.componentName
+}
+
+sealed interface AppEvent {
+    data class Added(val packageName: String, val user: UserHandle) : AppEvent
+    data class Removed(val packageName: String, val user: UserHandle) : AppEvent
+    data class Changed(val packageName: String, val user: UserHandle) : AppEvent
+}
+
+/**
+ * All launchable apps across profiles, kept up to date via [LauncherApps.Callback].
+ * Newly installed apps get a "new/uncategorized" marker ([NewAppEntity]).
+ */
+class AppRepository(
+    private val context: Context,
+    private val db: TesseraDatabase,
+    private val scope: CoroutineScope,
+) {
+    private val launcherApps = context.getSystemService(LauncherApps::class.java)
+    private val userManager = context.getSystemService(UserManager::class.java)
+
+    private val _apps = MutableStateFlow<List<AppInfo>>(emptyList())
+    val apps: StateFlow<List<AppInfo>> = _apps.asStateFlow()
+
+    private val _events = MutableSharedFlow<AppEvent>(extraBufferCapacity = 32)
+    /** Install / remove / update events (e.g. for the categorization flow). */
+    val events: SharedFlow<AppEvent> = _events.asSharedFlow()
+
+    /** Apps currently carrying the "new" dot (kept live for synchronous menu checks). */
+    private val _newKeys = MutableStateFlow<Set<AppKey>>(emptySet())
+    val newKeys: StateFlow<Set<AppKey>> = _newKeys.asStateFlow()
+
+    private val callback = object : LauncherApps.Callback() {
+        override fun onPackageAdded(packageName: String, user: UserHandle) {
+            reload()
+            scope.launch(Dispatchers.IO) {
+                val serial = serialOf(user)
+                if (!isGenuinelyNew(packageName, user, serial)) return@launch
+                launcherApps.getActivityList(packageName, user).forEach {
+                    db.newApps().mark(NewAppEntity(it.componentName.flattenToString(), serial))
+                }
+            }
+            _events.tryEmit(AppEvent.Added(packageName, user))
+        }
+
+        override fun onPackageRemoved(packageName: String, user: UserHandle) {
+            reload()
+            // Uninstalled: drop it from home/dock, folders, tabs and the "new" markers (overrides are kept,
+            // so a reinstall gets its custom label/icon back).
+            val serial = serialOf(user)
+            scope.launch(Dispatchers.IO) {
+                db.homeItems().deletePackage(packageName, serial)
+                db.folders().deletePackageSlots(packageName, serial)
+                db.folders().deleteEmptyFolderItems()
+                db.folders().deleteEmptyFolders()
+                db.tabs().removePackage(packageName, serial)
+                db.newApps().clearPackage(packageName, serial)
+            }
+            _events.tryEmit(AppEvent.Removed(packageName, user))
+        }
+
+        override fun onPackageChanged(packageName: String, user: UserHandle) {
+            reload()
+            _events.tryEmit(AppEvent.Changed(packageName, user))
+        }
+
+        override fun onPackagesAvailable(p: Array<out String>, user: UserHandle, replacing: Boolean) = reload()
+        override fun onPackagesUnavailable(p: Array<out String>, user: UserHandle, replacing: Boolean) = reload()
+        override fun onPackagesSuspended(p: Array<out String>, user: UserHandle) = reload()
+        override fun onPackagesUnsuspended(p: Array<out String>, user: UserHandle) = reload()
+    }
+
+    init {
+        launcherApps.registerCallback(callback, Handler(Looper.getMainLooper()))
+        scope.launch(Dispatchers.IO) {
+            db.newApps().observeAll().collect { l -> _newKeys.value = l.map { AppKey(it.componentKey, it.userSerial) }.toSet() }
+        }
+        reload()
+    }
+
+    /**
+     * Only a first-time install gets the "new" dot. Updates/replace-installs (which may also arrive
+     * through [LauncherApps.Callback.onPackageAdded]) have lastUpdateTime > firstInstallTime, and a
+     * package we already know (tab, home/dock, folder, custom override) is not new either — this
+     * covers uninstall + reinstall, which resets firstInstallTime.
+     */
+    private suspend fun isGenuinelyNew(pkg: String, user: UserHandle, serial: Long): Boolean {
+        val updated = runCatching {
+            val pi = if (user == Process.myUserHandle()) context.packageManager.getPackageInfo(pkg, 0) else null
+            pi != null && pi.lastUpdateTime - pi.firstInstallTime > 2_000
+        }.getOrDefault(false)
+        if (updated) return false
+        return db.tabs().countPackageMembership(pkg, serial) == 0 &&
+            db.homeItems().countPackage(pkg, serial) == 0 &&
+            db.folders().countPackageSlots(pkg, serial) == 0 &&
+            db.overrides().countPackage(pkg, serial) == 0
+    }
+
+    /** Clears the "new" dot of one app (launch, "Mark as seen"). */
+    fun markSeen(key: AppKey) {
+        scope.launch(Dispatchers.IO) { db.newApps().clear(key.componentKey, key.userSerial) }
+    }
+
+    fun serialOf(user: UserHandle): Long = userManager.getSerialNumberForUser(user)
+    fun userOf(serial: Long): UserHandle? = userManager.getUserForSerialNumber(serial)
+
+    fun keyOf(component: ComponentName, user: UserHandle = Process.myUserHandle()) =
+        AppKey(component.flattenToString(), serialOf(user))
+
+    fun find(key: AppKey): AppInfo? = _apps.value.firstOrNull { it.key == key }
+
+    fun reload() {
+        scope.launch(Dispatchers.IO) {
+            val me = Process.myUserHandle()
+            val list = userManager.userProfiles.flatMap { user ->
+                if (userManager.isQuietModeEnabled(user) && user != me) return@flatMap emptyList()
+                val serial = serialOf(user)
+                launcherApps.getActivityList(null, user).map { info ->
+                    AppInfo(
+                        key = AppKey(info.componentName.flattenToString(), serial),
+                        label = info.label.toString(),
+                        user = user,
+                        category = info.applicationInfo.category,
+                        firstInstallTime = info.firstInstallTime,
+                        isWorkProfile = user != me,
+                        activityInfo = info,
+                    )
+                }
+            }.filter { it.packageName != context.packageName }
+                .sortedBy { it.label.lowercase() }
+            _apps.value = list
+        }
+    }
+
+    fun launch(key: AppKey, sourceBounds: android.graphics.Rect? = null, opts: android.os.Bundle? = null) {
+        val user = userOf(key.userSerial) ?: return
+        runCatching { launcherApps.startMainActivity(key.component, user, sourceBounds, opts) }
+        markSeen(key)
+    }
+
+    /** A pinned/dynamic/manifest shortcut by id, or null if gone (or we lack the host permission). */
+    fun shortcut(pkg: String, id: String, userSerial: Long): android.content.pm.ShortcutInfo? = runCatching {
+        if (!launcherApps.hasShortcutHostPermission()) return null
+        val user = userOf(userSerial) ?: return null
+        val q = LauncherApps.ShortcutQuery().setPackage(pkg).setShortcutIds(listOf(id)).setQueryFlags(
+            LauncherApps.ShortcutQuery.FLAG_MATCH_PINNED or LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC or
+                LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST or LauncherApps.ShortcutQuery.FLAG_MATCH_CACHED)
+        launcherApps.getShortcuts(q, user)?.firstOrNull()
+    }.getOrNull()
+
+    fun launchShortcut(pkg: String, id: String, userSerial: Long, sourceBounds: android.graphics.Rect? = null, opts: android.os.Bundle? = null): Boolean {
+        val user = userOf(userSerial) ?: return false
+        val ok = runCatching { launcherApps.startShortcut(pkg, id, sourceBounds, opts, user) }.isSuccess
+        if (ok) markPackageSeen(pkg, userSerial)
+        return ok
+    }
+
+    /** Launching any shortcut of a package counts as seeing the app. */
+    fun markPackageSeen(pkg: String, userSerial: Long) {
+        scope.launch(Dispatchers.IO) { db.newApps().clearPackage(pkg, userSerial) }
+    }
+
+    /** False for system apps that can't be uninstalled (updated system apps can roll back, so true). */
+    fun canUninstall(key: AppKey): Boolean {
+        val user = userOf(key.userSerial) ?: return false
+        val ai = runCatching { launcherApps.getApplicationInfo(key.packageName, 0, user) }.getOrNull() ?: return false
+        val system = ai.flags and ApplicationInfo.FLAG_SYSTEM != 0
+        val updated = ai.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP != 0
+        return !system || updated
+    }
+
+    /** Starts the system uninstall flow (user confirms). Returns false if not possible. */
+    fun uninstall(key: AppKey): Boolean {
+        if (!canUninstall(key)) return false
+        val user = userOf(key.userSerial) ?: return false
+        val intent = android.content.Intent(android.content.Intent.ACTION_DELETE, android.net.Uri.fromParts("package", key.packageName, null))
+            .putExtra(android.content.Intent.EXTRA_USER, user)
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        return runCatching { context.startActivity(intent) }.isSuccess
+    }
+
+    fun openAppInfo(key: AppKey) {
+        val user = userOf(key.userSerial) ?: return
+        runCatching { launcherApps.startAppDetailsActivity(key.component, user, null, null) }
+    }
+}

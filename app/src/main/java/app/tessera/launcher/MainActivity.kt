@@ -1,0 +1,220 @@
+package app.tessera.launcher
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProviderInfo
+import android.content.Intent
+import android.os.Bundle
+import android.view.WindowManager
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
+import androidx.lifecycle.lifecycleScope
+import app.tessera.launcher.data.db.HomeItemEntity
+import app.tessera.launcher.hooks.LauncherHooks
+import app.tessera.launcher.settings.SettingsActivity
+import app.tessera.launcher.ui.ActivityActions
+import app.tessera.launcher.ui.LauncherRoot
+import app.tessera.launcher.ui.LauncherViewModel
+import app.tessera.launcher.widgets.defaultSpan
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
+
+class MainActivity : ComponentActivity() {
+    private val vm: LauncherViewModel by viewModels()
+    private val homePresses = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
+
+    /** Widget being bound/configured. [into] = existing placeholder item (imported widget). */
+    private data class Pending(val id: Int, val info: AppWidgetProviderInfo, val container: Long, val into: HomeItemEntity? = null)
+    private var pending: Pending? = null
+
+    private val bindLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        val p = pending ?: return@registerForActivityResult
+        if (r.resultCode == Activity.RESULT_OK) configureOrPlace(p) else cancelPending()
+    }
+    private val configureLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        val p = pending ?: return@registerForActivityResult
+        if (r.resultCode == Activity.RESULT_OK) place(p) else cancelPending()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            LauncherRoot(
+                vm = vm,
+                activity = ActivityActions(
+                    bindWidget = { info, c -> bindWidget(info, c, null) },
+                    bindWidgetInto = { item, info -> bindWidget(info, item.container, item) },
+                    reconfigureWidget = ::reconfigureWidget,
+                    openSettings = { startActivity(Intent(this, SettingsActivity::class.java)) },
+                    openWallpaper = {
+                        runCatching { startActivity(Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), "Wallpaper")) }
+                    },
+                    expandNotifications = ::expandNotifications,
+                ),
+                homePresses = homePresses,
+            )
+        }
+        setupWindowBlur()
+        app.tessera.launcher.util.StartupTrace.mark("activityCreated")
+        window.decorView.viewTreeObserver.addOnDrawListener(object : android.view.ViewTreeObserver.OnDrawListener {
+            var first = true
+            override fun onDraw() { if (first) { first = false; app.tessera.launcher.util.StartupTrace.mark("firstFrame") } }
+        })
+    }
+
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
+        if (ev.actionMasked == android.view.MotionEvent.ACTION_DOWN) {
+            // remember whether this touch began in the edge back-gesture strips (see TouchGuard)
+            val strips = window.decorView.rootWindowInsets?.getInsets(android.view.WindowInsets.Type.systemGestures())
+            val width = window.decorView.width
+            app.tessera.launcher.ui.drag.TouchGuard.downInEdgeStrip =
+                strips != null && (ev.rawX < strips.left || ev.rawX > width - strips.right)
+        }
+        if (ev.actionMasked != android.view.MotionEvent.ACTION_CANCEL) return super.dispatchTouchEvent(ev)
+        app.tessera.launcher.ui.drag.TouchGuard.lastCancelUptime = android.os.SystemClock.uptimeMillis()
+        app.tessera.launcher.ui.drag.TouchGuard.cancelInProgress = true
+        try { return super.dispatchTouchEvent(ev) } finally { app.tessera.launcher.ui.drag.TouchGuard.cancelInProgress = false }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_HOME)) homePresses.tryEmit(Unit)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        graph.widgets.startListening()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        graph.widgets.stopListening()
+        LauncherHooks.relockSensitiveTabs()
+    }
+
+    // ------------------------------------------------------------------ widgets
+
+    private fun bindWidget(info: AppWidgetProviderInfo, container: Long, into: HomeItemEntity?) {
+        val id = graph.widgets.allocateId()
+        val p = Pending(id, info, container, into)
+        pending = p
+        if (graph.widgets.manager.bindAppWidgetIdIfAllowed(id, info.profile, info.provider, null)) {
+            configureOrPlace(p)
+        } else {
+            bindLauncher.launch(Intent(AppWidgetManager.ACTION_APPWIDGET_BIND).apply {
+                putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+                putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER, info.provider)
+                putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER_PROFILE, info.profile)
+            })
+        }
+    }
+
+    private fun configureOrPlace(p: Pending) {
+        val id = p.id; val info = p.info
+        val needsConfig = info.configure != null &&
+            (info.widgetFeatures and AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL) == 0
+        if (needsConfig) {
+            runCatching {
+                // Use the host API (handles cross-profile/exported checks).
+                graph.widgets.host.startAppWidgetConfigureActivityForResult(this, id, 0, REQ_CONFIGURE, null)
+            }.onFailure { place(p) }
+        } else place(p)
+    }
+
+    @Deprecated("Needed for AppWidgetHost.startAppWidgetConfigureActivityForResult")
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQ_CONFIGURE) {
+            val p = pending ?: return
+            if (resultCode == Activity.RESULT_OK) place(p) else cancelPending()
+        }
+        if (requestCode == REQ_RECONFIGURE) {
+            // Ask the provider to redraw with its new settings (most configure activities also do this).
+            val id = reconfiguring ?: return
+            reconfiguring = null
+            val info = graph.widgets.info(id) ?: return
+            runCatching {
+                sendBroadcast(Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE).setComponent(info.provider)
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, intArrayOf(id)))
+            }
+        }
+    }
+
+    private var reconfiguring: Int? = null
+
+    /** Opens the provider's configuration screen for an existing widget id (keeps the binding). */
+    private fun reconfigureWidget(id: Int) {
+        reconfiguring = id
+        runCatching { graph.widgets.host.startAppWidgetConfigureActivityForResult(this, id, 0, REQ_RECONFIGURE, null) }
+            .onFailure {
+                reconfiguring = null
+                Toast.makeText(this, "This widget can't be reconfigured", Toast.LENGTH_SHORT).show()
+            }
+    }
+
+    private fun place(p: Pending) {
+        pending = null
+        val id = p.id; val info = p.info; val container = p.container
+        if (p.into != null) {
+            // Imported placeholder: keep its cells and padding, just attach the bound id.
+            vm.updateItem(p.into.copy(appWidgetId = id, widgetProvider = info.provider.flattenToString()))
+            return
+        }
+        val (cols, rows) = vm.gridOf(container)
+        val dm = resources.displayMetrics
+        val cellW = dm.widthPixels / dm.density / cols
+        val cellH = (dm.heightPixels / dm.density - 200f) / rows
+        val (sx, sy) = defaultSpan(info, cellW, cellH, cols, rows, dm.density)
+        val free = vm.findFree(container, sx, sy)
+        if (free == null) {
+            // No room: put it on a new page.
+            vm.addScreen { newId -> vm.addWidget(id, info.provider.flattenToString(), newId, app.tessera.launcher.ui.grid.CellRect(0, 0, sx, sy)) }
+            Toast.makeText(this, "Added on a new page", Toast.LENGTH_SHORT).show()
+        } else {
+            vm.addWidget(id, info.provider.flattenToString(), container, free)
+        }
+    }
+
+    private fun cancelPending() {
+        pending?.let { graph.widgets.deleteId(it.id) }
+        pending = null
+    }
+
+    // ------------------------------------------------------------------ window
+
+    /** Blur the wallpaper behind our window while [LauncherHooks.homeBlur] > 0. */
+    private fun setupWindowBlur() {
+        val wm = getSystemService(WindowManager::class.java)
+        lifecycleScope.launch {
+            LauncherHooks.homeBlur.collect { v ->
+                if (!wm.isCrossWindowBlurEnabled) return@collect
+                val radius = (v * 48 * resources.displayMetrics.density / 2).roundToInt()
+                if (radius > 0) window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+                else window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+                window.attributes = window.attributes.apply { blurBehindRadius = radius }
+            }
+        }
+    }
+
+    @SuppressLint("WrongConstant")
+    private fun expandNotifications() {
+        runCatching {
+            val sb = getSystemService("statusbar")
+            Class.forName("android.app.StatusBarManager").getMethod("expandNotificationsPanel").invoke(sb)
+        }
+    }
+
+    companion object {
+        private const val REQ_CONFIGURE = 0x51
+        private const val REQ_RECONFIGURE = 0x52
+    }
+}

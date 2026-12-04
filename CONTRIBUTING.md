@@ -1,0 +1,85 @@
+# Contributing to Tessera
+
+Thanks for helping! Bug reports, ideas and pull requests are all welcome.
+
+## Reporting a bug
+
+The easiest way is from the app itself: shake the phone while Tessera is open (or go to
+**Settings › Feedback reports › Report an issue…**), describe what happened, and tap
+**Save & report on GitHub**. Tessera shows you exactly what will be posted, then opens a prefilled
+issue in your browser. Screenshots and logs are never uploaded automatically; attach them yourself
+if they help.
+
+You can also [open an issue](https://github.com/Jacksoor/Tessera/issues/new/choose) directly.
+Please include the Tessera version (Settings › About), your Android version and device.
+
+GitHub issues are public. Don't post names of apps or anything else you'd rather keep private.
+
+## Suggesting a feature
+
+Open a [feature request](https://github.com/Jacksoor/Tessera/issues/new?template=feature_request.yml).
+Describe the problem you want solved, not only the solution; it helps find the best fit for a launcher
+that many people use differently.
+
+## Working on the code
+
+Requirements: JDK 21, Android SDK with compile SDK 37, an emulator or phone with Android 13 or newer.
+
+```sh
+./gradlew :app:installDebug                      # build and install a debug build
+./gradlew :logic:test :app:testDebugUnitTest     # unit tests (run them before every PR)
+```
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the code is organised. A few rules keep
+Tessera reliable:
+
+- **Never lose a layout.** The home screen layout lives in a Room database. Every schema change needs
+  a new database version and a migration. `SchemaGuardTest` fails when a schema that has shipped
+  (`app/schemas/released-schemas.txt`) changes or a migration is missing.
+- **Logic goes into `:logic`.** Algorithms (folder layouts, import parsing, categorising, icon
+  theming, reports) live in the plain Kotlin module `:logic`, with unit tests and no Android code.
+- **No new permissions or network access** without discussing it in an issue first. Tessera has no
+  internet permission, and that's a feature.
+- **Dependencies:** only free and open source libraries (F-Droid builds Tessera from source), and as
+  few as possible. No Google Play services.
+- **Privacy in reports:** anything that ends up in a feedback report must go through the redaction of
+  hidden tabs (`SensitiveNames`).
+
+### Pull requests
+
+- One topic per pull request; describe what changes for users and how you tested it.
+- Add or update unit tests for logic changes, and screenshots for visible changes.
+- Keep the style of the surrounding code (Kotlin official style, Compose, Material 3).
+- By contributing you agree that your contribution is licensed under GPL-3.0-or-later, like the rest
+  of Tessera.
+
+## Releases
+
+Maintainers release with `tools/release.sh`:
+
+```sh
+tools/release.sh 1.0.1          # next version; versionCode goes up by one
+```
+
+The script checks that the working tree is clean, raises `versionCode`/`versionName` in
+`app/build.gradle.kts`, records the current database schema as shipped, writes
+`fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (from the commit subjects since the
+last tag; edit it when your editor opens), commits and creates the tag `v1.0.1`. Then push:
+
+```sh
+git push origin main v1.0.1
+```
+
+The tag starts `.github/workflows/release.yml`: it runs the tests, builds the release APK signed with
+the Tessera key from the repository secrets, and publishes a GitHub release with the APK, its SHA-256
+checksum and the changelog. Tags with a suffix (`v1.1.0-rc1`) become pre-releases. F-Droid picks up
+new tags by itself and builds and signs its own APK.
+
+Repository secrets the release workflow needs:
+
+| Secret | Content |
+|---|---|
+| `TESSERA_KEYSTORE_BASE64` | The keystore file, base64-encoded (`base64 -i tessera.jks`) |
+| `TESSERA_KEYSTORE_PASSWORD` | Keystore password |
+| `TESSERA_KEYSTORE_ALIAS` | Key alias |
+| `TESSERA_KEYSTORE_KEY_PASSWORD` | Key password |

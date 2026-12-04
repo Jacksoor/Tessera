@@ -1,0 +1,10 @@
+First public release.
+
+• Home pages and drawer share one grid; per-page rows and columns
+• Drawer tabs, new-app suggestions, search at the bottom
+• Hidden tabs, optionally behind fingerprint or screen lock
+• Folders that never reshuffle
+• Freely resizable widgets
+• Themed icons for every app, custom icons and names
+• Import from NeoLauncher and Nova Launcher
+• Report problems on GitHub with a preview of what becomes public

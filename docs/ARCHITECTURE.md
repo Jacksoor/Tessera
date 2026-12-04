@@ -1,0 +1,105 @@
+# How Tessera is built
+
+A short tour for people who want to read or change the code.
+
+## The big picture
+
+Tessera is a single-activity Android app written in Kotlin with Jetpack Compose and Material 3.
+It targets Android 13 (API 33) and newer and has two Gradle modules:
+
+| Module | What it holds |
+|---|---|
+| `:app` | Everything Android: the launcher activity, Compose UI, database, settings, widgets. |
+| `:logic` | Plain Kotlin, no Android code: the algorithms, each with unit tests. |
+
+Keeping algorithms in `:logic` means they run as fast JVM unit tests, without an emulator. When you
+add something that is "just computation" (a layout rule, a parser, a scoring function), it belongs there.
+
+There is no dependency-injection framework. `TesseraApp` builds a small object graph once
+(`context.graph`): the database, the settings, the app list, the icon loader and a few helpers.
+
+## Where your layout lives
+
+- **Room database** (`app/.../data/db`): home pages (`screens`), items on them (`home_items`: apps,
+  folders, widgets with their cell position and size), folders and the persisted slot of each app in a
+  folder (`folder_slots`), drawer tabs and which apps are in them, per-app overrides (custom name,
+  custom icon, hidden), and the list of new apps that still show a dot.
+- **DataStore preferences** (`data/settings`): all settings (grid sizes, labels, theme, …).
+- **Custom icons** are copied into the app's own storage, so they survive the source being deleted.
+
+Apps are identified everywhere by their component name plus the user profile serial, so work-profile
+apps are separate entries.
+
+The database is the user's home screen; losing it is the worst bug Tessera can have. Every schema
+change bumps the database version and adds a migration. `SchemaGuardTest` checks that schemas listed
+in `app/schemas/released-schemas.txt` never change and that every released version can migrate to the
+current one. `tools/release.sh` adds the schema of each release to that list.
+
+## Apps, icons and widgets
+
+- `AppRepository` lists launchable activities through `LauncherApps` and keeps the list current with
+  its callback (installs, updates, removals, work profile).
+- `IconLoader` loads, caches and themes icons. Themed icons use the app's monochrome layer when it
+  has one. For apps without one, Tessera generates a glyph: `:logic/icons` renders candidates
+  (`ThemeRenderer`), scores how recognisable they are next to the original (`IconScore`, `ThemePrior`)
+  and picks the best parameters (`ThemeOptimizer`). Hand edits in the icon editor teach a per-theme
+  bias (`ThemeBias`). Icons are cached on disk so they never show blank on a cold start.
+- Widgets are hosted through `AppWidgetHost` (`widgets/`). They fill their grid cells exactly; the
+  provider's minimum and maximum sizes are ignored on purpose.
+
+## The UI
+
+- `MainActivity` is the HOME activity. `LauncherRoot` composes the home pager (`ui/home`), the dock,
+  the app drawer (`ui/drawer`) and overlays such as menus and the open folder.
+- Home pages, dock and drawer all draw through one grid component, `CellGrid` (`ui/grid`).
+- Drag and drop (`ui/drag`) is global: any item can be picked up anywhere and dropped on any drop
+  surface (home pages, dock, folders, drawer tabs, the uninstall and remove zones).
+- `SettingsActivity` hosts the settings pages. Pages from feature packages register themselves.
+
+## Core and features
+
+The launcher core (home, drawer, grid, drag and drop, settings) doesn't know the details of larger
+features. Instead, `hooks/LauncherHooks` offers integration points: renderers for folder icons and the
+open folder, extra entries for long-press menus, settings pages, drawer tab menus and so on. Each has
+a simple default. `features/Features.install()` (called from `TesseraApp`) plugs in the real ones:
+
+| Package | Feature |
+|---|---|
+| `features/folders` | Folder popup, folder icon preview, folder operations. Apps sit on a square lattice that grows outwards from the first two apps; a slot, once given, never moves (`:logic/folder`). |
+| `features/tabs`, `features/sensitive` | Drawer tab menu, tab order, hidden tabs and how they are revealed (pull past the first tab or the last home page). |
+| `features/categorize` | Suggested tabs for new apps (`:logic/category/Categorizer`) and "Move to tab…". |
+| `features/importer` | Layout import from launcher backups; parsing and mapping live in `:logic` (see [neo-import.md](neo-import.md)). |
+| `features/icons` | Custom icon storage. |
+| `features/feedback` | Shake to report, crash capture, saved reports, Report on GitHub. |
+
+## Problem reports
+
+Shaking the phone (or Settings › Feedback reports) captures the current screen, a description of
+what's on it, the settings, the last user actions and, if wanted, Tessera's own log. Names of apps and
+tabs in hidden tabs are replaced before anything is written (`SensitiveNames`). Reports are saved in
+the app's external files folder and leave the phone only when the user shares them:
+
+- **Report on GitHub** turns `report.md` into the fields of the bug report issue form
+  (`:logic/feedback/GitHubIssue`), shows them as a preview, and opens the prefilled form in the browser.
+  The form's field ids in `.github/ISSUE_TEMPLATE/bug_report.yml` must match `GitHubIssue`.
+- **Share as image** renders one PNG with the screenshot and the key facts, with the complete report
+  embedded in PNG text chunks (`ReportPng`); `tools/extract_report.py` unpacks it.
+- **Share files** shares report.md, the screenshot and the log as they are.
+
+## Tests
+
+```sh
+./gradlew :logic:test :app:testDebugUnitTest
+```
+
+`:logic` has unit tests for nearly every algorithm, including synthetic import fixtures
+(`tools/make_neo_fixture.py` builds `docs/fixtures/neo-sample.zbk`). `:app` has the database schema
+guard. UI changes are checked by hand on an emulator or phone.
+
+## Builds and releases
+
+`app/build.gradle.kts` holds the version (`versionCode`, `versionName`). Release builds are minified
+with R8 and signed from `keystore.properties` or `TESSERA_KEYSTORE_*` environment variables, or left
+unsigned. GitHub Actions run the tests on every push and pull request (`ci.yml`) and publish releases
+from version tags (`release.yml`). F-Droid builds from the same tags with its own key; its store
+listing comes from `fastlane/metadata/android/`.

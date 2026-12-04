@@ -1,0 +1,5 @@
+# Room schema versions that have shipped to a real device (version=identityHash).
+# A shipped schema must never change: bump the version and add a migration instead.
+# Checked by app/src/test/.../SchemaGuardTest.kt.
+1=0bb2ccf9f5f9c3508fa9947ef50c9340
+2=da274b22c0c8dafc9d5b2ea20c4286c1

@@ -1,0 +1,205 @@
+package app.tessera.launcher.features.feedback
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
+import app.tessera.launcher.ui.theme.TesseraTheme
+import kotlinx.coroutines.launch
+
+/** The report screen: preview, note, include-log, Discard / Save. Save closes it and shows a snackbar. */
+class FeedbackActivity : ComponentActivity() {
+    private var done = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val capture = Feedback.pending?.takeIf { it.id == intent.getLongExtra(EXTRA_ID, -1) }
+        if (capture == null) { finish(); return }
+        enableEdgeToEdge()
+        setContent {
+            TesseraTheme {
+                ReportScreen(
+                    capture,
+                    onDiscard = { done = true; Feedback.action("feedback report discarded"); finish() },
+                    onSaved = { name, andReport ->
+                        done = true
+                        Feedback.action("feedback report saved" + if (andReport) " (and report on GitHub)" else "")
+                        if (andReport) {
+                            // the list opens with this report's GitHub preview; closing it returns to the list
+                            Feedback.pendingGitHub = name
+                            startActivity(
+                                android.content.Intent(this, app.tessera.launcher.settings.SettingsActivity::class.java)
+                                    .putExtra(app.tessera.launcher.settings.SettingsActivity.EXTRA_ROUTE, "feedback_reports")
+                                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK),
+                            )
+                        } else {
+                            Feedback.snackbar.tryEmit("Report saved ($name) · Settings › Feedback reports")
+                        }
+                        finish()
+                    },
+                )
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        // Discard by Back/task removal too; a rotation keeps the capture
+        if (!isChangingConfigurations) Feedback.finished()
+        super.onDestroy()
+    }
+
+    companion object {
+        const val EXTRA_ID = "capture_id"
+    }
+}
+
+@Composable
+private fun ReportScreen(capture: PendingCapture, onDiscard: () -> Unit, onSaved: (name: String, andReport: Boolean) -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = rememberCoroutineScope()
+    var note by rememberSaveable { mutableStateOf("") }
+    var includeLog by rememberSaveable { mutableStateOf(true) }
+    var phase by remember { mutableStateOf<String?>(null) } // null idle, "Preparing…", "Saving…"
+    var error by remember { mutableStateOf<String?>(null) }
+
+    BackHandler { if (phase == null) onDiscard() }
+
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
+            Column(
+                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Text("Report an issue", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 16.dp))
+                Text(
+                    "Captured " + java.text.DateFormat.getTimeInstance().format(java.util.Date(capture.snapshot.capturedAt)) +
+                        " · " + capture.snapshot.trigger,
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                capture.snapshot.crash?.let { crash ->
+                    Card(colors = CardDefaults.cardColors(MaterialTheme.colorScheme.errorContainer)) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("Crash attached (crash.txt)", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onErrorContainer)
+                            Text(
+                                app.tessera.logic.feedback.CrashText.summary(crash, frames = 2).take(4).joinToString("\n"),
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onErrorContainer,
+                                maxLines = 6, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                }
+                val shot = capture.screenshot
+                if (shot != null) {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        Image(
+                            shot.asImageBitmap(), "Screenshot",
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.heightIn(max = 320.dp).clip(RoundedCornerShape(16.dp))
+                                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)),
+                        )
+                    }
+                } else {
+                    Card(colors = CardDefaults.cardColors(MaterialTheme.colorScheme.secondaryContainer)) {
+                        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Outlined.VisibilityOff, null)
+                            Spacer(Modifier.width(12.dp))
+                            Text(capture.snapshot.screenshotOmitted?.let { "No screenshot: " + it.removePrefix("omitted: ") } ?: "No screenshot.")
+                        }
+                    }
+                }
+                OutlinedTextField(
+                    note, { note = it }, label = { Text("What happened?") },
+                    minLines = 3, modifier = Modifier.fillMaxWidth(), enabled = phase == null,
+                )
+                ListItem(
+                    headlineContent = { Text("Include log") },
+                    supportingContent = { Text("Logcat of Tessera's own process") },
+                    trailingContent = { Switch(includeLog, { includeLog = it }, enabled = phase == null) },
+                )
+                Text(
+                    "Saved on this phone only. Names of apps and tabs in sensitive tabs are left out, also from your note. " +
+                        "\"Save & report on GitHub\" first shows you exactly what will be public.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                error?.let {
+                    Card(colors = CardDefaults.cardColors(MaterialTheme.colorScheme.errorContainer)) {
+                        Text("Couldn't save: $it", Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onErrorContainer)
+                    }
+                }
+            }
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                phase?.let {
+                    CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                    Text(it, style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.weight(1f))
+                }
+                fun save(andReport: Boolean) {
+                    error = null
+                    phase = if (capture.prepared.isCompleted) "Saving…" else "Preparing…"
+                    scope.launch {
+                        runCatching {
+                            capture.prepared.await()
+                            phase = "Saving…"
+                            FeedbackStore.save(context.applicationContext, capture, note, includeLog)
+                        }.onSuccess { onSaved(it, andReport) }.onFailure { error = it.message ?: it.toString(); phase = null }
+                    }
+                }
+                if (phase == null) TextButton(onClick = onDiscard) { Text("Discard") }
+                OutlinedButton(onClick = { save(false) }, enabled = phase == null) { Text("Save") }
+                Button(onClick = { save(true) }, enabled = phase == null) { Text("Save & report on GitHub") }
+            }
+        }
+    }
+}

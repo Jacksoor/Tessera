@@ -1,0 +1,112 @@
+# Tessera
+
+A home screen app (launcher) for Android 13 and newer, built with Jetpack Compose and Material You.
+Tessera keeps things where you put them: folders that never reshuffle, a home screen and app drawer
+that share one grid, and drawer tabs you can sort your apps into.
+
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Home screen">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="App drawer with tabs">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Open folder">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Settings">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="Report on GitHub preview">
+</p>
+
+## Features
+
+- **One grid everywhere.** Home pages and the app drawer use the same grid. Each home page has its own
+  rows and columns, with a live preview while you change them.
+- **Dock** across all pages; it can hold folders too.
+- **App drawer with tabs.** Sort apps into tabs such as Games or Work. New apps get a dot and a
+  suggested tab; "Sort apps into tabs" goes through the unsorted ones quickly. Search sits at the
+  bottom, within thumb reach. Drag an app upwards out of the drawer to drop it on a home page.
+- **Hidden tabs.** Tabs you don't want on show stay hidden until you pull past the first tab (or
+  past the last home page). Optionally they ask for your fingerprint or screen lock first.
+- **Folders that stay put.** A folder opens as a small popup where you tapped it, over a blurred
+  home screen. Adding an app never moves the ones already there, so your muscle memory keeps working.
+- **Widgets at any size.** Resize widgets freely in grid cells, regardless of the size their app asks for.
+- **Themed icons for every app.** Material You tinted icons, also for apps that don't ship a
+  monochrome icon, with a per-icon editor. Custom icons and names per app.
+- **Clean look.** Hide app names and folder names separately.
+- **Import** your layout from NeoLauncher or Nova Launcher backups: pages, dock, folders, drawer tabs
+  and hidden apps.
+- **Shake to report** a problem: a report with a screenshot stays on your phone until you decide to
+  share it (see Privacy).
+
+## Install
+
+- **GitHub Releases:** download the APK from the
+  [latest release](https://github.com/Jacksoor/Tessera/releases/latest). Each release lists the APK's
+  SHA-256 checksum.
+- **Obtainium:** add `https://github.com/Jacksoor/Tessera` to get updates from GitHub Releases.
+- **F-Droid:** coming soon.
+
+The GitHub and F-Droid builds are signed with different keys. Android won't update one with the
+other, so stick to one source, or uninstall before you switch. Uninstalling removes your layout.
+
+After installing, open Tessera and choose **Settings › Default home app**.
+
+## Privacy
+
+Tessera has no internet permission and no analytics. Everything stays on your phone.
+
+Problem reports are saved on the phone only. **Report on GitHub** first shows you exactly what will
+be posted (GitHub issues are public), then opens a prefilled issue in your browser; nothing is sent
+until you press Submit there. Names of apps and tabs in hidden tabs are always left out of reports.
+
+Tessera asks for these permissions:
+
+| Permission | Why |
+|---|---|
+| See all apps (`QUERY_ALL_PACKAGES`) | A launcher has to list every app you can open. |
+| Expand status bar | Swipe down on the home screen to open notifications. |
+| Request uninstall | Uninstall an app from its long-press menu (Android asks you to confirm). |
+| Vibrate | Haptic feedback for drags and the shake report. |
+| Wallpaper hints | Wallpaper effects behind open folders and the drawer. |
+
+## Build
+
+You need JDK 21 and the Android SDK (compile SDK 37). Then:
+
+```sh
+./gradlew :app:assembleDebug          # debug build
+./gradlew :logic:test :app:testDebugUnitTest   # unit tests
+./gradlew :app:assembleRelease        # release build (unsigned without a keystore)
+```
+
+`app/build/outputs/apk/` holds the APKs.
+
+### Signing release builds
+
+Release builds are signed when a keystore is configured; otherwise they come out unsigned (that's
+what F-Droid wants). Create `keystore.properties` in the repository root (it is git-ignored):
+
+```properties
+storeFile=/path/to/tessera.jks
+storePassword=…
+keyAlias=tessera
+keyPassword=…
+```
+
+`storeFile` may be absolute or relative to the repository root. CI uses environment variables
+instead: `TESSERA_KEYSTORE_FILE`, `TESSERA_KEYSTORE_PASSWORD`, `TESSERA_KEYSTORE_ALIAS` and
+`TESSERA_KEYSTORE_KEY_PASSWORD`.
+
+### Releasing
+
+`tools/release.sh 1.0.1` raises the version, writes the changelog for F-Droid, commits and tags
+`v1.0.1`. Pushing the tag starts the release workflow, which builds the signed APK and publishes the
+GitHub release. See [CONTRIBUTING.md](CONTRIBUTING.md#releases).
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for a tour of the code.
+
+## License
+
+Copyright © 2026 Jacksoor
+
+Tessera is free software: you can redistribute it and/or modify it under the terms of the
+[GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3
+of the License, or (at your option) any later version.

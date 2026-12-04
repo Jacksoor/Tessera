@@ -1,0 +1,17 @@
+<p>Tessera is a home screen app (launcher) that keeps things where you put them. Built with Material You, for Android 13 and newer.</p>
+
+<ul>
+<li><b>One grid everywhere:</b> home pages and the app drawer share the same grid. Each home page has its own rows and columns, with a live preview while you change them.</li>
+<li><b>Dock</b> across all pages, folders included.</li>
+<li><b>App drawer with tabs:</b> sort apps into tabs such as Games or Work. New apps get a dot and a suggested tab. Search sits at the bottom, within thumb reach. Drag an app out of the drawer to put it on a home page.</li>
+<li><b>Hidden tabs:</b> tabs you don't want on show stay hidden until you pull past the first tab. Optionally they ask for your fingerprint or screen lock.</li>
+<li><b>Folders that stay put:</b> a folder opens as a small popup over a blurred home screen. Adding an app never moves the ones already there.</li>
+<li><b>Widgets at any size:</b> resize widgets freely, whatever size their app asks for.</li>
+<li><b>Themed icons for every app:</b> Material You tinted icons, also for apps without a monochrome icon, with a per-icon editor. Custom icons and names per app.</li>
+<li><b>Clean look:</b> hide app names and folder names separately.</li>
+<li><b>Import</b> your layout from NeoLauncher or Nova Launcher backups.</li>
+</ul>
+
+<p><b>Privacy:</b> Tessera has no internet permission and no analytics. Problem reports stay on your phone; "Report on GitHub" shows you exactly what will be public before it opens a prefilled issue in your browser.</p>
+
+<p>Tessera needs to see all installed apps (QUERY_ALL_PACKAGES) because a launcher lists every app you can open.</p>

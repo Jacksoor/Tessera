@@ -1,0 +1,1 @@
+Home screen with stable folders, drawer tabs, hidden tabs and themed icons

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- saved reports: getExternalFilesDir("feedback") -->
+    <external-files-path name="feedback" path="feedback/" />
+    <!-- rendered composite PNGs for sharing -->
+    <cache-path name="feedback_share" path="feedback-share/" />
+</paths>

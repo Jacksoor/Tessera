@@ -39,7 +39,7 @@ fun TesseraFolderIcon(p: FolderIconParams) {
         val cells = if (lattice) slots.map { FolderLattice.decode(it.slotIndex) } else emptyList()
         val n = p.folder.previewCount.coerceIn(1, 9)
         if (lattice && style == FolderPreviewStyle.SPATIAL) FolderPreview.spatial(cells, n)
-        else if (lattice && style == FolderPreviewStyle.GRID) FolderPreview.compact(cells, n)
+        else if (lattice && style == FolderPreviewStyle.GRID) FolderPreview.grid(cells, n)
         else FolderPreview.layout(style, count).mapIndexed { i, it -> PlacedPreview(i, it) }
     }
     val size = p.iconSizeDp

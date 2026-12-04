@@ -4,7 +4,7 @@
 <li><b>Une seule grille partout :</b> les pages d’accueil et le tiroir d’applis partagent la même grille. Chaque page d’accueil a ses propres lignes et colonnes, avec un aperçu en direct pendant que vous les modifiez.</li>
 <li><b>Dock</b> sur toutes les pages, dossiers compris.</li>
 <li><b>Tiroir d’applis avec onglets :</b> triez vos applis dans des onglets comme Jeux ou Travail. Les nouvelles applis reçoivent un point et un onglet suggéré. La recherche est en bas, à portée de pouce. Faites glisser une appli hors du tiroir pour la placer sur une page d’accueil.</li>
-<li><b>Onglets masqués :</b> les onglets que vous ne voulez pas montrer restent masqués jusqu’à ce que vous tiriez au-delà du premier onglet. S’ils le doivent, ils demandent votre empreinte ou le verrouillage de l’écran.</li>
+<li><b>Onglets masqués :</b> les onglets que vous ne voulez pas montrer restent masqués jusqu’à ce que vous tiriez au-delà du premier onglet. En option, ils peuvent demander votre empreinte ou le verrouillage de l’écran.</li>
 <li><b>Des dossiers qui ne bougent pas :</b> un dossier s’ouvre dans une petite fenêtre au-dessus de l’écran d’accueil flouté. Ajouter une appli ne déplace jamais celles qui y sont déjà.</li>
 <li><b>Widgets de toutes tailles :</b> redimensionnez librement les widgets, quelle que soit la taille demandée par leur appli.</li>
 <li><b>Icônes à thème pour toutes les applis :</b> icônes teintées Material You, même pour les applis sans icône monochrome, avec un éditeur pour chaque icône. Icônes et noms personnalisés par appli.</li>

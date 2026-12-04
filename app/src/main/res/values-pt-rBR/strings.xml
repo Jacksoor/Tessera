@@ -19,7 +19,7 @@
     <string name="settings_group_features">Recursos</string>
     <string name="settings_group_other">Outros</string>
     <string name="settings_default_home_title">App de início padrão</string>
-    <string name="settings_default_home_summary">Usar o Tessera como launcher</string>
+    <string name="settings_default_home_summary">Usar o Tessera como app de início</string>
     <string name="settings_about_title">Sobre</string>
     <string name="settings_about_summary">Versão, idioma</string>
     <string name="settings_group_labels">Nomes</string>
@@ -43,6 +43,7 @@
     <string name="settings_group_hidden_apps">Apps ocultos</string>
     <string name="settings_hidden_app_summary">Toque para mostrar na gaveta de novo</string>
     <string name="settings_group_icons">Ícones</string>
+    <string name="settings_group_icon_preview">Prévia dos ícones</string>
     <string name="settings_themed_icons">Ícones temáticos</string>
     <string name="settings_themed_icons_summary">Ícones monocromáticos coloridos com o Material You</string>
     <string name="settings_icon_size">Tamanho dos ícones</string>
@@ -84,7 +85,7 @@
     </plurals>
 
     <!-- Feedback reports -->
-    <string name="feedback_crashed_last_time">O Tessera travou da última vez</string>
+    <string name="feedback_crashed_last_time">O Tessera parou de funcionar da última vez</string>
     <string name="feedback_action_report">Relatar</string>
     <string name="feedback_send_failed">Não foi possível enviar: %1$s</string>
     <string name="feedback_share_failed">Não foi possível compartilhar: %1$s</string>
@@ -105,7 +106,7 @@
     <string name="feedback_send_all_unsent">Enviar todos os não enviados (%1$d)</string>
     <string name="feedback_no_reports">Nenhum relatório ainda.</string>
     <string name="feedback_no_note">(sem nota)</string>
-    <string name="feedback_part_crash">travamento</string>
+    <string name="feedback_part_crash">falha</string>
     <string name="feedback_part_screenshot">captura</string>
     <string name="feedback_part_log">registro</string>
     <string name="feedback_report_on_github">Relatar no GitHub</string>
@@ -131,10 +132,10 @@
     <string name="feedback_saved_snackbar">Relatório salvo (%1$s) · Configurações › Relatórios de problemas</string>
     <string name="feedback_report_title">Relatar um problema</string>
     <string name="feedback_captured">Capturado às %1$s · %2$s</string>
-    <string name="feedback_trigger_shake">agitar</string>
+    <string name="feedback_trigger_shake">ao agitar</string>
     <string name="feedback_trigger_settings">Configurações › Relatar um problema</string>
-    <string name="feedback_trigger_crash">travamento na execução anterior</string>
-    <string name="feedback_crash_attached">Travamento anexado (crash.txt)</string>
+    <string name="feedback_trigger_crash">falha na execução anterior</string>
+    <string name="feedback_crash_attached">Relatório de falha anexado (crash.txt)</string>
     <string name="feedback_screenshot">Captura de tela</string>
     <string name="feedback_no_screenshot">Sem captura de tela.</string>
     <string name="feedback_no_screenshot_sensitive">Sem captura de tela: uma aba privada estava desbloqueada (visível) quando o relatório começou</string>
@@ -165,6 +166,7 @@
 
     <!-- Folder settings -->
     <string name="folder_default_name">Pasta</string>
+    <string name="tab_default_name">Aba</string>
     <string name="folder_settings_title">Pasta</string>
     <string name="folder_settings_name">Nome</string>
     <string name="folder_settings_icon_preview">Prévia do ícone</string>
@@ -175,8 +177,8 @@
     <string name="folder_settings_preview_count">Apps na prévia: %1$d</string>
 
     <!-- Home pages -->
-    <string name="home_page_is_home">Página inicial</string>
-    <string name="home_page_make_home">Definir como página inicial</string>
+    <string name="home_page_is_home">Página principal</string>
+    <string name="home_page_make_home">Definir como página principal</string>
 
     <!-- Drawer tab menu -->
     <string name="action_rename">Renomear</string>
@@ -193,16 +195,16 @@
     <string name="tab_visibility_locked">As abas ocultas estão protegidas. Desbloqueie para alterá-las.</string>
     <string name="tab_visibility_intro">As abas privadas ficam ocultas na gaveta e são bloqueadas de novo quando a gaveta fecha ou a tela desliga. “Ocultar os apps dela de ‘Todos’” deixa os apps de uma aba fora da página “Todos”.</string>
     <string name="tab_visibility_require_auth">Exigir impressão digital ou bloqueio de tela para mostrar</string>
-    <string name="tab_visibility_require_auth_summary">Pergunta antes que as abas ocultas apareçam e antes de abrir esta página ou “Apps ocultos”.</string>
+    <string name="tab_visibility_require_auth_summary">Pede confirmação antes que as abas ocultas apareçam e antes de abrir esta página ou “Apps ocultos”.</string>
     <string name="tab_visibility_side">Lado das abas ocultas</string>
     <string name="tab_visibility_side_left">Esquerda</string>
     <string name="tab_visibility_side_right">Direita</string>
-    <string name="tab_visibility_side_left_hint">Antes de “Todos”. Para mostrá-las, puxe para a direita na primeira aba ou na primeira página inicial.</string>
-    <string name="tab_visibility_side_right_hint">Depois da última aba. Para mostrá-las, puxe para a esquerda na última aba ou na última página inicial.</string>
+    <string name="tab_visibility_side_left_hint">Antes de “Todos”. Para mostrá-las, puxe para a direita na primeira aba ou na primeira página da tela inicial.</string>
+    <string name="tab_visibility_side_right_hint">Depois da última aba. Para mostrá-las, puxe para a esquerda na última aba ou na última página da tela inicial.</string>
     <string name="tab_visibility_no_tabs">Nenhuma aba ainda.</string>
-    <string name="tab_visibility_order_hint">Arraste ≡ (ou toque e mantenha pressionada uma aba) para mudar a ordem. Arraste o grupo “Abas privadas” para cima ou para baixo das abas para colocá-lo antes de “Todos” ou depois da última aba.</string>
+    <string name="tab_visibility_order_hint">Arraste ≡ (ou toque e mantenha pressionada uma aba) para mudar a ordem. Arraste o grupo “Abas privadas” para uma posição acima ou abaixo das abas para colocá-lo antes de “Todos” ou depois da última aba.</string>
     <string name="tab_visibility_tabs_after_all">Abas (depois de “Todos”)</string>
-    <string name="tab_visibility_drag_group">Arraste o grupo para cima ou para baixo das abas</string>
+    <string name="tab_visibility_drag_group">Arraste o grupo para uma posição acima ou abaixo das abas</string>
     <string name="tab_visibility_sensitive_group">Abas privadas</string>
     <string name="tab_visibility_group_before_all">antes de “Todos”</string>
     <string name="tab_visibility_group_after_last">depois da última aba</string>
@@ -327,11 +329,12 @@
         <item quantity="other">%1$d apps não estão instalados aqui e serão ignorados</item>
     </plurals>
     <string name="import_no_settings_nova">O backup não tem configurações: o tamanho da grade é estimado a partir do layout.</string>
-    <string name="import_no_settings_neo">O backup não tem configurações: não é possível importar abas, apps ocultos e tamanho da grade.</string>
+    <string name="import_no_settings_neo">O backup não tem configurações: não é possível importar abas, apps ocultos nem o tamanho da grade.</string>
     <string name="import_no_database">O backup não tem banco de dados da tela inicial.</string>
     <string name="import_option_replace">Substituir telas iniciais e dock</string>
     <string name="import_option_replace_summary">O layout atual será excluído</string>
     <string name="import_option_tabs">Importar abas</string>
+    <string name="import_option_hidden_apps">Apps ocultos</string>
     <string name="import_option_labels">Nomes personalizados dos apps</string>
     <string name="import_option_settings">Visibilidade dos nomes, colunas da gaveta, tamanho do dock</string>
     <string name="import_tab_none_installed">nenhum instalado</string>
@@ -341,6 +344,8 @@
         <item quantity="other">%1$d não instalados</item>
     </plurals>
     <string name="import_tab_hidden_from_all">oculta de “Todos”</string>
+    <string name="import_tab_sensitive">privada (oculta até ser mostrada)</string>
+    <string name="import_tab_private_name">Privada</string>
     <plurals name="import_conflicts">
         <item quantity="one">%1$d app está em várias abas. O Tessera mantém cada app em uma só aba: a primeira selecionada na ordem do %2$s.</item>
         <item quantity="many">%1$d apps estão em várias abas. O Tessera mantém cada app em uma só aba: a primeira selecionada na ordem do %2$s.</item>
@@ -488,7 +493,7 @@
     </plurals>
     <string name="theme_editor_invert">Inverter</string>
     <string name="theme_editor_remove_background">Remover fundo</string>
-    <string name="theme_editor_threshold">Limite</string>
+    <string name="theme_editor_threshold">Limiar</string>
     <string name="theme_editor_soft_edges">Bordas suaves</string>
     <string name="theme_editor_contrast">Contraste</string>
     <string name="theme_editor_size">Tamanho</string>
@@ -501,7 +506,7 @@
         <item quantity="many">O tema automático se adapta aos seus %1$d ícones ajustados</item>
         <item quantity="other">O tema automático se adapta aos seus %1$d ícones ajustados</item>
     </plurals>
-    <string name="icon_preview_custom">próprio</string>
+    <string name="icon_preview_custom">ajustado</string>
     <string name="custom_icons_title">Ícones personalizados</string>
     <string name="custom_icons_count">Ícones personalizados: %1$d</string>
     <string name="custom_icons_how">Toque e mantenha pressionado um app › Editar › Escolher ícone</string>

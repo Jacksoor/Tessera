@@ -1,5 +1,6 @@
 package app.tessera.launcher.ui.drawer
 
+import app.tessera.logic.util.LabelOrder
 import app.tessera.launcher.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedContent
@@ -132,12 +133,13 @@ fun buildDrawerPages(
         .flatMap { t -> drawer.membership[t.id].orEmpty().map { AppKey(it.componentKey, it.userSerial) } }.toSet()
     val hiddenFromAllKeys = drawer.tabs.filter { it.id in hiddenFromAll }
         .flatMap { t -> drawer.membership[t.id].orEmpty().map { AppKey(it.componentKey, it.userSerial) } }.toSet()
-    val allPage = DrawerPage(null, all.filter { it.key !in sensitiveUnlockedKeys && it.key !in hiddenFromAllKeys }.sortedBy { apps.label(it).lowercase() })
+    val byName = LabelOrder.comparator()
+    val allPage = DrawerPage(null, all.filter { it.key !in sensitiveUnlockedKeys && it.key !in hiddenFromAllKeys }.sortedWith(compareBy(byName) { apps.label(it) }))
     val tabPages = visibleTabs.map { tab ->
         val members = drawer.membership[tab.id].orEmpty()
         val inTab = members.mapNotNull { m -> apps.byKey[AppKey(m.componentKey, m.userSerial)]?.let { it to m.position } }
             .filter { apps.overrides[it.first.key]?.hidden != true }
-            .sortedWith(compareBy({ it.second ?: Int.MAX_VALUE }, { apps.label(it.first).lowercase() }))
+            .sortedWith(compareBy<Pair<AppInfo, Int?>> { it.second ?: Int.MAX_VALUE }.thenBy(byName) { apps.label(it.first) })
             .map { it.first }
         DrawerPage(tab, inTab)
     }
@@ -317,10 +319,11 @@ fun AppDrawer(
                     label = "search",
                 ) { searching ->
                     if (searching) {
-                        val q = ui.drawerSearch.trim().lowercase()
+                        // case and accents don't matter ("ecran" finds "Écran"); names starting with the query first
+                        val q = LabelOrder.searchKey(ui.drawerSearch.trim())
                         val results = pages.allPage().apps.plus(pages.filter { it.tab != null }.flatMap { it.apps }).distinctBy { it.key }
-                            .filter { apps.label(it).lowercase().contains(q) || it.packageName.contains(q) }
-                            .sortedBy { val l = apps.label(it).lowercase(); if (l.startsWith(q)) 0 else 1 }
+                            .filter { LabelOrder.searchKey(apps.label(it)).contains(q) || it.packageName.contains(q) }
+                            .sortedBy { if (LabelOrder.searchKey(apps.label(it)).startsWith(q)) 0 else 1 }
                         AppPages(results, apps, settings, iconSize, MenuSource.SEARCH, onLaunch, forceContinuous = true)
                     } else {
                         HorizontalPager(
@@ -340,8 +343,8 @@ fun AppDrawer(
                 query = ui.drawerSearch,
                 onQuery = { ui.drawerSearch = it },
                 onGo = {
-                    val q = ui.drawerSearch.trim().lowercase()
-                    pages.allPage().apps.firstOrNull { apps.label(it).lowercase().contains(q) }?.let { onLaunch(it.key, Rect.Zero) }
+                    val q = LabelOrder.searchKey(ui.drawerSearch.trim())
+                    pages.allPage().apps.firstOrNull { LabelOrder.searchKey(apps.label(it)).contains(q) }?.let { onLaunch(it.key, Rect.Zero) }
                 },
                 modifier = Modifier.imePadding().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp),
             )

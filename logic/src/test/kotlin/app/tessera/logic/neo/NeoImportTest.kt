@@ -182,7 +182,11 @@ class NeoImportTest {
     @Test
     fun mapsTabsHiddenLabels() {
         val layout = NeoImportMapper.map(NeoBackup(null, rows, prefs, SharedPrefsXmlParser.parse(legacyXml.toByteArray())))
-        assertEquals(listOf("Games", "Work", "Pot", "Private"), layout.tabs.map { it.name })
+        // the protected-apps tab has no name of its own: the app names it in the user's language
+        assertEquals(listOf("Games", "Work", "Pot", ""), layout.tabs.map { it.name })
+        assertTrue(layout.tabs[3].isUntitled)
+        val named = NeoImportMapper.nameUntitled(layout) { if (it == ImportedTabOrigin.PROTECTED_APPS) "Privat" else "Tab" }
+        assertEquals(listOf("Games", "Work", "Pot", "Privat"), named.tabs.map { it.name })
         val games = layout.tabs[0]
         assertEquals(listOf("com.supercell.clashroyale", "org.chess"), games.apps.map { it.packageName })
         assertEquals("org.chess.Main", games.apps[1].className)
@@ -251,5 +255,20 @@ class NeoImportTest {
         assertEquals(6, c.prefs["desktop_grid_rows"])
         assertTrue("app_name_map" in c.legacyPrefs)
         assertEquals("launcher_6_5_5.db", NeoImportMapper.chooseDatabase(c.workspaceDbNames, c.prefs))
+    }
+
+    @Test
+    fun untitledGroupsAreNamedByTheApp() {
+        val groups = NeoImportMapper.parseGroups(
+            """{"version":2,"tabs":[{"type":"2","items":["a.b/a.b.C"]},{"type":"2","title":"Work","items":["a.b/a.b.C"]}]}""",
+            ImportedTabOrigin.DRAWER_FOLDER,
+        )
+        assertEquals(listOf("", "Work"), groups.map { it.name })
+        val layout = NeoImportMapper.map(NeoBackup(null, emptyList(), emptyMap(), emptyMap())).copy(tabs = groups)
+        val named = NeoImportMapper.nameUntitled(layout) { if (it == ImportedTabOrigin.DRAWER_FOLDER) "Ordner" else "Tab" }
+        assertEquals(listOf("Ordner", "Work"), named.tabs.map { it.name })
+        // the conflict (one app in both groups) names the tabs as they will be called
+        assertEquals("Ordner", named.tabConflicts.single().keptIn)
+        assertEquals(listOf("Work"), named.tabConflicts.single().removedFrom)
     }
 }

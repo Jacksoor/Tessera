@@ -127,7 +127,7 @@ object NeoImportMapper {
             .mapNotNull(NeoStrings::parseComponentKey).sortedBy { it.flattened }
         if (protected.isNotEmpty()) {
             tabs += ImportedTab(
-                name = "Private", apps = protected, hideFromAllApps = true, sensitive = true,
+                name = "", apps = protected, hideFromAllApps = true, sensitive = true,
                 origin = ImportedTabOrigin.PROTECTED_APPS, selectedByDefault = false,
             )
         }
@@ -172,6 +172,16 @@ object NeoImportMapper {
         return cleaned to removed.map { (c, from) -> TabConflict(c, firstTab.getValue(c), from) }
     }
 
+    /**
+     * Gives untitled tabs (see [ImportedTab.isUntitled]) a name from [nameFor], e.g. a translated
+     * "Folder", "Tab" or "Private" by origin, and works out the tab conflicts again with those names.
+     */
+    fun nameUntitled(layout: ImportedLayout, nameFor: (ImportedTabOrigin) -> String): ImportedLayout {
+        if (layout.tabs.none { it.isUntitled }) return layout
+        val tabs = layout.tabs.map { if (it.isUntitled) it.copy(name = nameFor(it.origin)) else it }
+        return layout.copy(tabs = tabs, tabConflicts = resolveTabConflicts(tabs).second)
+    }
+
     /** Parses Neo's AppGroups JSON (`{"version":2,"tabs":[…]}`). */
     fun parseGroups(json: String?, origin: ImportedTabOrigin, skipped: MutableList<ImportNote> = ArrayList()): List<ImportedTab> {
         if (json.isNullOrBlank()) return emptyList()
@@ -189,7 +199,7 @@ object NeoImportMapper {
                     val apps = (m["items"] as? List<*>).orEmpty().mapNotNull { (it as? String)?.let(NeoStrings::parseComponentKey) }
                         .distinct().sortedBy { it.flattened }
                     ImportedTab(
-                        name = title ?: if (origin == ImportedTabOrigin.DRAWER_FOLDER) "Folder" else "Tab",
+                        name = title.orEmpty(),
                         apps = apps,
                         color = m["color"] as? String,
                         hideFromAllApps = m["hideFromAllApps"] as? Boolean ?: true,
@@ -197,7 +207,7 @@ object NeoImportMapper {
                     )
                 }
                 type == "4" -> ImportedTab(
-                    name = title ?: (m["potName"] as? String ?: "Tab"),
+                    name = title ?: (m["potName"] as? String).orEmpty(),
                     apps = emptyList(),
                     color = m["color"] as? String,
                     hideFromAllApps = false,

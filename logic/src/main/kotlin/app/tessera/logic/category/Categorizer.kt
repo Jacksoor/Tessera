@@ -120,14 +120,18 @@ object Categorizer {
     ): TabDescriptor? {
         val candidates = tabs.filter { !it.sensitive }
         fun norm(s: String) = s.lowercase().trim()
+        fun words(s: String) = norm(s).split(Regex("[^\\p{L}]+")).filter { it.isNotBlank() }.toSet()
         val names = setOf(norm(category.defaultTabName), norm(localName(category)))
         candidates.firstOrNull { norm(it.name) in names }?.let { return it }
-        candidates.firstOrNull { norm(it.name) in category.synonyms }?.let { return it }
-        // partial: "Games & Fun" contains "games"
-        return candidates.firstOrNull { t ->
-            val words = norm(t.name).split(Regex("[^\\p{L}]+")).filter { it.isNotBlank() }.toSet()
-            category.synonyms.any { it in words }
-        }
+        // A tab named after another category belongs to that one, even when its name is also one of
+        // this category's synonyms (German "Nachrichten" is News, not messaging; "Tools" is Utilities).
+        val others = AppCategory.entries.filter { it != category }
+            .flatMap { listOf(norm(it.defaultTabName), norm(localName(it))) }.toSet()
+        val open = candidates.filter { norm(it.name) !in others }
+        open.firstOrNull { norm(it.name) in category.synonyms }?.let { return it }
+        // partial: "Games & Fun" contains "games", "Juegos y más" the local name "Juegos"
+        val keys = category.synonyms.toSet() + words(localName(category))
+        return open.firstOrNull { t -> keys.any { it in words(t.name) } }
     }
 
     /** Vendor prefix: first two package segments, or three for very generic ones (com.google.android). */

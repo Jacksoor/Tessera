@@ -71,7 +71,7 @@ fun IconThemingSection(s: LauncherSettings) {
     val visible = apps.filter { a -> overrides.none { it.componentKey == a.key.componentKey && it.userSerial == a.key.userSerial && it.hidden } }
     var editing by remember { mutableStateOf<AppInfo?>(null) }
 
-    PreferenceGroup(stringResource(R.string.folder_settings_icon_preview), listOf(
+    PreferenceGroup(stringResource(R.string.settings_group_icon_preview), listOf(
         { i, l ->
             Surface(color = MaterialTheme.colorScheme.surfaceContainerHighest, shape = GroupItemShape(i, l)) {
                 Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

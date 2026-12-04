@@ -2,10 +2,10 @@
 
 <ul>
 <li><b>Satu petak di mana saja:</b> halaman utama dan laci aplikasi memakai petak yang sama. Setiap halaman utama punya baris dan kolomnya sendiri, dengan pratinjau langsung saat Anda mengubahnya.</li>
-<li><b>Dock</b> di semua halaman, termasuk folder.</li>
-<li><b>Laci aplikasi dengan tab:</b> urutkan aplikasi ke dalam tab seperti Game atau Kerja. Aplikasi baru mendapat titik dan saran tab. Penelusuran ada di bawah, mudah dijangkau ibu jari. Tarik aplikasi keluar dari laci untuk menaruhnya di halaman utama.</li>
+<li><b>Dock</b> di semua halaman, bisa berisi folder.</li>
+<li><b>Laci aplikasi dengan tab:</b> kelompokkan aplikasi ke dalam tab seperti Game atau Kerja. Aplikasi baru mendapat titik dan saran tab. Penelusuran ada di bawah, mudah dijangkau ibu jari. Tarik aplikasi keluar dari laci untuk menaruhnya di halaman utama.</li>
 <li><b>Tab tersembunyi:</b> tab yang tidak ingin Anda tampilkan tetap tersembunyi sampai Anda menarik melewati tab pertama. Jika mau, tab ini bisa meminta sidik jari atau kunci layar.</li>
-<li><b>Folder yang tidak berubah:</b> folder terbuka sebagai pop-up kecil di atas layar utama yang diburamkan. Menambahkan aplikasi tidak pernah memindahkan aplikasi yang sudah ada.</li>
+<li><b>Folder yang tetap rapi:</b> folder terbuka sebagai pop-up kecil di atas layar utama yang diburamkan. Menambahkan aplikasi tidak pernah memindahkan aplikasi yang sudah ada.</li>
 <li><b>Widget ukuran apa pun:</b> ubah ukuran widget dengan bebas, berapa pun ukuran yang diminta aplikasinya.</li>
 <li><b>Ikon bertema untuk setiap aplikasi:</b> ikon dengan warna Material You, juga untuk aplikasi tanpa ikon monokrom, dengan editor per ikon. Ikon dan nama kustom per aplikasi.</li>
 <li><b>Tampilan bersih:</b> sembunyikan nama aplikasi dan nama folder secara terpisah.</li>

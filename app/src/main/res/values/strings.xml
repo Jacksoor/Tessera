@@ -4,18 +4,21 @@
 
     <!-- Common -->
     <string name="action_back">Back</string>
-    <!-- A percentage, e.g. icon size "110%". -->
+    <!-- A percentage, e.g. icon size "110%". If your language puts a space before %, make it a non-breaking space (U+00A0). -->
     <string name="percent">%1$d%%</string>
 
     <!-- Settings -->
     <string name="settings_group_look">Look &amp; layout</string>
     <string name="settings_home_title">Home screen</string>
+    <!-- Labels = the names under app and folder icons, not tabs. -->
     <string name="settings_home_summary">Grid, labels, pages</string>
     <string name="settings_dock_title">Dock</string>
     <string name="settings_dock_summary">Columns, visibility</string>
     <string name="settings_drawer_title">App drawer</string>
+    <!-- Labels = the names under app and folder icons, not tabs. -->
     <string name="settings_drawer_summary">Grid, tabs, labels</string>
     <string name="settings_folders_title">Folders</string>
+    <!-- Labels = the names under app and folder icons, not tabs. -->
     <string name="settings_folders_summary">Labels and look</string>
     <string name="settings_icons_title">Icons &amp; theme</string>
     <string name="settings_icons_summary">Themed icons, Material You</string>
@@ -25,6 +28,7 @@
     <string name="settings_default_home_summary">Make Tessera your launcher</string>
     <string name="settings_about_title">About</string>
     <string name="settings_about_summary">Version, language</string>
+    <!-- Labels = the names under app and folder icons, not tabs. -->
     <string name="settings_group_labels">Labels</string>
     <string name="settings_hide_app_labels">Hide app labels</string>
     <string name="settings_hide_app_labels_home_summary">On home screens</string>
@@ -48,6 +52,8 @@
     <string name="settings_group_hidden_apps">Hidden apps</string>
     <string name="settings_hidden_app_summary">Tap to show in the drawer again</string>
     <string name="settings_group_icons">Icons</string>
+    <!-- Heading above the grid of themed app icons in Settings › Icons. -->
+    <string name="settings_group_icon_preview">Icon preview</string>
     <string name="settings_themed_icons">Themed icons</string>
     <string name="settings_themed_icons_summary">Monochrome icons tinted with Material You</string>
     <string name="settings_icon_size">Icon size</string>
@@ -77,7 +83,9 @@
     <string name="tab_visibility_title">Tab visibility</string>
     <!-- "All" is the drawer's built-in tab with every app (tab_all). -->
     <string name="tab_visibility_summary">Tab order, sensitive tabs, hide from All, reveal distance</string>
+    <!-- Sort = put apps into tabs (categories), not put them in order. -->
     <string name="sort_apps_title">Sort apps into tabs</string>
+    <!-- Sort = put apps into tabs (categories), not put them in order. -->
     <string name="sort_apps_summary">Suggestions for new and uncategorized apps</string>
 
     <!-- Common actions -->
@@ -192,6 +200,8 @@
 
     <!-- Folder settings -->
     <string name="folder_default_name">Folder</string>
+    <!-- Name for a drawer tab an imported backup left untitled. -->
+    <string name="tab_default_name">Tab</string>
     <!-- Title of the folder settings dialog. -->
     <string name="folder_settings_title">Folder</string>
     <string name="folder_settings_name">Name</string>
@@ -207,7 +217,9 @@
     <string name="folder_settings_preview_count">Apps in preview: %1$d</string>
 
     <!-- Home pages -->
+    <!-- The ONE page set as Home (where the home button goes), not any page of the home screen. -->
     <string name="home_page_is_home">Home page</string>
+    <!-- The ONE page set as Home (where the home button goes), not any page of the home screen. -->
     <string name="home_page_make_home">Make this the home page</string>
 
     <!-- Drawer tab menu -->
@@ -230,6 +242,7 @@
     <!-- "Hide its apps from All" is the switch tab_visibility_tab_hide_from_all; "All" is tab_all. -->
     <string name="tab_visibility_intro">Sensitive tabs are hidden in the drawer and lock again when the drawer closes or the screen turns off. \"Hide its apps from All\" keeps a tab\'s apps out of the All page.</string>
     <string name="tab_visibility_require_auth">Require fingerprint or screen lock to reveal</string>
+    <!-- Asks = asks for the fingerprint or screen lock, not a question. -->
     <string name="tab_visibility_require_auth_summary">Asks before hidden tabs appear, and before this page or Hidden apps open.</string>
     <string name="tab_visibility_side">Hidden tabs side</string>
     <string name="tab_visibility_side_left">Left</string>
@@ -293,6 +306,7 @@
     <string name="move_to_tab_not_in_tab">Not in a tab</string>
     <string name="action_create">Create</string>
     <string name="action_skip">Skip</string>
+    <!-- Sort = put apps into tabs (categories), not put them in order. -->
     <plurals name="sort_apps_count">
         <item quantity="one">%1$d app to sort</item>
         <item quantity="other">%1$d apps to sort</item>
@@ -301,12 +315,13 @@
         <item quantity="one">Accept %1$d suggestion</item>
         <item quantity="other">Accept %1$d suggestions</item>
     </plurals>
+    <!-- Sort = put apps into tabs (categories), not put them in order. -->
     <string name="sort_all_sorted">All apps are sorted. 🎉</string>
     <!-- Small badge on an app that was just installed. Keep very short. -->
     <string name="badge_new">new</string>
     <!-- Chip that creates a new tab; %1$s: tab name. -->
     <string name="sort_new_tab_chip">+ %1$s</string>
-    <!-- Chip above the drawer; "Sort" opens the sorting sheet. -->
+    <!-- Chip above the drawer; "Sort" opens the sheet that puts apps into tabs (not put in order). -->
     <plurals name="new_apps_chip">
         <item quantity="one">%1$d new app · Sort</item>
         <item quantity="other">%1$d new apps · Sort</item>
@@ -372,7 +387,10 @@
     <string name="import_option_replace">Replace home screens &amp; dock</string>
     <string name="import_option_replace_summary">Current layout will be deleted</string>
     <string name="import_option_tabs">Import drawer tabs</string>
+    <!-- Import option: take over the apps the other launcher hid. -->
+    <string name="import_option_hidden_apps">Hidden apps</string>
     <string name="import_option_labels">Custom app labels</string>
+    <!-- Labels = the names under app and folder icons, not tabs. -->
     <string name="import_option_settings">Label visibility, drawer columns, dock size</string>
     <string name="import_tab_none_installed">none installed</string>
     <plurals name="import_tab_not_installed">
@@ -381,6 +399,10 @@
     </plurals>
     <!-- "All" is the drawer's built-in tab (tab_all). -->
     <string name="import_tab_hidden_from_all">hidden from All</string>
+    <!-- Lower case, follows " · " in a line about an imported tab (like import_tab_hidden_from_all). -->
+    <string name="import_tab_sensitive">sensitive (hidden until revealed)</string>
+    <!-- Name for the imported tab of NeoLauncher's protected apps. -->
+    <string name="import_tab_private_name">Private</string>
     <!-- %1$d: number of apps, %2$s: launcher name. -->
     <plurals name="import_conflicts">
         <item quantity="one">%1$d app is in several tabs. Tessera keeps each app in one tab: the first selected one in %2$s\'s order.</item>
@@ -518,7 +540,7 @@
     <string name="page_grid_rows">Rows: %1$d</string>
     <!-- %1$d: padding in dp (density-independent pixels). -->
     <string name="widget_padding">Padding: %1$d dp</string>
-    <!-- %1$d: percentage. -->
+    <!-- %1$d: percentage. If your language puts a space before %, make it a non-breaking space (U+00A0). -->
     <string name="widget_scale">Scale: %1$d%%</string>
 
     <!-- Icon theming editor -->

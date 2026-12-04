@@ -376,7 +376,10 @@ private fun AboutPage(onBack: () -> Unit) {
         PreferenceGroup(null, listOf(
             { i, l -> PreferenceItem(if (BuildConfig.DEV_BUILD) stringResource(R.string.about_app_dev_build) else stringResource(R.string.app_name), stringResource(R.string.about_version, version.orEmpty()), i, l, Icons.Rounded.Info) },
             { i, l -> PreferenceItem(stringResource(R.string.about_language_title), stringResource(R.string.about_language_summary), i, l, Icons.Rounded.Language) {
-                ctx.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, android.net.Uri.fromParts("package", ctx.packageName, null)))
+                // some Android 13+ builds don't offer the per-app language screen: fall back to App info
+                val uri = android.net.Uri.fromParts("package", ctx.packageName, null)
+                runCatching { ctx.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, uri)) }
+                    .recoverCatching { ctx.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri)) }
             } },
         ))
     }

@@ -43,6 +43,7 @@
     <string name="settings_group_hidden_apps">Скрытые приложения</string>
     <string name="settings_hidden_app_summary">Нажмите, чтобы снова показать в меню приложений</string>
     <string name="settings_group_icons">Значки</string>
+    <string name="settings_group_icon_preview">Превью значков</string>
     <string name="settings_themed_icons">Тематические значки</string>
     <string name="settings_themed_icons_summary">Монохромные значки в цветах Material You</string>
     <string name="settings_icon_size">Размер значков</string>
@@ -69,7 +70,7 @@
     <string name="tab_visibility_title">Видимость вкладок</string>
     <string name="tab_visibility_summary">Порядок вкладок, приватные вкладки, скрытие из «Все», жест показа</string>
     <string name="sort_apps_title">Разложить по вкладкам</string>
-    <string name="sort_apps_summary">Подсказки для новых и неразобранных приложений</string>
+    <string name="sort_apps_summary">Предложения для новых приложений и приложений без вкладки</string>
 
     <!-- Common actions -->
     <string name="action_cancel">Отмена</string>
@@ -127,13 +128,13 @@
 
     <!-- Common actions 2 -->
     <string name="action_close">Закрыть</string>
-    <string name="action_discard">Отменить</string>
+    <string name="action_discard">Не сохранять</string>
     <string name="action_save">Сохранить</string>
 
     <!-- Report screen -->
     <string name="feedback_saved_snackbar">Отчёт сохранён (%1$s) · Настройки › Отчёты о проблемах</string>
     <string name="feedback_report_title">Сообщить о проблеме</string>
-    <string name="feedback_captured">Снято в %1$s · %2$s</string>
+    <string name="feedback_captured">Создан в %1$s · %2$s</string>
     <string name="feedback_trigger_shake">встряхивание</string>
     <string name="feedback_trigger_settings">Настройки › Сообщить о проблеме</string>
     <string name="feedback_trigger_crash">сбой при прошлом запуске</string>
@@ -144,7 +145,7 @@
     <string name="feedback_what_happened">Что случилось?</string>
     <string name="feedback_include_log">Приложить журнал</string>
     <string name="feedback_include_log_summary">Logcat процесса Tessera</string>
-    <string name="feedback_report_privacy">Сохраняется только на этом телефоне. Названия приложений и вкладок из приватных вкладок не попадают в отчёт, в том числе из вашей заметки. «Сохранить и сообщить на GitHub» сначала покажет, что именно станет публичным.</string>
+    <string name="feedback_report_privacy">Сохраняется только на этом телефоне. Названия приложений и вкладок из приватных вкладок убираются из отчёта, в том числе из вашей заметки. «Сохранить и сообщить на GitHub» сначала покажет, что именно станет публичным.</string>
     <string name="feedback_save_failed">Не удалось сохранить: %1$s</string>
     <string name="feedback_preparing">Подготовка…</string>
     <string name="feedback_saving">Сохранение…</string>
@@ -168,13 +169,14 @@
 
     <!-- Folder settings -->
     <string name="folder_default_name">Папка</string>
+    <string name="tab_default_name">Вкладка</string>
     <string name="folder_settings_title">Папка</string>
     <string name="folder_settings_name">Название</string>
     <string name="folder_settings_icon_preview">Превью значка</string>
     <string name="folder_preview_grid">Сетка</string>
     <string name="folder_preview_stack">Стопка</string>
-    <string name="folder_preview_exact">Точно</string>
-    <string name="folder_preview_exact_hint">Точный макет: превью повторяет расположение в открытой папке, включая пропуски.</string>
+    <string name="folder_preview_exact">Как есть</string>
+    <string name="folder_preview_exact_hint">Как есть: превью повторяет расположение в открытой папке, включая пропуски.</string>
     <string name="folder_settings_preview_count">Приложений в превью: %1$d</string>
 
     <!-- Home pages -->
@@ -189,14 +191,14 @@
     <string name="tab_menu_make_sensitive">Сделать приватной</string>
     <string name="tab_rename_title">Переименовать вкладку</string>
     <string name="tab_delete_title">Удалить «%1$s»?</string>
-    <string name="tab_delete_text">Вкладка будет удалена. Её приложения останутся установленными и снова появятся во «Все».</string>
+    <string name="tab_delete_text">Вкладка будет удалена. Её приложения останутся установленными и снова появятся на вкладке «Все».</string>
 
     <!-- Tab visibility -->
     <string name="tab_visibility_prompt_title">Открыть «Видимость вкладок»</string>
     <string name="tab_visibility_locked">Скрытые вкладки защищены. Разблокируйте, чтобы изменить их.</string>
     <string name="tab_visibility_intro">Приватные вкладки скрыты в меню приложений и снова блокируются, когда меню закрывается или экран гаснет. «Скрыть её приложения из „Все“» убирает приложения вкладки со страницы «Все».</string>
-    <string name="tab_visibility_require_auth">Отпечаток или блокировка экрана для показа</string>
-    <string name="tab_visibility_require_auth_summary">Спрашивает перед показом скрытых вкладок и перед открытием этой страницы или «Скрытых приложений».</string>
+    <string name="tab_visibility_require_auth">Запрашивать отпечаток или блокировку экрана для показа</string>
+    <string name="tab_visibility_require_auth_summary">Запрашивается перед показом скрытых вкладок и перед открытием этой страницы или раздела «Скрытые приложения».</string>
     <string name="tab_visibility_side">Сторона скрытых вкладок</string>
     <string name="tab_visibility_side_left">Слева</string>
     <string name="tab_visibility_side_right">Справа</string>
@@ -245,8 +247,8 @@
     <string name="menu_mark_seen">Отметить как просмотренное</string>
     <string name="menu_move_to_tab">Переместить во вкладку…</string>
     <string name="move_to_tab_title">Переместить «%1$s» в</string>
-    <string name="move_to_tab_suggested_new">Подсказка · новая вкладка</string>
-    <string name="move_to_tab_suggested">Подсказка</string>
+    <string name="move_to_tab_suggested_new">Рекомендуется · новая вкладка</string>
+    <string name="move_to_tab_suggested">Рекомендуется</string>
     <string name="move_to_tab_current">Текущая вкладка</string>
     <string name="move_to_tab_sensitive">Приватная вкладка</string>
     <string name="move_to_tab_new">Новая вкладка…</string>
@@ -256,25 +258,25 @@
     <string name="action_create">Создать</string>
     <string name="action_skip">Пропустить</string>
     <plurals name="sort_apps_count">
-        <item quantity="one">Разобрать %1$d приложение</item>
-        <item quantity="few">Разобрать %1$d приложения</item>
-        <item quantity="many">Разобрать %1$d приложений</item>
-        <item quantity="other">Разобрать %1$d приложения</item>
+        <item quantity="one">Разложить %1$d приложение</item>
+        <item quantity="few">Разложить %1$d приложения</item>
+        <item quantity="many">Разложить %1$d приложений</item>
+        <item quantity="other">Разложить %1$d приложения</item>
     </plurals>
     <plurals name="sort_accept_suggestions">
-        <item quantity="one">Принять %1$d подсказку</item>
-        <item quantity="few">Принять %1$d подсказки</item>
-        <item quantity="many">Принять %1$d подсказок</item>
-        <item quantity="other">Принять %1$d подсказки</item>
+        <item quantity="one">Принять %1$d предложение</item>
+        <item quantity="few">Принять %1$d предложения</item>
+        <item quantity="many">Принять %1$d предложений</item>
+        <item quantity="other">Принять %1$d предложения</item>
     </plurals>
     <string name="sort_all_sorted">Все приложения разложены. 🎉</string>
     <string name="badge_new">новое</string>
     <string name="sort_new_tab_chip">+ %1$s</string>
     <plurals name="new_apps_chip">
-        <item quantity="one">%1$d новое приложение · Разобрать</item>
-        <item quantity="few">%1$d новых приложения · Разобрать</item>
-        <item quantity="many">%1$d новых приложений · Разобрать</item>
-        <item quantity="other">%1$d новых приложения · Разобрать</item>
+        <item quantity="one">%1$d новое приложение · Разложить</item>
+        <item quantity="few">%1$d новых приложения · Разложить</item>
+        <item quantity="many">%1$d новых приложений · Разложить</item>
+        <item quantity="other">%1$d новых приложения · Разложить</item>
     </plurals>
 
     <!-- Import -->
@@ -289,7 +291,7 @@
     <string name="import_importing">Импорт…</string>
     <string name="import_finished">Импорт завершён</string>
     <string name="import_notes">Примечания</string>
-    <string name="import_backup_of">Копия %1$s</string>
+    <string name="import_backup_of">Резервная копия %1$s</string>
     <string name="import_pages_with_grid">%1$s (%2$s)</string>
     <string name="import_dock_count">Док: %1$d</string>
     <plurals name="import_pages">
@@ -346,6 +348,7 @@
     <string name="import_option_replace">Заменить главные экраны и док</string>
     <string name="import_option_replace_summary">Текущий макет будет удалён</string>
     <string name="import_option_tabs">Импортировать вкладки</string>
+    <string name="import_option_hidden_apps">Скрытые приложения</string>
     <string name="import_option_labels">Свои названия приложений</string>
     <string name="import_option_settings">Видимость подписей, столбцы меню, размер дока</string>
     <string name="import_tab_none_installed">ни одно не установлено</string>
@@ -356,6 +359,8 @@
         <item quantity="other">%1$d не установлены</item>
     </plurals>
     <string name="import_tab_hidden_from_all">скрыта из «Все»</string>
+    <string name="import_tab_sensitive">приватная (скрыта до показа)</string>
+    <string name="import_tab_private_name">Приватная</string>
     <plurals name="import_conflicts">
         <item quantity="one">%1$d приложение есть в нескольких вкладках. Tessera оставляет каждое приложение в одной вкладке: в первой выбранной по порядку %2$s.</item>
         <item quantity="few">%1$d приложения есть в нескольких вкладках. Tessera оставляет каждое приложение в одной вкладке: в первой выбранной по порядку %2$s.</item>
@@ -501,9 +506,9 @@
     <string name="theme_editor_source_glyph">Глиф</string>
     <string name="theme_editor_source_foreground">Передний план</string>
     <string name="theme_editor_source_full">Весь значок</string>
-    <string name="theme_editor_glyph_from">Глиф по</string>
-    <string name="theme_editor_brightness">Яркости</string>
-    <string name="theme_editor_shape">Форме</string>
+    <string name="theme_editor_glyph_from">Основа глифа</string>
+    <string name="theme_editor_brightness">Яркость</string>
+    <string name="theme_editor_shape">Форма</string>
     <string name="theme_editor_tones">Тона</string>
     <plurals name="theme_editor_tones_n">
         <item quantity="one">%1$d тон</item>
@@ -519,7 +524,7 @@
     <string name="theme_editor_size">Размер</string>
 
     <!-- Icons settings -->
-    <string name="icon_preview_themed">Каждый значок оформлен в теме и подобран так, чтобы походить на оригинал. Нажмите на значок, чтобы настроить его.</string>
+    <string name="icon_preview_themed">Каждый значок перекрашен под тему и подобран так, чтобы походить на оригинал. Нажмите на значок, чтобы настроить его.</string>
     <string name="icon_preview_off">Тематические значки выключены.</string>
     <plurals name="icon_preview_bias">
         <item quantity="one">Автотема учитывает %1$d настроенный вами значок</item>

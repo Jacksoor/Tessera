@@ -7,13 +7,13 @@
     <!-- Settings -->
     <string name="settings_group_look">Apparence et disposition</string>
     <string name="settings_home_title">Écran d’accueil</string>
-    <string name="settings_home_summary">Grille, libellés, pages</string>
+    <string name="settings_home_summary">Grille, noms, pages</string>
     <string name="settings_dock_title">Dock</string>
     <string name="settings_dock_summary">Colonnes, affichage</string>
     <string name="settings_drawer_title">Tiroir d’applis</string>
-    <string name="settings_drawer_summary">Grille, onglets, libellés</string>
+    <string name="settings_drawer_summary">Grille, onglets, noms</string>
     <string name="settings_folders_title">Dossiers</string>
-    <string name="settings_folders_summary">Libellés et apparence</string>
+    <string name="settings_folders_summary">Noms et apparence</string>
     <string name="settings_icons_title">Icônes et thème</string>
     <string name="settings_icons_summary">Icônes à thème, Material You</string>
     <string name="settings_group_features">Fonctionnalités</string>
@@ -22,7 +22,7 @@
     <string name="settings_default_home_summary">Faire de Tessera votre lanceur</string>
     <string name="settings_about_title">À propos</string>
     <string name="settings_about_summary">Version, langue</string>
-    <string name="settings_group_labels">Libellés</string>
+    <string name="settings_group_labels">Noms</string>
     <string name="settings_hide_app_labels">Masquer le nom des applis</string>
     <string name="settings_hide_app_labels_home_summary">Sur les écrans d’accueil</string>
     <string name="settings_hide_app_labels_drawer_summary">Dans le tiroir d’applis</string>
@@ -43,6 +43,7 @@
     <string name="settings_group_hidden_apps">Applis masquées</string>
     <string name="settings_hidden_app_summary">Appuyez pour la réafficher dans le tiroir</string>
     <string name="settings_group_icons">Icônes</string>
+    <string name="settings_group_icon_preview">Aperçu des icônes</string>
     <string name="settings_themed_icons">Icônes à thème</string>
     <string name="settings_themed_icons_summary">Icônes monochromes teintées avec Material You</string>
     <string name="settings_icon_size">Taille des icônes</string>
@@ -67,7 +68,7 @@
     <string name="import_nova_title">Importer depuis Nova Launcher</string>
     <string name="import_summary">Écrans d’accueil, dock, dossiers, onglets</string>
     <string name="tab_visibility_title">Visibilité des onglets</string>
-    <string name="tab_visibility_summary">Ordre des onglets, onglets privés, masquer de « Toutes », distance d’affichage</string>
+    <string name="tab_visibility_summary">Ordre des onglets, onglets privés, masquer de « Toutes », distance pour afficher</string>
     <string name="sort_apps_title">Trier les applis dans des onglets</string>
     <string name="sort_apps_summary">Suggestions pour les applis nouvelles et non classées</string>
 
@@ -96,13 +97,13 @@
     <string name="feedback_send_again_to">Renvoyer à %1$s</string>
     <string name="feedback_sent_to">Envoyé à %1$s ✓</string>
     <string name="feedback_shake_title">Secouer pour signaler</string>
-    <string name="feedback_shake_summary">Secouez fermement le téléphone quand Tessera est ouvert pour ouvrir l’écran de rapport</string>
+    <string name="feedback_shake_summary">Secouez fermement le téléphone quand Tessera est ouvert pour afficher l’écran de rapport</string>
     <string name="feedback_report_issue">Signaler un problème…</string>
     <string name="feedback_info">Les rapports restent sur ce téléphone (Android/data/app.tessera.launcher/files/feedback) jusqu’à ce que vous les partagiez. « Signaler sur GitHub » montre ce qui sera public, puis ouvre un ticket prérempli. « Partager en image » envoie une image par rapport, qui contient le rapport complet.</string>
     <string name="feedback_info_target">« Envoyer à %1$s » envoie cette image à %1$s.</string>
     <string name="feedback_info_select">Appuyez de manière prolongée sur un rapport pour en sélectionner plusieurs.</string>
     <string name="feedback_saved_reports">Rapports enregistrés (%1$d)</string>
-    <string name="feedback_send_all_unsent">Envoyer tous les non envoyés (%1$d)</string>
+    <string name="feedback_send_all_unsent">Envoyer les rapports non envoyés (%1$d)</string>
     <string name="feedback_no_reports">Aucun rapport pour l’instant.</string>
     <string name="feedback_no_note">(aucune note)</string>
     <string name="feedback_part_crash">plantage</string>
@@ -124,7 +125,7 @@
 
     <!-- Common actions 2 -->
     <string name="action_close">Fermer</string>
-    <string name="action_discard">Ignorer</string>
+    <string name="action_discard">Supprimer</string>
     <string name="action_save">Enregistrer</string>
 
     <!-- Report screen -->
@@ -141,7 +142,7 @@
     <string name="feedback_what_happened">Que s’est-il passé ?</string>
     <string name="feedback_include_log">Joindre le journal</string>
     <string name="feedback_include_log_summary">Logcat du processus de Tessera</string>
-    <string name="feedback_report_privacy">Enregistré uniquement sur ce téléphone. Le nom des applis et des onglets des onglets privés est retiré, y compris de votre note. « Enregistrer et signaler sur GitHub » vous montre d’abord exactement ce qui sera public.</string>
+    <string name="feedback_report_privacy">Enregistré uniquement sur ce téléphone. Les noms des onglets privés et de leurs applis sont retirés, y compris de votre note. « Enregistrer et signaler sur GitHub » vous montre d’abord exactement ce qui sera public.</string>
     <string name="feedback_save_failed">Échec de l’enregistrement : %1$s</string>
     <string name="feedback_preparing">Préparation…</string>
     <string name="feedback_saving">Enregistrement…</string>
@@ -165,6 +166,7 @@
 
     <!-- Folder settings -->
     <string name="folder_default_name">Dossier</string>
+    <string name="tab_default_name">Onglet</string>
     <string name="folder_settings_title">Dossier</string>
     <string name="folder_settings_name">Nom</string>
     <string name="folder_settings_icon_preview">Aperçu de l’icône</string>
@@ -192,7 +194,7 @@
     <string name="tab_visibility_prompt_title">Ouvrir Visibilité des onglets</string>
     <string name="tab_visibility_locked">Les onglets masqués sont protégés. Déverrouillez pour les modifier.</string>
     <string name="tab_visibility_intro">Les onglets privés sont masqués dans le tiroir et se reverrouillent quand le tiroir se ferme ou que l’écran s’éteint. « Masquer ses applis de “Toutes” » retire les applis d’un onglet de la page « Toutes ».</string>
-    <string name="tab_visibility_require_auth">Exiger l’empreinte ou le verrouillage de l’écran pour afficher</string>
+    <string name="tab_visibility_require_auth">Exiger l’empreinte ou le verrouillage de l’écran pour afficher les onglets masqués</string>
     <string name="tab_visibility_require_auth_summary">Demande avant que les onglets masqués n’apparaissent et avant d’ouvrir cette page ou « Applis masquées ».</string>
     <string name="tab_visibility_side">Côté des onglets masqués</string>
     <string name="tab_visibility_side_left">Gauche</string>
@@ -209,7 +211,7 @@
     <string name="tab_visibility_reveal_distance">Distance pour afficher</string>
     <string name="tab_visibility_reveal_distance_summary">Jusqu’où continuer à tirer avant que les onglets masqués n’apparaissent (un geste court ne fait qu’étirer). Les gestes qui partent du bord de l’écran sont le geste Retour du système et ne comptent jamais.</string>
     <string name="action_drag_to_reorder">Faire glisser pour réorganiser</string>
-    <string name="tab_visibility_tab_sensitive">Privé (masqué jusqu’à l’affichage)</string>
+    <string name="tab_visibility_tab_sensitive">Privé (masqué tant qu’il n’est pas affiché)</string>
     <string name="tab_visibility_tab_hide_from_all">Masquer ses applis de « Toutes »</string>
 
     <!-- Reveal lock -->
@@ -332,6 +334,7 @@
     <string name="import_option_replace">Remplacer les écrans d’accueil et le dock</string>
     <string name="import_option_replace_summary">La disposition actuelle sera supprimée</string>
     <string name="import_option_tabs">Importer les onglets</string>
+    <string name="import_option_hidden_apps">Applis masquées</string>
     <string name="import_option_labels">Noms d’applis personnalisés</string>
     <string name="import_option_settings">Affichage des noms, colonnes du tiroir, taille du dock</string>
     <string name="import_tab_none_installed">aucune installée</string>
@@ -341,6 +344,8 @@
         <item quantity="other">%1$d non installées</item>
     </plurals>
     <string name="import_tab_hidden_from_all">masqué de « Toutes »</string>
+    <string name="import_tab_sensitive">privé (masqué tant qu’il n’est pas affiché)</string>
+    <string name="import_tab_private_name">Privé</string>
     <plurals name="import_conflicts">
         <item quantity="one">%1$d appli se trouve dans plusieurs onglets. Tessera garde chaque appli dans un seul onglet : le premier sélectionné dans l’ordre de %2$s.</item>
         <item quantity="many">%1$d d’applis se trouvent dans plusieurs onglets. Tessera garde chaque appli dans un seul onglet : le premier sélectionné dans l’ordre de %2$s.</item>
@@ -419,7 +424,7 @@
     <string name="menu_add_to_home">Ajouter à l’écran d’accueil</string>
     <string name="menu_edit">Modifier</string>
     <string name="menu_hide">Masquer</string>
-    <string name="menu_widget_resize">Redimensionner et déplacer</string>
+    <string name="menu_widget_resize">Taille et position</string>
     <string name="menu_widget_settings">Paramètres du widget</string>
     <string name="menu_remove_folder">Retirer le dossier</string>
     <string name="remove_folder_title">Retirer le dossier ?</string>
@@ -477,7 +482,7 @@
     <string name="theme_editor_source_glyph">Glyphe</string>
     <string name="theme_editor_source_foreground">Premier plan</string>
     <string name="theme_editor_source_full">Icône entière</string>
-    <string name="theme_editor_glyph_from">Glyphe d’après</string>
+    <string name="theme_editor_glyph_from">Source du glyphe</string>
     <string name="theme_editor_brightness">Luminosité</string>
     <string name="theme_editor_shape">Forme</string>
     <string name="theme_editor_tones">Tons</string>
@@ -497,9 +502,9 @@
     <string name="icon_preview_themed">Chaque icône a un thème ajusté pour ressembler à l’original. Appuyez sur une icône pour la régler.</string>
     <string name="icon_preview_off">Les icônes à thème sont désactivées.</string>
     <plurals name="icon_preview_bias">
-        <item quantity="one">Le thème auto s’adapte à votre %1$d icône ajustée</item>
-        <item quantity="many">Le thème auto s’adapte à vos %1$d d’icônes ajustées</item>
-        <item quantity="other">Le thème auto s’adapte à vos %1$d icônes ajustées</item>
+        <item quantity="one">Le thème auto tient compte de %1$d icône ajustée</item>
+        <item quantity="many">Le thème auto tient compte de %1$d d’icônes ajustées</item>
+        <item quantity="other">Le thème auto tient compte de %1$d icônes ajustées</item>
     </plurals>
     <string name="icon_preview_custom">perso</string>
     <string name="custom_icons_title">Icônes personnalisées</string>

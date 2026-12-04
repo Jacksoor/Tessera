@@ -12,6 +12,6 @@
 <li><b>Import</b> deines Layouts aus Sicherungen von NeoLauncher oder Nova Launcher.</li>
 </ul>
 
-<p><b>Datenschutz:</b> Tessera hat keine Internetberechtigung und keine Analyse. Problemberichte bleiben auf deinem Smartphone; „Auf GitHub melden“ zeigt dir genau, was öffentlich wird, bevor es ein vorausgefülltes Issue in deinem Browser öffnet.</p>
+<p><b>Datenschutz:</b> Tessera hat keine Internetberechtigung und keine Analysefunktionen. Problemberichte bleiben auf deinem Smartphone; „Auf GitHub melden“ zeigt dir genau, was öffentlich wird, bevor es ein vorausgefülltes Issue in deinem Browser öffnet.</p>
 
 <p>Tessera muss alle installierten Apps sehen (QUERY_ALL_PACKAGES), weil ein Launcher jede App auflistet, die du öffnen kannst.</p>

@@ -163,7 +163,7 @@ object NovaImportMapper {
                 type == "TAB_APPS" -> Unit // Nova's own "Apps" tab = Tessera's built-in All
                 "HIDDEN" in type -> hidden += members
                 else -> tabs += ImportedTab(
-                    name = g.title?.takeIf { it.isNotBlank() } ?: if ("FOLDER" in type) "Folder" else "Tab",
+                    name = g.title?.takeIf { it.isNotBlank() }.orEmpty(),
                     apps = members,
                     hideFromAllApps = g.hideApps,
                     origin = if ("FOLDER" in type) ImportedTabOrigin.DRAWER_FOLDER else ImportedTabOrigin.CUSTOM_TAB,

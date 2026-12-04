@@ -1,4 +1,4 @@
-<p>O Tessera é um app de tela inicial (launcher) que deixa as coisas onde você colocou. Feito com o Material You, para Android 13 e versões mais recentes.</p>
+<p>O Tessera é um app de tela inicial (launcher) que deixa as coisas onde você as colocou. Feito com o Material You, para Android 13 e versões mais recentes.</p>
 
 <ul>
 <li><b>Uma grade em todo lugar:</b> as páginas iniciais e a gaveta de apps usam a mesma grade. Cada página inicial tem as próprias linhas e colunas, com uma prévia ao vivo enquanto você muda.</li>

@@ -1,5 +1,6 @@
 package app.tessera.launcher.widgets
 
+import app.tessera.logic.util.LabelOrder
 import app.tessera.launcher.R
 import androidx.compose.ui.res.stringResource
 import android.appwidget.AppWidgetProviderInfo
@@ -142,7 +143,7 @@ fun WidgetPicker(onPick: (AppWidgetProviderInfo) -> Unit) {
                 .map { (pkg, list) ->
                     val label = runCatching { pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString() }.getOrDefault(pkg)
                     WidgetGroup(label, pkg, list)
-                }.sortedBy { it.label.lowercase() }
+                }.sortedWith(compareBy(LabelOrder.comparator()) { it.label })
         }
     }
     LazyColumn(Modifier.fillMaxWidth().heightIn(max = 640.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 32.dp)) {

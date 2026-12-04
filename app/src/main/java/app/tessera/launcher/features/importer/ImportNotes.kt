@@ -1,8 +1,18 @@
 package app.tessera.launcher.features.importer
 
+import app.tessera.logic.neo.ImportedTabOrigin
 import android.content.Context
 import app.tessera.launcher.R
 import app.tessera.logic.neo.ImportNote
+
+/** Name for a drawer group the backup left untitled, by where it came from. */
+fun untitledName(context: Context, origin: ImportedTabOrigin): String = context.getString(
+    when (origin) {
+        ImportedTabOrigin.DRAWER_FOLDER -> R.string.folder_default_name
+        ImportedTabOrigin.PROTECTED_APPS -> R.string.import_tab_private_name
+        ImportedTabOrigin.CUSTOM_TAB, ImportedTabOrigin.FLOWERPOT -> R.string.tab_default_name
+    },
+)
 
 /** Words the import notes from :logic in the user's language. */
 object ImportNotes {

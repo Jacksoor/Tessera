@@ -19,7 +19,7 @@
     <string name="settings_group_features">Funciones</string>
     <string name="settings_group_other">Otros</string>
     <string name="settings_default_home_title">Aplicación de inicio predeterminada</string>
-    <string name="settings_default_home_summary">Usar Tessera como launcher</string>
+    <string name="settings_default_home_summary">Usar Tessera como aplicación de inicio</string>
     <string name="settings_about_title">Información</string>
     <string name="settings_about_summary">Versión, idioma</string>
     <string name="settings_group_labels">Nombres</string>
@@ -43,6 +43,7 @@
     <string name="settings_group_hidden_apps">Aplicaciones ocultas</string>
     <string name="settings_hidden_app_summary">Toca para volver a mostrarla en el cajón</string>
     <string name="settings_group_icons">Iconos</string>
+    <string name="settings_group_icon_preview">Vista previa de los iconos</string>
     <string name="settings_themed_icons">Iconos temáticos</string>
     <string name="settings_themed_icons_summary">Iconos monocromos teñidos con Material You</string>
     <string name="settings_icon_size">Tamaño de los iconos</string>
@@ -68,7 +69,7 @@
     <string name="import_summary">Pantallas de inicio, dock, carpetas, pestañas</string>
     <string name="tab_visibility_title">Visibilidad de pestañas</string>
     <string name="tab_visibility_summary">Orden de pestañas, pestañas privadas, ocultar de «Todas», distancia para mostrar</string>
-    <string name="sort_apps_title">Ordenar aplicaciones en pestañas</string>
+    <string name="sort_apps_title">Clasificar aplicaciones en pestañas</string>
     <string name="sort_apps_summary">Sugerencias para aplicaciones nuevas y sin clasificar</string>
 
     <!-- Common actions -->
@@ -98,14 +99,14 @@
     <string name="feedback_shake_title">Agitar para informar</string>
     <string name="feedback_shake_summary">Agita el teléfono con fuerza con Tessera abierto para abrir la pantalla de informe</string>
     <string name="feedback_report_issue">Informar de un problema…</string>
-    <string name="feedback_info">Los informes se quedan en este teléfono (Android/data/app.tessera.launcher/files/feedback) hasta que los compartas. «Informar en GitHub» muestra qué será público y después abre una incidencia rellenada. «Compartir como imagen» envía una imagen por informe con el informe completo incrustado.</string>
+    <string name="feedback_info">Los informes se quedan en este teléfono (Android/data/app.tessera.launcher/files/feedback) hasta que los compartas. «Informar en GitHub» muestra qué será público y después abre una incidencia ya rellenada. «Compartir como imagen» envía una imagen por informe con el informe completo incrustado.</string>
     <string name="feedback_info_target">«Enviar a %1$s» envía esa imagen a %1$s.</string>
     <string name="feedback_info_select">Mantén pulsado un informe para seleccionar varios.</string>
     <string name="feedback_saved_reports">Informes guardados (%1$d)</string>
     <string name="feedback_send_all_unsent">Enviar todos los no enviados (%1$d)</string>
     <string name="feedback_no_reports">Aún no hay informes.</string>
     <string name="feedback_no_note">(sin nota)</string>
-    <string name="feedback_part_crash">cierre</string>
+    <string name="feedback_part_crash">fallo</string>
     <string name="feedback_part_screenshot">captura</string>
     <string name="feedback_part_log">registro</string>
     <string name="feedback_report_on_github">Informar en GitHub</string>
@@ -131,10 +132,10 @@
     <string name="feedback_saved_snackbar">Informe guardado (%1$s) · Ajustes › Informes de problemas</string>
     <string name="feedback_report_title">Informar de un problema</string>
     <string name="feedback_captured">Capturado a las %1$s · %2$s</string>
-    <string name="feedback_trigger_shake">agitar</string>
+    <string name="feedback_trigger_shake">al agitar</string>
     <string name="feedback_trigger_settings">Ajustes › Informar de un problema</string>
-    <string name="feedback_trigger_crash">cierre en la ejecución anterior</string>
-    <string name="feedback_crash_attached">Cierre adjunto (crash.txt)</string>
+    <string name="feedback_trigger_crash">fallo en la ejecución anterior</string>
+    <string name="feedback_crash_attached">Informe de fallo adjunto (crash.txt)</string>
     <string name="feedback_screenshot">Captura de pantalla</string>
     <string name="feedback_no_screenshot">Sin captura de pantalla.</string>
     <string name="feedback_no_screenshot_sensitive">Sin captura de pantalla: había una pestaña privada desbloqueada (visible) al empezar el informe</string>
@@ -165,6 +166,7 @@
 
     <!-- Folder settings -->
     <string name="folder_default_name">Carpeta</string>
+    <string name="tab_default_name">Pestaña</string>
     <string name="folder_settings_title">Carpeta</string>
     <string name="folder_settings_name">Nombre</string>
     <string name="folder_settings_icon_preview">Vista previa del icono</string>
@@ -193,12 +195,12 @@
     <string name="tab_visibility_locked">Las pestañas ocultas están protegidas. Desbloquea para cambiarlas.</string>
     <string name="tab_visibility_intro">Las pestañas privadas están ocultas en el cajón y se vuelven a bloquear cuando el cajón se cierra o la pantalla se apaga. «Ocultar sus aplicaciones de “Todas”» deja las aplicaciones de una pestaña fuera de la página «Todas».</string>
     <string name="tab_visibility_require_auth">Pedir huella o bloqueo de pantalla para mostrar</string>
-    <string name="tab_visibility_require_auth_summary">Pregunta antes de que aparezcan las pestañas ocultas y antes de abrir esta página o «Aplicaciones ocultas».</string>
+    <string name="tab_visibility_require_auth_summary">Se pide la huella o el bloqueo de pantalla antes de que aparezcan las pestañas ocultas y antes de abrir esta página o «Aplicaciones ocultas».</string>
     <string name="tab_visibility_side">Lado de las pestañas ocultas</string>
     <string name="tab_visibility_side_left">Izquierda</string>
     <string name="tab_visibility_side_right">Derecha</string>
-    <string name="tab_visibility_side_left_hint">Antes de «Todas». Muéstralas tirando hacia la derecha en la primera pestaña o en la primera página de inicio.</string>
-    <string name="tab_visibility_side_right_hint">Después de la última pestaña. Muéstralas tirando hacia la izquierda en la última pestaña o en la última página de inicio.</string>
+    <string name="tab_visibility_side_left_hint">Antes de «Todas». Muéstralas deslizando hacia la derecha en la primera pestaña o en la primera página de inicio.</string>
+    <string name="tab_visibility_side_right_hint">Después de la última pestaña. Muéstralas deslizando hacia la izquierda en la última pestaña o en la última página de inicio.</string>
     <string name="tab_visibility_no_tabs">Aún no hay pestañas.</string>
     <string name="tab_visibility_order_hint">Arrastra ≡ (o mantén pulsada una pestaña) para cambiar el orden. Arrastra el grupo «Pestañas privadas» por encima o por debajo de las pestañas para ponerlo antes de «Todas» o después de la última pestaña.</string>
     <string name="tab_visibility_tabs_after_all">Pestañas (después de «Todas»)</string>
@@ -207,7 +209,7 @@
     <string name="tab_visibility_group_before_all">antes de «Todas»</string>
     <string name="tab_visibility_group_after_last">tras la última pestaña</string>
     <string name="tab_visibility_reveal_distance">Distancia para mostrar</string>
-    <string name="tab_visibility_reveal_distance_summary">Cuánto hay que seguir tirando para que aparezcan las pestañas ocultas (un tirón corto solo estira). Los gestos que empiezan en el borde de la pantalla son el gesto Atrás del sistema y nunca cuentan.</string>
+    <string name="tab_visibility_reveal_distance_summary">Cuánto hay que seguir deslizando para que aparezcan las pestañas ocultas (si deslizas poco, la lista solo se estira). Los gestos que empiezan en el borde de la pantalla son el gesto Atrás del sistema y nunca cuentan.</string>
     <string name="action_drag_to_reorder">Arrastrar para reordenar</string>
     <string name="tab_visibility_tab_sensitive">Privada (oculta hasta mostrarla)</string>
     <string name="tab_visibility_tab_hide_from_all">Ocultar sus aplicaciones de «Todas»</string>
@@ -253,22 +255,22 @@
     <string name="action_create">Crear</string>
     <string name="action_skip">Omitir</string>
     <plurals name="sort_apps_count">
-        <item quantity="one">%1$d aplicación por ordenar</item>
-        <item quantity="many">%1$d aplicaciones por ordenar</item>
-        <item quantity="other">%1$d aplicaciones por ordenar</item>
+        <item quantity="one">%1$d aplicación por clasificar</item>
+        <item quantity="many">%1$d aplicaciones por clasificar</item>
+        <item quantity="other">%1$d aplicaciones por clasificar</item>
     </plurals>
     <plurals name="sort_accept_suggestions">
         <item quantity="one">Aceptar %1$d sugerencia</item>
         <item quantity="many">Aceptar %1$d sugerencias</item>
         <item quantity="other">Aceptar %1$d sugerencias</item>
     </plurals>
-    <string name="sort_all_sorted">Todas las aplicaciones están ordenadas. 🎉</string>
+    <string name="sort_all_sorted">Todas las aplicaciones están clasificadas. 🎉</string>
     <string name="badge_new">nueva</string>
     <string name="sort_new_tab_chip">+ %1$s</string>
     <plurals name="new_apps_chip">
-        <item quantity="one">%1$d aplicación nueva · Ordenar</item>
-        <item quantity="many">%1$d aplicaciones nuevas · Ordenar</item>
-        <item quantity="other">%1$d aplicaciones nuevas · Ordenar</item>
+        <item quantity="one">%1$d aplicación nueva · Clasificar</item>
+        <item quantity="many">%1$d aplicaciones nuevas · Clasificar</item>
+        <item quantity="other">%1$d aplicaciones nuevas · Clasificar</item>
     </plurals>
 
     <!-- Import -->
@@ -332,6 +334,7 @@
     <string name="import_option_replace">Sustituir pantallas de inicio y dock</string>
     <string name="import_option_replace_summary">Se eliminará el diseño actual</string>
     <string name="import_option_tabs">Importar pestañas</string>
+    <string name="import_option_hidden_apps">Aplicaciones ocultas</string>
     <string name="import_option_labels">Nombres personalizados de aplicaciones</string>
     <string name="import_option_settings">Visibilidad de nombres, columnas del cajón, tamaño del dock</string>
     <string name="import_tab_none_installed">ninguna instalada</string>
@@ -341,6 +344,8 @@
         <item quantity="other">%1$d no instaladas</item>
     </plurals>
     <string name="import_tab_hidden_from_all">oculta de «Todas»</string>
+    <string name="import_tab_sensitive">privada (oculta hasta mostrarla)</string>
+    <string name="import_tab_private_name">Privada</string>
     <plurals name="import_conflicts">
         <item quantity="one">%1$d aplicación está en varias pestañas. Tessera deja cada aplicación en una sola pestaña: la primera seleccionada según el orden de %2$s.</item>
         <item quantity="many">%1$d aplicaciones están en varias pestañas. Tessera deja cada aplicación en una sola pestaña: la primera seleccionada según el orden de %2$s.</item>
@@ -501,7 +506,7 @@
         <item quantity="many">El tema automático se adapta a tus %1$d iconos ajustados</item>
         <item quantity="other">El tema automático se adapta a tus %1$d iconos ajustados</item>
     </plurals>
-    <string name="icon_preview_custom">propio</string>
+    <string name="icon_preview_custom">ajustado</string>
     <string name="custom_icons_title">Iconos personalizados</string>
     <string name="custom_icons_count">Iconos personalizados: %1$d</string>
     <string name="custom_icons_how">Mantén pulsada una aplicación › Editar › Elegir icono</string>

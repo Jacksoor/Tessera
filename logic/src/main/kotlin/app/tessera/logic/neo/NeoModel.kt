@@ -76,6 +76,7 @@ data class ImportedPage(val index: Int, val columns: Int, val rows: Int, val ite
 enum class ImportedTabOrigin { CUSTOM_TAB, DRAWER_FOLDER, FLOWERPOT, PROTECTED_APPS }
 
 data class ImportedTab(
+    /** The tab's name from the backup; empty when it has none (the app names it, see [NeoImportMapper.nameUntitled]). */
     val name: String,
     /** In Neo the tab content is a set; we keep it sorted by component for determinism. */
     val apps: List<NeoComponent>,
@@ -85,7 +86,9 @@ data class ImportedTab(
     val origin: ImportedTabOrigin = ImportedTabOrigin.CUSTOM_TAB,
     /** Suggested default for the import UI checkbox. */
     val selectedByDefault: Boolean = true,
-)
+) {
+    val isUntitled: Boolean get() = name.isBlank()
+}
 
 /** An app that Neo had in several tabs. Tessera membership is exclusive: it stays in [keptIn] (first by Neo order). */
 data class TabConflict(val component: NeoComponent, val keptIn: String, val removedFrom: List<String>)

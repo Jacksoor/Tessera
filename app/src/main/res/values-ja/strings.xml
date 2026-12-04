@@ -34,7 +34,7 @@
     <string name="settings_rows">行</string>
     <string name="settings_home_grid_hint">ページごとにグリッドを設定できます。空いている場所を長押し → ページのグリッドボタン。</string>
     <string name="settings_show_dock">ドックを表示</string>
-    <string name="settings_show_dock_summary">全ページの下部に固定される列</string>
+    <string name="settings_show_dock_summary">全ページの下部に固定される行</string>
     <string name="settings_group_scrolling">スクロール</string>
     <string name="settings_continuous_scrolling">連続スクロール</string>
     <string name="settings_continuous_scrolling_on">慣性付きのなめらかなリスト</string>
@@ -43,6 +43,7 @@
     <string name="settings_group_hidden_apps">非表示のアプリ</string>
     <string name="settings_hidden_app_summary">タップするとアプリ一覧に再表示</string>
     <string name="settings_group_icons">アイコン</string>
+    <string name="settings_group_icon_preview">アイコンのプレビュー</string>
     <string name="settings_themed_icons">テーマアイコン</string>
     <string name="settings_themed_icons_summary">Material You の色で着色したモノクロアイコン</string>
     <string name="settings_icon_size">アイコンのサイズ</string>
@@ -135,7 +136,7 @@
     <string name="feedback_what_happened">何が起きましたか？</string>
     <string name="feedback_include_log">ログを含める</string>
     <string name="feedback_include_log_summary">Tessera 自身のプロセスの Logcat</string>
-    <string name="feedback_report_privacy">このスマートフォンにのみ保存されます。プライベートタブ内のアプリ名とタブ名は、メモからも除かれます。「保存して GitHub で報告」では、公開される内容を事前に正確に確認できます。</string>
+    <string name="feedback_report_privacy">このスマートフォンにのみ保存されます。プライベートタブ内のアプリ名とタブ名は、メモも含めてレポートから除かれます。「保存して GitHub で報告」では、公開される内容を事前に正確に確認できます。</string>
     <string name="feedback_save_failed">保存できませんでした: %1$s</string>
     <string name="feedback_preparing">準備中…</string>
     <string name="feedback_saving">保存中…</string>
@@ -159,6 +160,7 @@
 
     <!-- Folder settings -->
     <string name="folder_default_name">フォルダ</string>
+    <string name="tab_default_name">タブ</string>
     <string name="folder_settings_title">フォルダ</string>
     <string name="folder_settings_name">名前</string>
     <string name="folder_settings_icon_preview">アイコンのプレビュー</string>
@@ -169,7 +171,7 @@
     <string name="folder_settings_preview_count">プレビューするアプリ数: %1$d</string>
 
     <!-- Home pages -->
-    <string name="home_page_is_home">ホームページ</string>
+    <string name="home_page_is_home">ホームに設定中</string>
     <string name="home_page_make_home">このページをホームにする</string>
 
     <!-- Drawer tab menu -->
@@ -183,7 +185,7 @@
     <string name="tab_delete_text">タブが削除されます。タブ内のアプリはインストールされたままで、「すべて」に再び表示されます。</string>
 
     <!-- Tab visibility -->
-    <string name="tab_visibility_prompt_title">タブの表示を開く</string>
+    <string name="tab_visibility_prompt_title">「タブの表示」を開く</string>
     <string name="tab_visibility_locked">非表示のタブは保護されています。変更するにはロックを解除してください。</string>
     <string name="tab_visibility_intro">プライベートタブはアプリ一覧で非表示になり、アプリ一覧を閉じるか画面が消えると再びロックされます。「アプリを『すべて』に表示しない」をオンにすると、そのタブのアプリは「すべて」ページに表示されません。</string>
     <string name="tab_visibility_require_auth">表示時に指紋認証または画面ロックを要求</string>
@@ -191,8 +193,8 @@
     <string name="tab_visibility_side">非表示のタブの位置</string>
     <string name="tab_visibility_side_left">左</string>
     <string name="tab_visibility_side_right">右</string>
-    <string name="tab_visibility_side_left_hint">「すべて」の前。最初のタブか最初のホームページで右に引くと表示されます。</string>
-    <string name="tab_visibility_side_right_hint">最後のタブの後。最後のタブか最後のホームページで左に引くと表示されます。</string>
+    <string name="tab_visibility_side_left_hint">「すべて」の前。最初のタブか、ホーム画面の最初のページで右に引くと表示されます。</string>
+    <string name="tab_visibility_side_right_hint">最後のタブの後。最後のタブか、ホーム画面の最後のページで左に引くと表示されます。</string>
     <string name="tab_visibility_no_tabs">タブはまだありません。</string>
     <string name="tab_visibility_order_hint">≡ をドラッグ（またはタブを長押し）して順序を変更します。「プライベートタブ」グループをタブの上か下にドラッグすると、「すべて」の前か最後のタブの後に配置されます。</string>
     <string name="tab_visibility_tabs_after_all">タブ（「すべて」の後）</string>
@@ -203,7 +205,7 @@
     <string name="tab_visibility_reveal_distance">表示に必要な引き幅</string>
     <string name="tab_visibility_reveal_distance_summary">非表示のタブが現れるまでに引き続ける距離です（短く引くと伸びるだけです）。画面の端から始めた操作はシステムの「戻る」ジェスチャーとなり、カウントされません。</string>
     <string name="action_drag_to_reorder">ドラッグして並べ替え</string>
-    <string name="tab_visibility_tab_sensitive">プライベート（表示操作まで非表示）</string>
+    <string name="tab_visibility_tab_sensitive">プライベート（引き出すまで非表示）</string>
     <string name="tab_visibility_tab_hide_from_all">アプリを「すべて」に表示しない</string>
 
     <!-- Reveal lock -->
@@ -253,7 +255,7 @@
         <item quantity="other">%1$d 件の候補を適用</item>
     </plurals>
     <string name="sort_all_sorted">すべてのアプリを整理しました 🎉</string>
-    <string name="badge_new">新規</string>
+    <string name="badge_new">NEW</string>
     <string name="sort_new_tab_chip">+ %1$s</string>
     <plurals name="new_apps_chip">
         <item quantity="other">新しいアプリ %1$d 個 · 整理</item>
@@ -266,7 +268,7 @@
     <string name="import_error_not_nova">Nova Launcher のバックアップではありません（ランチャーのデータベースが見つかりません）</string>
     <string name="import_neo_intro">NeoLauncher のバックアップ（.zbk）から、ホーム画面、ドック、フォルダ、タブをインポートします。NeoLauncher の Settings → Backups で「Home screen」と「Settings」をオンにして作成してください。</string>
     <string name="import_nova_intro">Nova Launcher のバックアップ（.novabackup）から、ホーム画面、ドック、フォルダ、タブ、非表示のアプリをインポートします。Nova Settings → Backup &amp; import settings → Backup で作成してください。</string>
-    <string name="import_choose_file">バックアップ ファイルを選択</string>
+    <string name="import_choose_file">バックアップファイルを選択</string>
     <string name="import_reading">バックアップを読み込み中…</string>
     <string name="import_importing">インポート中…</string>
     <string name="import_finished">インポートが完了しました</string>
@@ -304,15 +306,18 @@
     <string name="import_option_replace">ホーム画面とドックを置き換える</string>
     <string name="import_option_replace_summary">現在のレイアウトは削除されます</string>
     <string name="import_option_tabs">タブをインポート</string>
+    <string name="import_option_hidden_apps">非表示のアプリ</string>
     <string name="import_option_labels">アプリのカスタム名</string>
     <string name="import_option_settings">ラベルの表示、アプリ一覧の列数、ドックのサイズ</string>
-    <string name="import_tab_none_installed">インストール済みなし</string>
+    <string name="import_tab_none_installed">インストール済みのアプリなし</string>
     <plurals name="import_tab_not_installed">
         <item quantity="other">%1$d 個が未インストール</item>
     </plurals>
     <string name="import_tab_hidden_from_all">「すべて」に非表示</string>
+    <string name="import_tab_sensitive">プライベート（引き出すまで非表示）</string>
+    <string name="import_tab_private_name">プライベート</string>
     <plurals name="import_conflicts">
-        <item quantity="other">%1$d 個のアプリが複数のタブに入っています。Tessera では各アプリを 1 つのタブにまとめます（%2$s の順で最初に選択されたタブ）。</item>
+        <item quantity="other">%1$d 個のアプリが複数のタブに入っています。Tessera では各アプリを 1 つのタブにだけ残します（%2$s の順で最初に選択されたタブ）。</item>
     </plurals>
     <string name="import_show_list">リストを表示</string>
     <string name="import_hide_list">リストを非表示</string>
@@ -409,7 +414,7 @@
     <string name="edit_app_adjust_theming_custom">テーマを調整 · カスタム</string>
     <string name="edit_app_choose_icon">アイコンを選択</string>
     <string name="edit_app_reset_icon">アイコンをリセット</string>
-    <string name="edit_app_label">ラベル</string>
+    <string name="edit_app_label">名前</string>
     <string name="page_grid_title">ページのグリッド</string>
     <plurals name="page_grid_misfits">
         <item quantity="other">%1$d 個のアイテムが空いているセルに移動されます</item>
@@ -429,7 +434,7 @@
     <string name="theme_editor_source_glyph">アプリのグリフ</string>
     <string name="theme_editor_source_foreground">前景</string>
     <string name="theme_editor_source_full">アイコン全体</string>
-    <string name="theme_editor_glyph_from">グリフの抽出</string>
+    <string name="theme_editor_glyph_from">グリフの抽出元</string>
     <string name="theme_editor_brightness">明るさ</string>
     <string name="theme_editor_shape">形状</string>
     <string name="theme_editor_tones">トーン</string>
@@ -450,8 +455,8 @@
         <item quantity="other">自動テーマは、調整した %1$d 個のアイコンを学習しています</item>
     </plurals>
     <string name="icon_preview_custom">カスタム</string>
-    <string name="custom_icons_title">カスタム アイコン</string>
-    <string name="custom_icons_count">カスタム アイコン: %1$d</string>
+    <string name="custom_icons_title">カスタムアイコン</string>
+    <string name="custom_icons_count">カスタムアイコン: %1$d</string>
     <string name="custom_icons_how">アプリを長押し › 編集 › アイコンを選択</string>
     <plurals name="custom_icons_broken">
         <item quantity="other">%1$d 個を読み込めません · タップして確認・リセット</item>
@@ -459,9 +464,9 @@
     <string name="custom_icons_tap">タップして確認・リセット</string>
     <string name="custom_icons_unreadable">画像を読み込めません · 通常のアイコンを表示中</string>
     <string name="custom_icons_not_installed">アプリがインストールされていません</string>
-    <string name="custom_icons_gone_one">カスタム アイコンの画像が見つかりません · 設定 › アイコンとテーマ を確認してください</string>
+    <string name="custom_icons_gone_one">カスタムアイコンの画像が見つかりません · 「設定 › アイコンとテーマ」を確認してください</string>
     <plurals name="custom_icons_gone">
-        <item quantity="other">カスタム アイコンの画像 %1$d 個が見つかりません · 設定 › アイコンとテーマ を確認してください</item>
+        <item quantity="other">カスタムアイコンの画像 %1$d 個が見つかりません · 「設定 › アイコンとテーマ」を確認してください</item>
     </plurals>
 
     <!-- Widgets and pinning -->

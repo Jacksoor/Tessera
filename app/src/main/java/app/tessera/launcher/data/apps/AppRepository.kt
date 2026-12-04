@@ -1,5 +1,6 @@
 package app.tessera.launcher.data.apps
 
+import app.tessera.logic.util.LabelOrder
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.ApplicationInfo
@@ -121,8 +122,20 @@ class AppRepository(
         override fun onPackagesUnsuspended(p: Array<out String>, user: UserHandle) = reload()
     }
 
+    /** Locales the labels were loaded in; app names come in Tessera's language (per-app or system). */
+    @Volatile private var labelLocales = context.resources.configuration.locales
+
     init {
         launcherApps.registerCallback(callback, Handler(Looper.getMainLooper()))
+        // Tessera's language changed (per-app language or the system's): load the names again in it.
+        // A configuration change covers both; the broadcast is a fallback for the system language.
+        context.registerComponentCallbacks(object : android.content.ComponentCallbacks {
+            override fun onConfigurationChanged(newConfig: android.content.res.Configuration) = reloadIfLocaleChanged(newConfig.locales)
+            @Deprecated("Deprecated in Java") override fun onLowMemory() = Unit
+        })
+        context.registerReceiver(object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: Context, i: android.content.Intent) = reloadIfLocaleChanged(context.resources.configuration.locales)
+        }, android.content.IntentFilter(android.content.Intent.ACTION_LOCALE_CHANGED), Context.RECEIVER_NOT_EXPORTED)
         scope.launch(Dispatchers.IO) {
             db.newApps().observeAll().collect { l -> _newKeys.value = l.map { AppKey(it.componentKey, it.userSerial) }.toSet() }
         }
@@ -160,6 +173,12 @@ class AppRepository(
 
     fun find(key: AppKey): AppInfo? = _apps.value.firstOrNull { it.key == key }
 
+    private fun reloadIfLocaleChanged(locales: android.os.LocaleList) {
+        if (locales == labelLocales) return
+        labelLocales = locales
+        reload()
+    }
+
     fun reload() {
         scope.launch(Dispatchers.IO) {
             val me = Process.myUserHandle()
@@ -178,7 +197,7 @@ class AppRepository(
                     )
                 }
             }.filter { it.packageName != context.packageName }
-                .sortedBy { it.label.lowercase() }
+                .sortedWith(compareBy(LabelOrder.comparator()) { it.label })
             _apps.value = list
         }
     }

@@ -225,7 +225,7 @@ private fun PreviewContent(
                                     }
                                 },
                                 when {
-                                    t.sensitive -> stringResource(R.string.tab_visibility_tab_sensitive)
+                                    t.sensitive -> stringResource(R.string.import_tab_sensitive)
                                     t.hideFromAllApps -> stringResource(R.string.import_tab_hidden_from_all)
                                     else -> null
                                 },
@@ -257,7 +257,7 @@ private fun PreviewContent(
                 }
             }
         }
-        OptionRow(stringResource(R.string.settings_group_hidden_apps), null, options.importHidden, l.hiddenApps.isNotEmpty()) { onOptions(options.copy(importHidden = it)) }
+        OptionRow(stringResource(R.string.import_option_hidden_apps), null, options.importHidden, l.hiddenApps.isNotEmpty()) { onOptions(options.copy(importHidden = it)) }
         OptionRow(stringResource(R.string.import_option_labels), null, options.importLabels, l.customLabels.isNotEmpty()) { onOptions(options.copy(importLabels = it)) }
         OptionRow(stringResource(R.string.import_option_settings), null, options.importSettings, p.hasPrefs) { onOptions(options.copy(importSettings = it)) }
 

@@ -97,7 +97,7 @@ class NeoImporter(private val context: Context) {
         }
         val dbName = NeoImportMapper.chooseDatabase(dbFiles.keys, zip.prefs, rowCounts, lastModified)
         val rows = dbName?.let { readFavorites(dbFiles.getValue(it)) }.orEmpty()
-        val layout = NeoImportMapper.map(NeoBackup(zip.meta, rows, zip.prefs, zip.legacyPrefs))
+        val layout = NeoImportMapper.nameUntitled(NeoImportMapper.map(NeoBackup(zip.meta, rows, zip.prefs, zip.legacyPrefs))) { untitledName(context, it) }
 
         val missing = components(layout).filter { resolve(it) == null }.map { it.flattened }.distinct().sorted()
         val conflicts = layout.tabConflicts.map { c ->

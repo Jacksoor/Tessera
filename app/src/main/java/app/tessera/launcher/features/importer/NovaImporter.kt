@@ -8,6 +8,7 @@ import android.net.Uri
 import app.tessera.launcher.graph
 import app.tessera.logic.nova.NovaDbParser
 import app.tessera.logic.nova.NovaImportMapper
+import app.tessera.logic.neo.NeoImportMapper
 import app.tessera.logic.nova.NovaZip
 import app.tessera.logic.nova.SqlSource
 import kotlinx.coroutines.Dispatchers
@@ -41,7 +42,7 @@ class NovaImporter(private val context: Context) {
             db.close()
             dir.deleteRecursively() // everything needed is in memory now; don't keep a copy of the backup
         }
-        val mapped = NovaImportMapper.map(backup)
+        val mapped = NeoImportMapper.nameUntitled(NovaImportMapper.map(backup)) { untitledName(context, it) }
 
         // Nova's drawer table caches every app's title: keep only labels that differ from the app's own
         val labels = mapped.customLabels.filter { (c, label) ->

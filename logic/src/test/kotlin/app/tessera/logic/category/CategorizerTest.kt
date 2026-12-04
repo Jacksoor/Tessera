@@ -64,6 +64,38 @@ class CategorizerTest {
     }
 
     @Test
+    fun tabNamedAfterAnotherCategoryIsNotASynonymMatch() {
+        val de: (AppCategory) -> String = {
+            when (it) {
+                AppCategory.NEWS -> "Nachrichten"
+                AppCategory.UTILITIES -> "Tools"
+                AppCategory.SOCIAL -> "Soziale Netzwerke"
+                AppCategory.PRODUCTIVITY -> "Produktivität"
+                else -> it.defaultTabName
+            }
+        }
+        val germanTabs = listOf(TabDescriptor(1, "Nachrichten", emptySet()), TabDescriptor(2, "Tools", emptySet()))
+        // "nachrichten" is a SOCIAL synonym and "tools" a PRODUCTIVITY one, but these tabs are News and Utilities
+        val social = Categorizer.suggest(AppDescriptor("org.thoughtcrime.securesms", "Signal", Categorizer.CATEGORY_SOCIAL), germanTabs, de)!!
+        assertNull(social.tabId)
+        assertEquals("Soziale Netzwerke", social.tabName)
+        val work = Categorizer.suggest(AppDescriptor("com.example.office", "Office", Categorizer.CATEGORY_PRODUCTIVITY), germanTabs, de)!!
+        assertNull(work.tabId)
+        assertEquals("Produktivität", work.tabName)
+        assertEquals(1L, Categorizer.suggest(AppDescriptor("com.example.n", "N", Categorizer.CATEGORY_NEWS), germanTabs, de)!!.tabId)
+        // the same synonyms still match tabs that aren't another category's name
+        val chat = listOf(TabDescriptor(3, "Chat", emptySet()))
+        assertEquals(3L, Categorizer.suggest(AppDescriptor("org.thoughtcrime.securesms", "Signal", Categorizer.CATEGORY_SOCIAL), chat, de)!!.tabId)
+    }
+
+    @Test
+    fun localNameMatchesPartially() {
+        val es: (AppCategory) -> String = { if (it == AppCategory.GAMES) "Juegos" else it.defaultTabName }
+        val tabs = listOf(TabDescriptor(5, "Juegos y más", emptySet()))
+        assertEquals(5L, Categorizer.suggest(AppDescriptor("com.foo", "Foo", Categorizer.CATEGORY_GAME), tabs, es)!!.tabId)
+    }
+
+    @Test
     fun sensitiveTabsNeverSuggested() {
         val s = Categorizer.suggest(AppDescriptor("com.example.other", "Other"), tabs)
         assertNull(s?.tabId)

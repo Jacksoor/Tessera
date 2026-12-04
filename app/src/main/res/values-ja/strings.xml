@@ -164,8 +164,8 @@
     <string name="folder_settings_icon_preview">アイコンのプレビュー</string>
     <string name="folder_preview_grid">グリッド</string>
     <string name="folder_preview_stack">重ねる</string>
-    <string name="folder_preview_exact">配置どおり</string>
-    <string name="folder_preview_exact_hint">配置どおり: 開いたフォルダの並びを、すき間も含めてそのままプレビューします。</string>
+    <string name="folder_preview_exact">そのまま</string>
+    <string name="folder_preview_exact_hint">そのまま: 開いたフォルダの並びを、すき間も含めてそのままプレビューします。</string>
     <string name="folder_settings_preview_count">プレビューするアプリ数: %1$d</string>
 
     <!-- Home pages -->
@@ -370,6 +370,7 @@
 
     <!-- App and item menus, drop zones -->
     <string name="menu_app_info">アプリ情報</string>
+    <string name="drop_app_info">アプリ情報</string>
     <string name="menu_uninstall">アンインストール</string>
     <string name="menu_add_to_home">ホーム画面に追加</string>
     <string name="menu_edit">編集</string>

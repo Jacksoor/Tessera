@@ -56,7 +56,7 @@
 
     <!-- Folders -->
     <string name="folder_menu_settings">Настройки папки</string>
-    <string name="folder_menu_tidy">Упорядочить (убрать пропуски)</string>
+    <string name="folder_menu_tidy">Убрать пропуски</string>
     <string name="folder_tidied_toast">Папка упорядочена</string>
     <string name="folder_menu_remove_app">Убрать из папки</string>
 
@@ -436,6 +436,7 @@
 
     <!-- App and item menus, drop zones -->
     <string name="menu_app_info">О приложении</string>
+    <string name="drop_app_info">О приложении</string>
     <string name="menu_uninstall">Удалить</string>
     <string name="menu_add_to_home">Добавить на главный экран</string>
     <string name="menu_edit">Изменить</string>

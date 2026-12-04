@@ -370,6 +370,7 @@
 
     <!-- App and item menus, drop zones -->
     <string name="menu_app_info">Info aplikasi</string>
+    <string name="drop_app_info">Info aplikasi</string>
     <string name="menu_uninstall">Uninstal</string>
     <string name="menu_add_to_home">Tambahkan ke layar utama</string>
     <string name="menu_edit">Edit</string>

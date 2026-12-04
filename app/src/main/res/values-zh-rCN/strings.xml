@@ -370,6 +370,7 @@
 
     <!-- App and item menus, drop zones -->
     <string name="menu_app_info">应用信息</string>
+    <string name="drop_app_info">应用信息</string>
     <string name="menu_uninstall">卸载</string>
     <string name="menu_add_to_home">添加到主屏幕</string>
     <string name="menu_edit">编辑</string>

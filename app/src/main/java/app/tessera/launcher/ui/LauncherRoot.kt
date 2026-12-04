@@ -430,10 +430,11 @@ private fun DropZones(drag: DragController) {
     }
     Row(
         Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly,
+        // the last pill gets what is left and ellipsizes if a language runs long
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
     ) {
         if (existing != null) Zone(drag, DropZone.REMOVE, stringResource(R.string.action_remove), Icons.Rounded.Close)
-        if (isApp) Zone(drag, DropZone.APP_INFO, stringResource(R.string.menu_app_info), Icons.Rounded.Info)
+        if (isApp) Zone(drag, DropZone.APP_INFO, stringResource(R.string.drop_app_info), Icons.Rounded.Info)
         if (isApp) Zone(drag, DropZone.UNINSTALL, stringResource(R.string.menu_uninstall), Icons.Rounded.Delete)
     }
 }
@@ -462,9 +463,10 @@ private fun Zone(drag: DragController, zone: DropZone, label: String, icon: andr
             drag.zones[zone] = Rect(b.left - 24f, 0f, b.right + 24f, b.bottom + 48f)
         },
     ) {
-        Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, null, Modifier.size(20.dp))
-            Text(label, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(start = 8.dp), maxLines = 1)
+            Text(label, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(start = 6.dp), maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
     }
 }

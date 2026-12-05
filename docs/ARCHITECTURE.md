@@ -60,6 +60,18 @@ current one. `tools/release.sh` adds the schema of each release to that list.
   [TRANSLATING.md](TRANSLATING.md). `:logic` returns data and enums (for example `ImportNote`), and
   `:app` words them. Feedback reports and logs stay in English, because developers read them.
 
+### Back to home and recents
+
+Android's predictive back-to-home preview (the app shrinking onto the home screen during the back
+swipe) is driven by a return-to-home animation runner that WM Shell's back animation controller takes
+through `IBackAnimation.setBackToLauncherCallback`. That interface is reached only through SystemUI's
+privileged connection to the recents component, which is the built-in launcher (Launcher3 /
+Quickstep), and the phone shell has no default runner for this case. A third-party home app can't
+register one, so the shell finishes the back gesture without a preview (`TYPE_RETURN_TO_HOME`,
+nothing prepared). The recents screen and quick switch belong to the same component. A launcher-side
+substitute was tried and dropped: a home app can't reliably tell how it was reached (back gesture,
+home gesture, or a swipe from the recents screen), so any "arrival" effect plays at the wrong times.
+
 ## Core and features
 
 The launcher core (home, drawer, grid, drag and drop, settings) doesn't know the details of larger

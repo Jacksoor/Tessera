@@ -73,6 +73,16 @@ Tessera asks for these permissions:
 | Vibrate | Haptic feedback for drags and the shake report. |
 | Wallpaper hints | Wallpaper effects behind open folders and the drawer. |
 
+## Known limitations
+
+These apply to every home screen app other than the one built into the phone:
+
+- **Predictive back to home.** With gesture navigation, swiping back out of an app normally shows the
+  app shrinking towards the home screen while you hold the swipe. Android plays that preview only for
+  the phone's built-in launcher; with Tessera the app simply closes when you let go.
+- **Recents and quick switch.** The recent apps screen (swipe up and hold) and switching apps along
+  the bottom edge are provided by the phone's built-in launcher, so they keep its look.
+
 ## Build
 
 You need JDK 21 and the Android SDK (compile SDK 37). Then:

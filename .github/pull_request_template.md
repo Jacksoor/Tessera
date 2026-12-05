@@ -1,3 +1,9 @@
+## In your own words
+
+<!-- Written by a human, not generated. Anything you want to say: why this change was necessary,
+     what bothered you, what you hope it does. If you'd rather not, paste the prompt you gave the AI
+     that led to this pull request. -->
+
 ## What changes
 
 <!-- What does this change for people using Tessera? Link the issue: "Fixes #123". -->

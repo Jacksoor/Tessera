@@ -88,6 +88,8 @@ share intent to point at your app. Builds without the folder (CI, F-Droid, relea
 
 ### Pull requests
 
+- Start with **In your own words**, written by you, not generated (see
+  [AI-assisted contributions](#ai-assisted-contributions)).
 - One topic per pull request; describe what changes for users and how you tested it.
 - Add or update unit tests for logic changes, and screenshots for visible changes.
 - Keep the style of the surrounding code (Kotlin official style, Compose, Material 3).
@@ -100,6 +102,9 @@ Tessera itself is built with AI agents, and AI-assisted pull requests are welcom
 **the change has already been reviewed by a second agent with fresh context** (a new session that
 gets the diff and the goal, not the author's reasoning) before you open the pull request.
 
+- The first section of the pull request, **In your own words**, is written by a human, not
+  generated: why the change was necessary, or whatever you want to say about it. If you'd rather not
+  write anything, paste the prompt you gave the AI that ultimately led to the pull request.
 - Say in the pull request which tools or models you used, and that the fresh-context review happened.
 - Include the review's findings and what you changed because of them (or why not).
 - You are responsible for the change: you've read it, run the tests and tried it on a device or

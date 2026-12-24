@@ -45,7 +45,7 @@ arguments, and how to try a language with Android's per-app language setting.
 
 ## Working on the code
 
-Requirements: JDK 21, Android SDK with compile SDK 37, an emulator or phone with Android 13 or newer.
+Requirements: JDK 21, Android SDK with compile SDK 37, an emulator or phone with Android 11 or newer.
 
 ```sh
 ./gradlew :app:installDebug                      # build and install a debug build

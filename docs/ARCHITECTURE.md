@@ -5,7 +5,7 @@ A short tour for people who want to read or change the code.
 ## The big picture
 
 Tessera is a single-activity Android app written in Kotlin with Jetpack Compose and Material 3.
-It targets Android 13 (API 33) and newer and has two Gradle modules:
+It runs on Android 11 (API 30) and newer and has two Gradle modules:
 
 | Module | What it holds |
 |---|---|
@@ -101,6 +101,21 @@ the app's external files folder and leave the phone only when the user shares th
 - **Share as image** renders one PNG with the screenshot and the key facts, with the complete report
   embedded in PNG text chunks (`ReportPng`); `tools/extract_report.py` unpacks it.
 - **Share files** shares report.md, the screenshot and the log as they are.
+
+## Older Android versions
+
+The minimum is Android 11 (API 30); features from newer versions are checked with
+`Build.VERSION.SDK_INT` where they are used, and `./gradlew :app:lintDebug` must report no `NewApi` or
+`InlinedApi` issues. The fallbacks:
+
+| Needs | What | Below that |
+|---|---|---|
+| API 31 | Material You (`ui/theme/Theme.kt`) | A fixed Tessera palette; the Material You switch is hidden. |
+| API 31 | Blur (`LauncherHooks.blurSupported`: RenderEffect, window blur-behind) | No blur; the open folder dims the home screen more. |
+| API 31 | Widget target cells, size lists, "configuration optional" (`widgets/WidgetCompat.kt`) | Cells estimated from the minimum size; the old `updateAppWidgetSize`; the configure activity always runs. |
+| API 33 | Apps' monochrome icon layer (`IconLoader`, `monochromeLayer`) | Every app gets the generated themed glyph. |
+| API 33 | Per-app language | Settings › About › Language is hidden. |
+| API 33 | Receiver export flags | `ContextCompat.registerReceiver`. |
 
 ## Tests
 

@@ -1,6 +1,6 @@
 # Tessera
 
-A home screen app (launcher) for Android 13 and newer, built with Jetpack Compose and Material You.
+A home screen app (launcher) for Android 11 and newer, built with Jetpack Compose and Material You.
 Tessera keeps things where you put them: folders that never reshuffle, a home screen and app drawer
 that share one grid, and drawer tabs you can sort your apps into.
 
@@ -37,7 +37,8 @@ that share one grid, and drawer tabs you can sort your apps into.
 
 English, German, French, Spanish, Portuguese (Brazil), Russian, Japanese, Chinese (Simplified) and
 Indonesian. Tessera follows the phone's language; to pick another one for Tessera alone, open
-Tessera's **Settings › About › Language** (it opens Android's per-app language screen).
+Tessera's **Settings › About › Language** (it opens Android's per-app language screen; Android 13
+and newer).
 
 The translations are AI-generated. Corrections are very welcome as pull requests, and new languages
 from native speakers: see [Translations](CONTRIBUTING.md#translations).
@@ -72,6 +73,20 @@ Tessera asks for these permissions:
 | Request uninstall | Uninstall an app from its long-press menu (Android asks you to confirm). |
 | Vibrate | Haptic feedback for drags and the shake report. |
 | Wallpaper hints | Wallpaper effects behind open folders and the drawer. |
+
+## Android 11 and 12
+
+Tessera runs on Android 11 and newer. Some things depend on newer Android versions and are reduced there:
+
+- **Colours (Android 11):** no Material You. Tessera uses its own fixed colours, taken from its icon,
+  and the Material You switch is hidden.
+- **No blur (Android 11):** an open folder dims the home screen instead of blurring it and the wallpaper.
+- **Themed icons (Android 11 and 12):** every app gets Tessera's generated themed icon, because apps'
+  own monochrome icons come with Android 13.
+- **No per-app language (Android 11 and 12):** Tessera follows the phone's language, and
+  Settings › About › Language is hidden.
+- **Widgets (Android 11):** a new widget's size is estimated from its minimum size, since widgets
+  name their size in cells only from Android 12 on.
 
 ## Known limitations
 

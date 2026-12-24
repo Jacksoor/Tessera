@@ -1,4 +1,4 @@
-<p>Tessera is a home screen app (launcher) that keeps things where you put them. Built with Material You, for Android 13 and newer.</p>
+<p>Tessera is a home screen app (launcher) that keeps things where you put them. Built with Material You, for Android 11 and newer.</p>
 
 <ul>
 <li><b>One grid everywhere:</b> home pages and the app drawer share the same grid. Each home page has its own rows and columns, with a live preview while you change them.</li>

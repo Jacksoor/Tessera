@@ -1,4 +1,4 @@
-<p>Tessera es una aplicación de pantalla de inicio (launcher) que deja las cosas donde las pones. Hecha con Material You, para Android 13 y versiones posteriores.</p>
+<p>Tessera es una aplicación de pantalla de inicio (launcher) que deja las cosas donde las pones. Hecha con Material You, para Android 11 y versiones posteriores.</p>
 
 <ul>
 <li><b>Una sola cuadrícula:</b> las páginas de inicio y el cajón de aplicaciones comparten la misma cuadrícula. Cada página de inicio tiene sus propias filas y columnas, con vista previa en directo mientras las cambias.</li>

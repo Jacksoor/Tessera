@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -46,6 +47,13 @@ class WidgetHostManager(private val context: Context) {
 
     /** Report the actual size in dp; providers' min/max are deliberately ignored. */
     fun updateSize(view: AppWidgetHostView, widthDp: Float, heightDp: Float) {
+        if (Build.VERSION.SDK_INT < 31) {
+            // no size list before Android 12: min = max = the actual size
+            val w = widthDp.toInt(); val h = heightDp.toInt()
+            @Suppress("DEPRECATION")
+            runCatching { view.updateAppWidgetSize(Bundle(), w, h, w, h) }
+            return
+        }
         val size = SizeF(widthDp, heightDp)
         val opts = Bundle().apply {
             putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, widthDp.toInt())

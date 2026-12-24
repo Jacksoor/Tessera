@@ -13,6 +13,7 @@ import android.graphics.PorterDuffColorFilter
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import android.os.Build
 import android.util.LruCache
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -215,7 +216,7 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
     private fun computeDefault(app: AppInfo): ThemeParams {
         val d = app.activityInfo.getIcon(context.resources.displayMetrics.densityDpi)
         return when {
-            d is AdaptiveIconDrawable && d.monochrome != null -> ThemeParams.MONO
+            d is AdaptiveIconDrawable && d.monochromeLayer != null -> ThemeParams.MONO
             d is AdaptiveIconDrawable -> ThemeParams(GlyphSource.FOREGROUND, Extraction.ALPHA, threshold = 0.6f, softness = 0.15f)
             else -> ThemeParams(GlyphSource.FULL, Extraction.LUMINANCE, removeBackground = true)
         }
@@ -240,7 +241,7 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
             val vc = vcs.getOrPut(a.packageName) { runCatching { pm.getPackageInfo(a.packageName, 0).longVersionCode }.getOrDefault(0L) }
             val pk = "${a.key}|$vc|$mk|v${ThemeOptimizer.ALGORITHM_VERSION}"
             val dpi = context.resources.displayMetrics.densityDpi
-            val hasMono = runCatching { (a.activityInfo.getIcon(dpi) as? AdaptiveIconDrawable)?.monochrome != null }.getOrDefault(false)
+            val hasMono = runCatching { (a.activityInfo.getIcon(dpi) as? AdaptiveIconDrawable)?.monochromeLayer != null }.getOrDefault(false)
             // Designer monochrome layer: always the app glyph, standard tint, never tuned.
             val params = if (hasMono) ThemeParams.MONO else ThemeParams.decode(tunedPrefs.getString(pk, null)) ?: runCatching {
                 ThemeOptimizer.optimize(planes(a, 32), budgetMs, lightGlyph = light).params
@@ -266,7 +267,7 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
         fun a(px: IntArray) = FloatArray(n) { (px[it] ushr 24) / 255f }
         fun ch(px: IntArray, sh: Int) = FloatArray(n) { ((px[it] shr sh) and 0xFF) / 255f }
         val fgPx = (d as? AdaptiveIconDrawable)?.foreground?.let { fg -> pixels { c -> drawLayer(c, fg, size, null) } }
-        val monoPx = (d as? AdaptiveIconDrawable)?.monochrome?.let { m -> pixels { c -> drawLayer(c, m, size, null) } }
+        val monoPx = (d as? AdaptiveIconDrawable)?.monochromeLayer?.let { m -> pixels { c -> drawLayer(c, m, size, null) } }
         return IconPlanes(
             size, a(maskPx),
             ch(fullPx, 16), ch(fullPx, 8), ch(fullPx, 0), a(fullPx),
@@ -394,7 +395,7 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
         val mask = maskPath(size)
 
         if (drawable is AdaptiveIconDrawable) {
-            val mono = drawable.monochrome
+            val mono = drawable.monochromeLayer
             if (mode == IconMode.THEMED) {
                 canvas.save(); canvas.clipPath(mask)
                 canvas.drawColor(colors.background)
@@ -562,3 +563,10 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
         return out
     }
 }
+
+/**
+ * The app's designer monochrome layer (Android 13+). Older Android versions don't load it, so every
+ * app counts as having none there and gets Tessera's generated themed glyph.
+ */
+internal val AdaptiveIconDrawable.monochromeLayer: Drawable?
+    get() = if (Build.VERSION.SDK_INT >= 33) monochrome else null

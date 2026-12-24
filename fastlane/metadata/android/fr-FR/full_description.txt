@@ -1,4 +1,4 @@
-<p>Tessera est une appli d’écran d’accueil (lanceur) qui laisse les choses là où vous les avez mises. Conçue avec Material You, pour Android 13 et versions ultérieures.</p>
+<p>Tessera est une appli d’écran d’accueil (lanceur) qui laisse les choses là où vous les avez mises. Conçue avec Material You, pour Android 11 et versions ultérieures.</p>
 
 <ul>
 <li><b>Une seule grille partout :</b> les pages d’accueil et le tiroir d’applis partagent la même grille. Chaque page d’accueil a ses propres lignes et colonnes, avec un aperçu en direct pendant que vous les modifiez.</li>

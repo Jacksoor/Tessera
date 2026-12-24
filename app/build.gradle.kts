@@ -42,7 +42,7 @@ android {
 
     defaultConfig {
         applicationId = "app.tessera.launcher"
-        minSdk = 33
+        minSdk = 30
         targetSdk = 36
         // Set by tools/release.sh; F-Droid's update check reads these two lines.
         versionCode = 100

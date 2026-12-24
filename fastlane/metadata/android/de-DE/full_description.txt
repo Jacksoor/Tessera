@@ -1,4 +1,4 @@
-<p>Tessera ist eine Startbildschirm-App (Launcher), die alles dort lässt, wo du es hingelegt hast. Gebaut mit Material You, für Android 13 und neuer.</p>
+<p>Tessera ist eine Startbildschirm-App (Launcher), die alles dort lässt, wo du es hingelegt hast. Gebaut mit Material You, für Android 11 und neuer.</p>
 
 <ul>
 <li><b>Ein Raster überall:</b> Startseiten und App-Übersicht nutzen dasselbe Raster. Jede Startseite hat eigene Zeilen und Spalten, mit Live-Vorschau beim Ändern.</li>

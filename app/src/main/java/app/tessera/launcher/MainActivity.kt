@@ -5,6 +5,7 @@ import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import android.widget.Toast
@@ -119,8 +120,9 @@ class MainActivity : ComponentActivity() {
 
     private fun configureOrPlace(p: Pending) {
         val id = p.id; val info = p.info
-        val needsConfig = info.configure != null &&
-            (info.widgetFeatures and AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL) == 0
+        // "configuration optional" exists from Android 12 on; before, a configure activity always runs
+        val needsConfig = info.configure != null && (Build.VERSION.SDK_INT < 31 ||
+            (info.widgetFeatures and AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL) == 0)
         if (needsConfig) {
             runCatching {
                 // Use the host API (handles cross-profile/exported checks).
@@ -191,8 +193,9 @@ class MainActivity : ComponentActivity() {
 
     // ------------------------------------------------------------------ window
 
-    /** Blur the wallpaper behind our window while [LauncherHooks.homeBlur] > 0. */
+    /** Blur the wallpaper behind our window while [LauncherHooks.homeBlur] > 0 (Android 12+). */
     private fun setupWindowBlur() {
+        if (Build.VERSION.SDK_INT < 31) return
         val wm = getSystemService(WindowManager::class.java)
         lifecycleScope.launch {
             LauncherHooks.homeBlur.collect { v ->

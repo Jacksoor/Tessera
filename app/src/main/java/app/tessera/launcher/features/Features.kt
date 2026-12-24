@@ -127,7 +127,7 @@ object Features {
         // Debug builds only: `adb shell am broadcast -a app.tessera.launcher.debug.FOLDER_ADD --el folder <id> --ei count <n>`
         // adds the next n launchable apps through the real addToFolder (edge-aware growth) — for on-device checks.
         if (app.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) {
-            app.registerReceiver(object : android.content.BroadcastReceiver() {
+            androidx.core.content.ContextCompat.registerReceiver(app, object : android.content.BroadcastReceiver() {
                 override fun onReceive(c: android.content.Context, i: android.content.Intent) {
                     val fid = i.getLongExtra("folder", -1L)
                     val n = i.getIntExtra("count", 1)
@@ -136,7 +136,7 @@ object Features {
                         app.graph.apps.apps.value.filter { it.key.componentKey !in inside }.take(n).forEach { folders.addToFolder(fid, it.key) }
                     }
                 }
-            }, android.content.IntentFilter("app.tessera.launcher.debug.FOLDER_ADD"), android.content.Context.RECEIVER_EXPORTED)
+            }, android.content.IntentFilter("app.tessera.launcher.debug.FOLDER_ADD"), androidx.core.content.ContextCompat.RECEIVER_EXPORTED)
         }
         // folders are square-only now: convert circle/hexagon/old spiral slots once (idempotent, flagged)
         app.graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) {

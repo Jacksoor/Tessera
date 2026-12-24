@@ -133,9 +133,9 @@ class AppRepository(
             override fun onConfigurationChanged(newConfig: android.content.res.Configuration) = reloadIfLocaleChanged(newConfig.locales)
             @Deprecated("Deprecated in Java") override fun onLowMemory() = Unit
         })
-        context.registerReceiver(object : android.content.BroadcastReceiver() {
+        androidx.core.content.ContextCompat.registerReceiver(context, object : android.content.BroadcastReceiver() {
             override fun onReceive(c: Context, i: android.content.Intent) = reloadIfLocaleChanged(context.resources.configuration.locales)
-        }, android.content.IntentFilter(android.content.Intent.ACTION_LOCALE_CHANGED), Context.RECEIVER_NOT_EXPORTED)
+        }, android.content.IntentFilter(android.content.Intent.ACTION_LOCALE_CHANGED), androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
         scope.launch(Dispatchers.IO) {
             db.newApps().observeAll().collect { l -> _newKeys.value = l.map { AppKey(it.componentKey, it.userSerial) }.toSet() }
         }

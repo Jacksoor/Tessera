@@ -6,6 +6,7 @@ import app.tessera.launcher.R
 import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import app.tessera.launcher.BuildConfig
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -362,7 +363,8 @@ private fun IconsPage(s: LauncherSettings, onBack: () -> Unit) {
         ))
         CustomIconsSection()
         IconThemingSection(s)
-        PreferenceGroup(stringResource(R.string.settings_group_colors), listOf(
+        // Material You colours come from Android 12 on; below, Tessera always uses its own palette
+        if (Build.VERSION.SDK_INT >= 31) PreferenceGroup(stringResource(R.string.settings_group_colors), listOf(
             { i, l -> SwitchPref(stringResource(R.string.settings_material_you), stringResource(R.string.settings_material_you_summary), s.dynamicColor, i, l) { setB(Keys.dynamicColor, it) } },
         ))
     }
@@ -373,14 +375,15 @@ private fun AboutPage(onBack: () -> Unit) {
     val ctx = LocalContext.current
     val version = remember { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }
     SettingsScaffold(stringResource(R.string.settings_about_title), onBack) {
-        PreferenceGroup(null, listOf(
+        PreferenceGroup(null, listOfNotNull<@Composable (Int, Int) -> Unit>(
             { i, l -> PreferenceItem(if (BuildConfig.DEV_BUILD) stringResource(R.string.about_app_dev_build) else stringResource(R.string.app_name), stringResource(R.string.about_version, version.orEmpty()), i, l, Icons.Rounded.Info) },
-            { i, l -> PreferenceItem(stringResource(R.string.about_language_title), stringResource(R.string.about_language_summary), i, l, Icons.Rounded.Language) {
+            // per-app languages exist from Android 13 on; below, Tessera follows the phone's language
+            if (Build.VERSION.SDK_INT >= 33) { i, l -> PreferenceItem(stringResource(R.string.about_language_title), stringResource(R.string.about_language_summary), i, l, Icons.Rounded.Language) {
                 // some Android 13+ builds don't offer the per-app language screen: fall back to App info
                 val uri = android.net.Uri.fromParts("package", ctx.packageName, null)
                 runCatching { ctx.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, uri)) }
                     .recoverCatching { ctx.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri)) }
-            } },
+            } } else null,
         ))
     }
 }

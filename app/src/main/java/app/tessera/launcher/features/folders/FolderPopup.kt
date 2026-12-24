@@ -75,6 +75,7 @@ import app.tessera.launcher.data.db.FolderSlotEntity
 import app.tessera.launcher.data.settings.LauncherSettings
 import app.tessera.launcher.graph
 import app.tessera.launcher.hooks.FolderPopupParams
+import app.tessera.launcher.hooks.LauncherHooks
 import app.tessera.launcher.ui.drag.DragPayload
 import app.tessera.launcher.ui.drag.DropZone
 import app.tessera.launcher.ui.drag.LocalDragController
@@ -216,7 +217,8 @@ fun TesseraFolderPopup(p: FolderPopupParams) {
         Box(
             Modifier.fillMaxSize()
                 .onGloballyPositioned { layerOrigin = it.positionInRoot() }
-                .background(Color.Black.copy(alpha = 0.28f * v))
+                // without blur (below Android 12) the home screen stays sharp: dim it more so the folder stands out
+                .background(Color.Black.copy(alpha = (if (LauncherHooks.blurSupported) 0.28f else 0.5f) * v))
                 .pointerInput(Unit) { detectTapGestures { close() } },
         )
 

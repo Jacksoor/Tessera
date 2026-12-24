@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import androidx.core.content.ContextCompat
 import app.tessera.launcher.data.settings.SettingsRepository
 import app.tessera.launcher.hooks.LauncherHooks
 
@@ -26,6 +27,6 @@ object SensitiveTabs {
                 LauncherHooks.relockSensitiveTabs()
             }
         }
-        app.registerReceiver(receiver, IntentFilter(Intent.ACTION_SCREEN_OFF), Context.RECEIVER_NOT_EXPORTED)
+        ContextCompat.registerReceiver(app, receiver, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
     }
 }

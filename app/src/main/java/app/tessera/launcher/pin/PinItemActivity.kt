@@ -4,7 +4,11 @@ import app.tessera.launcher.R
 import androidx.compose.ui.res.stringResource
 import android.appwidget.AppWidgetManager
 import android.content.pm.LauncherApps
+import android.os.Build
 import android.os.Bundle
+import app.tessera.launcher.widgets.legacyCells
+import app.tessera.launcher.widgets.targetCellsX
+import app.tessera.launcher.widgets.targetCellsY
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -105,8 +109,11 @@ class PinItemActivity : ComponentActivity() {
                 } else {
                     val info = request.getAppWidgetProviderInfo(this@PinItemActivity) ?: return@withContext
                     val (cols, rows) = 4 to 6
-                    val sx = (if (info.targetCellWidth > 0) info.targetCellWidth else 2).coerceIn(1, cols)
-                    val sy = (if (info.targetCellHeight > 0) info.targetCellHeight else 2).coerceIn(1, rows)
+                    // below Android 12 there are no target cells: estimate them from the minimum size
+                    val density = resources.displayMetrics.density
+                    val legacy = Build.VERSION.SDK_INT < 31
+                    val sx = (if (info.targetCellsX > 0) info.targetCellsX else if (legacy) legacyCells(info.minWidth, density) else 2).coerceIn(1, cols)
+                    val sy = (if (info.targetCellsY > 0) info.targetCellsY else if (legacy) legacyCells(info.minHeight, density) else 2).coerceIn(1, rows)
                     val id = g.widgets.allocateId()
                     val bound = g.widgets.manager.bindAppWidgetIdIfAllowed(id, info.profile, info.provider, null)
                     val ok = if (bound) request.accept(Bundle().apply { putInt(AppWidgetManager.EXTRA_APPWIDGET_ID, id) })

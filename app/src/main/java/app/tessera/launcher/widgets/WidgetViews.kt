@@ -4,6 +4,7 @@ import app.tessera.logic.util.LabelOrder
 import app.tessera.launcher.R
 import androidx.compose.ui.res.stringResource
 import android.appwidget.AppWidgetProviderInfo
+import android.os.Build
 import android.os.Process
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -184,7 +185,12 @@ private fun WidgetPreviewCard(info: AppWidgetProviderInfo, onClick: () -> Unit) 
             Spacer(Modifier.size(6.dp))
             Text(info.loadLabel(ctx.packageManager), style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row {
-                Text("${info.targetCellWidth.takeIf { it > 0 } ?: "?"}×${info.targetCellHeight.takeIf { it > 0 } ?: "?"}", // grid size, language-neutral
+                // grid size, language-neutral; below Android 12 estimated from the minimum size
+                val legacy = Build.VERSION.SDK_INT < 31
+                val density = ctx.resources.displayMetrics.density
+                val w = info.targetCellsX.takeIf { it > 0 } ?: if (legacy) legacyCells(info.minWidth, density) else null
+                val h = info.targetCellsY.takeIf { it > 0 } ?: if (legacy) legacyCells(info.minHeight, density) else null
+                Text("${w ?: "?"}×${h ?: "?"}",
                     style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
@@ -193,9 +199,9 @@ private fun WidgetPreviewCard(info: AppWidgetProviderInfo, onClick: () -> Unit) 
 
 /** Default span for a newly added widget, from target cells or min size vs. cell size. */
 fun defaultSpan(info: AppWidgetProviderInfo, cellWidthDp: Float, cellHeightDp: Float, cols: Int, rows: Int, density: Float): Pair<Int, Int> {
-    val sx = if (info.targetCellWidth > 0) info.targetCellWidth
+    val sx = if (info.targetCellsX > 0) info.targetCellsX
     else ((info.minWidth / density + 16) / cellWidthDp).toInt().coerceAtLeast(1)
-    val sy = if (info.targetCellHeight > 0) info.targetCellHeight
+    val sy = if (info.targetCellsY > 0) info.targetCellsY
     else ((info.minHeight / density + 16) / cellHeightDp).toInt().coerceAtLeast(1)
     return sx.coerceIn(1, cols) to sy.coerceIn(1, rows)
 }

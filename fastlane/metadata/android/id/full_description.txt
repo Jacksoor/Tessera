@@ -1,4 +1,4 @@
-<p>Tessera adalah aplikasi layar utama (peluncur) yang membiarkan semuanya tetap di tempat Anda meletakkannya. Dibuat dengan Material You, untuk Android 13 dan yang lebih baru.</p>
+<p>Tessera adalah aplikasi layar utama (peluncur) yang membiarkan semuanya tetap di tempat Anda meletakkannya. Dibuat dengan Material You, untuk Android 11 dan yang lebih baru.</p>
 
 <ul>
 <li><b>Satu petak di mana saja:</b> halaman utama dan laci aplikasi memakai petak yang sama. Setiap halaman utama punya baris dan kolomnya sendiri, dengan pratinjau langsung saat Anda mengubahnya.</li>

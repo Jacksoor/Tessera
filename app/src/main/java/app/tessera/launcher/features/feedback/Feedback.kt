@@ -22,6 +22,7 @@ import android.os.SystemClock
 import android.util.Log
 import android.view.HapticFeedbackConstants
 import android.view.PixelCopy
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.createBitmap
 import app.tessera.launcher.data.settings.SettingsRepository
 import app.tessera.launcher.graph
@@ -108,9 +109,9 @@ object Feedback {
         FeedbackStore.cleanLeftovers(application)
         // Debug builds only: `adb shell am broadcast -a app.tessera.launcher.debug.SHAKE` fires the trigger.
         if (application.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
-            application.registerReceiver(object : BroadcastReceiver() {
+            ContextCompat.registerReceiver(application, object : BroadcastReceiver() {
                 override fun onReceive(context: Context, intent: Intent) = onShake("debug broadcast")
-            }, IntentFilter(DEBUG_ACTION), Context.RECEIVER_EXPORTED)
+            }, IntentFilter(DEBUG_ACTION), ContextCompat.RECEIVER_EXPORTED)
         }
     }
 

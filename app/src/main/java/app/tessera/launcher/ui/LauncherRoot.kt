@@ -308,7 +308,7 @@ fun LauncherRoot(vm: LauncherViewModel, activity: ActivityActions, homePresses: 
                                 alpha = 1f - p
                                 scaleX = 1f - 0.06f * p; scaleY = 1f - 0.06f * p
                                 val b = homeBlur * 24.dp.toPx()
-                                renderEffect = if (b > 0.5f) BlurEffect(b, b, TileMode.Decal) else null
+                                renderEffect = if (b > 0.5f && LauncherHooks.blurSupported) BlurEffect(b, b, TileMode.Decal) else null
                             }
                             .draggable(
                                 state = rememberDraggableState { d ->

@@ -43,9 +43,12 @@ object LauncherHooks {
 
     /**
      * 0..1 blur of the home pager + dock (RenderEffect) and of the wallpaper (window blur-behind,
-     * when cross-window blur is enabled). Animate it yourself.
+     * when cross-window blur is enabled). Animate it yourself. No effect below Android 12 ([blurSupported]).
      */
     val homeBlur = MutableStateFlow(0f)
+
+    /** RenderEffect and window blur exist from Android 12 (API 31); below, dim more strongly instead. */
+    val blurSupported: Boolean = android.os.Build.VERSION.SDK_INT >= 31
 
     /**
      * Called when an app is dropped onto another home item (app or folder).

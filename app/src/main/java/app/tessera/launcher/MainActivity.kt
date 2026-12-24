@@ -14,6 +14,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import app.tessera.launcher.data.db.HomeItemEntity
 import app.tessera.launcher.hooks.LauncherHooks
@@ -88,6 +90,17 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_HOME)) homePresses.tryEmit(Unit)
+    }
+
+    /**
+     * Closing a dialog with a text field (rename an app, tab or folder) can leave the keyboard up over
+     * the home screen: some Android versions hand the open keyboard back to the launcher window instead
+     * of closing it (seen on Android 11). Whenever the launcher window gets focus back, close it. The
+     * drawer search only loses its keyboard, not its text or focus; a tap brings it back.
+     */
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) WindowCompat.getInsetsController(window, window.decorView).hide(WindowInsetsCompat.Type.ime())
     }
 
     override fun onStart() {

@@ -51,7 +51,9 @@ android {
         // Builds with a local overlay (below) are personal "Dev builds": same app and key, marked as such.
         val devBuild = rootProject.file("local-overlay").isDirectory
         buildConfigField("boolean", "DEV_BUILD", devBuild.toString())
-        if (devBuild) versionNameSuffix = "-dev"
+        // Each Dev build names its commit, so shared APKs and reports can be told apart:
+        // 1.0.0-dev.3+ba75e51 = 3 commits after v1.0.0 at ba75e51 (+…-dirty: uncommitted changes).
+        if (devBuild) versionNameSuffix = "-dev" + devBuildId()
     }
 
     signingConfigs {
@@ -137,4 +139,18 @@ dependencies {
     implementation(libs.profileinstaller)
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit)
+}
+
+/** ".<commits since the last v* tag>+<short hash>[-dirty]" from git describe; empty when git can't tell. */
+fun devBuildId(): String {
+    val described = runCatching {
+        providers.exec {
+            commandLine("git", "describe", "--tags", "--match", "v*", "--long", "--dirty", "--abbrev=7")
+            workingDir = rootDir
+            isIgnoreExitValue = true
+        }.standardOutput.asText.get().trim()
+    }.getOrDefault("")
+    val m = Regex("""-(\d+)-g([0-9a-f]+)(-dirty)?$""").find(described) ?: return ""
+    val (count, hash, dirty) = m.destructured
+    return ".$count+$hash$dirty"
 }

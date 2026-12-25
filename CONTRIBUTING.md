@@ -84,7 +84,10 @@ no-argument constructor and returns your `ReportTarget`s. When the folder exists
 it (`app/build.gradle.kts`) and Gradle prints "building with the local overlay". Each available target
 appears as "Send to …" on saved reports and as "Save & send to …" on the report screen, and reports
 it accepted are marked "Sent to … ✓". `FeedbackStore.imageIntent` gives you the report images as a
-share intent to point at your app. Builds without the folder (CI, F-Droid, releases) don't change.
+share intent to point at your app. Builds with the overlay are "Dev builds": their version name
+names the commit, for example `1.0.0-dev.3+ba75e51` (3 commits after `v1.0.0`; `-dirty` means
+uncommitted changes), so shared APKs and reports can be told apart. Builds without the folder (CI,
+F-Droid, releases) don't change.
 
 ### Pull requests
 

@@ -81,7 +81,7 @@ a simple default. `features/Features.install()` (called from `TesseraApp`) plugs
 
 | Package | Feature |
 |---|---|
-| `features/folders` | Folder popup, folder icon preview, folder operations. Apps sit on a square lattice that grows outwards from the first two apps; a slot, once given, never moves (`:logic/folder`). |
+| `features/folders` | Folder popup, folder icon preview, folder operations. Apps sit on a square lattice that grows outwards from the first two apps; a slot, once given, never moves (`:logic/folder`). The open folder's columns line up with the home grid it sits on, and it may grow to any size that fits the screen, by hand or automatically (same rule). |
 | `features/tabs`, `features/sensitive` | Drawer tab menu, tab order, hidden tabs and how they are revealed (pull past the first tab or the last home page). |
 | `features/categorize` | Suggested tabs for new apps (`:logic/category/Categorizer`) and "Move to tab…". |
 | `features/importer` | Layout import from launcher backups; parsing and mapping live in `:logic` (see [neo-import.md](neo-import.md)). |

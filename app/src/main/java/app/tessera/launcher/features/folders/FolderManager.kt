@@ -162,18 +162,21 @@ class FolderManager(private val context: Context) {
         val h = dm.heightPixels.toFloat() - 80f * d
         val s = context.graph.settings.settings.first()
         val icon = 54f * s.iconSizeScale
-        val cellW = (icon + 26f) * d
-        val cellH = (icon + (if (s.hideAppLabels) 14f else 30f)) * d
+        val c = if (inDock) s.dockColumns.coerceAtLeast(1) else cols ?: s.defaultHomeCols
+        // lined up with the home grid, like the open folder (FolderMetrics)
+        val grid = FolderMetrics.columnGridOnScreen(w, c, icon, d)
+        val cellW = grid.cellW
+        val cellH = FolderMetrics.cellHeight(icon, !s.hideAppLabels) * d
         val (ax, ay) = if (inDock) {
-            (cellX + 0.5f) / s.dockColumns.coerceAtLeast(1) * w to h - 40f * d
+            grid.left + (cellX + 0.5f) * grid.colW to h - 40f * d
         } else {
-            val c = cols ?: s.defaultHomeCols
             val r = rows ?: s.defaultHomeRows
             val top = 16f * d
             val bottom = h - 120f * d
-            (cellX + 0.5f) / c * w to top + (cellY + 0.5f) / r * (bottom - top)
+            grid.left + (cellX + 0.5f) * grid.colW to top + (cellY + 0.5f) / r * (bottom - top)
         }
-        return FolderLattice.room(ax, ay, w, h, cellW, cellH, 14f * d, 48f * d, 12f * d)
+        return FolderLattice.room(ax, ay, w, h, cellW, cellH, FolderMetrics.PAD * d, FolderMetrics.HEADER * d, FolderMetrics.MARGIN * d,
+            padX = 0f, marginX = grid.left).copy(cols = grid.cells)
     }
 
     /**

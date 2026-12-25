@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -81,11 +82,8 @@ import app.tessera.launcher.ui.drag.DropZone
 import app.tessera.launcher.ui.drag.LocalDragController
 import app.tessera.logic.folder.Cell
 import app.tessera.logic.folder.FolderLattice
-import app.tessera.logic.folder.LatticeLayout
-import app.tessera.logic.folder.LatticePlacement
 import kotlinx.coroutines.launch
 import kotlin.math.hypot
-import kotlin.math.max
 import kotlin.math.roundToInt
 
 /** In-popup drag state (one app at a time). */
@@ -126,6 +124,8 @@ fun TesseraFolderPopup(p: FolderPopupParams) {
     /** Folder centre (layer px) frozen for the duration of an in-folder drag. */
     var frozenCenter by remember { mutableStateOf<Offset?>(null) }
     var frozenScale by remember { mutableStateOf(1f) }
+    /** Folder centre (layer px) after an in-folder drop: the panel stays there instead of re-snapping to the icon. */
+    var settledOrigin by remember { mutableStateOf<Offset?>(null) }
     LaunchedEffect(drag) { if (drag == null) frozenCenter = null }
 
     fun close(after: () -> Unit = {}) {
@@ -146,10 +146,9 @@ fun TesseraFolderPopup(p: FolderPopupParams) {
     val density = LocalDensity.current
     val iconDp = 54.dp * settings.iconSizeScale
     val showLabels = !settings.hideAppLabels
-    val cellW = iconDp + 26.dp
-    val cellH = iconDp + if (showLabels) 30.dp else 14.dp
-    val padding = 14.dp
-    val headerH = 48.dp
+    val cellH = FolderMetrics.cellHeight(iconDp.value, showLabels).dp
+    val padding = FolderMetrics.PAD.dp
+    val headerH = FolderMetrics.HEADER.dp
     // square lattice cells (legacy spiral slots, before the one-time migration, converted for display)
     val cellOf: Map<FolderSlotEntity, Cell> = remember(p.slots) {
         if (p.slots.all { FolderLattice.isLattice(it.slotIndex) }) p.slots.associateWith { FolderLattice.decode(it.slotIndex) }
@@ -161,34 +160,45 @@ fun TesseraFolderPopup(p: FolderPopupParams) {
         val containerW = constraints.maxWidth.toFloat()
         val containerH = constraints.maxHeight.toFloat()
         val px = { d: Dp -> with(density) { d.toPx() } }
-        val cellWpx = px(cellW)
+        var layerOrigin by remember { mutableStateOf(Offset.Zero) }
+        // columns line up with the home grid the folder sits on (its measured bounds; else estimated)
+        val homeGrid = homeDrag.grids[p.homeItem.container]?.takeIf { it.bounds.width > 0f && it.cols > 0 }
+        val colGrid = if (homeGrid != null) {
+            FolderMetrics.columnGrid(homeGrid.bounds.left - layerOrigin.x, homeGrid.bounds.width, homeGrid.cols, iconDp.value, density.density)
+        } else FolderMetrics.columnGridOnScreen(containerW, p.gridColumns, iconDp.value, density.density)
+        val cellWpx = colGrid.cellW
+        val cellW = with(density) { cellWpx.toDp() }
         val cellHpx = px(cellH)
         val headerPx = px(headerH)
         val padPx = px(padding)
-        val margin = px(12.dp)
+        val margin = px(FolderMetrics.MARGIN.dp)
         // keep the panel clear of the status and navigation bars
         val insetTop = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density).toFloat()
         val insetBottom = androidx.compose.foundation.layout.WindowInsets.navigationBars.getBottom(density).toFloat()
         val usableH = containerH - insetTop - insetBottom
         val occupied = slots.map { cellOf.getValue(it) }
         val dragging = drag?.let { it.moved && !it.out && it.dropTo == null } == true
-        // while dragging, the folder origin is frozen on screen; empty cells on every edge that still fit are offered
+        // While dragging, empty cells on every edge are offered as long as the whole folder, with all of
+        // them shown at once, still fits the screen (same rule as automatic placement); the panel may
+        // slide once, as they appear, to make room for them.
         val fc = frozenCenter
         val candidates: List<Cell> = if (dragging && fc != null) {
-            val room = FolderLattice.room(fc.x, fc.y - insetTop, containerW, usableH, cellWpx * frozenScale, cellHpx * frozenScale, padPx, headerPx, margin)
+            val room = FolderLattice.roomOnGrid(colGrid, fc.x, fc.y - insetTop, usableH, cellHpx, padPx, headerPx, margin)
             occupied + FolderLattice.dropCandidates(occupied.toSet(), room)
         } else occupied
-        val grid = remember(candidates, cellWpx, cellHpx) { FolderLattice.layout(candidates, cellWpx, cellHpx, padPx, headerPx) }
+        // no side padding: the panel's edges are home column boundaries
+        val grid = remember(candidates, cellWpx, cellHpx) { FolderLattice.layout(candidates, cellWpx, cellHpx, padPx, headerPx, padX = 0f) }
         val minW = px(200.dp)
-        val panelW = max(grid.width, minW)
-        val extraX = (panelW - grid.width) / 2
-        val panel = LatticeLayout(panelW, grid.height, grid.cells, grid.originX + extraX, grid.originY)
-        val place = if (dragging && fc != null) {
-            LatticePlacement(fc.x - panel.originX * frozenScale, fc.y - panel.originY * frozenScale, frozenScale)
-        } else {
-            FolderLattice.place(panel, p.anchor.center.x, p.anchor.center.y - insetTop, containerW, usableH, margin)
-                .let { it.copy(top = it.top + insetTop) }
-        }
+        // While dragging the origin stays where it was: the candidates are fixed for the whole drag, so the
+        // panel moves (animated, by whole columns) only when they appear and an edge column or row would
+        // not fit at the frozen spot. After a drop it stays put; on opening it snaps next to the icon.
+        // Too big for the screen (only after automatic growth on a smaller grid): free placement, scaled.
+        val anchorPt = if (dragging && fc != null) fc else settledOrigin ?: p.anchor.center
+        val fixedScale = if (dragging && fc != null) frozenScale else null
+        val (panel, placed) = FolderLattice.panel(grid, colGrid, anchorPt.x, anchorPt.y - insetTop, containerW, usableH, margin, minW, fixedScale)
+        val panelW = panel.width
+        val extraX = placed.padLeft
+        val place = placed.copy(top = placed.top + insetTop)
         // the panel is drawn unscaled at (left0, top0) and scaled around its origin point
         val left0 = place.left + panel.originX * (place.scale - 1f)
         val top0 = place.top + panel.originY * (place.scale - 1f)
@@ -199,7 +209,6 @@ fun TesseraFolderPopup(p: FolderPopupParams) {
         val aW by animateFloatAsState(panelW, springF, label = "w")
         val aH by animateFloatAsState(panel.height, springF, label = "h")
         val aScale by animateFloatAsState(place.scale, springF, label = "s")
-        var layerOrigin by remember { mutableStateOf(Offset.Zero) }
         // on-screen (scaled) panel rect in root coordinates
         val sx = { x: Float -> layerOrigin.x + aLeft + panel.originX + (x - panel.originX) * aScale }
         val sy = { y: Float -> layerOrigin.y + aTop + panel.originY + (y - panel.originY) * aScale }
@@ -230,6 +239,9 @@ fun TesseraFolderPopup(p: FolderPopupParams) {
             shadowElevation = 10.dp,
             modifier = Modifier
                 .offset { IntOffset(aLeft.roundToInt(), aTop.roundToInt()) }
+                // at its full size even when wider than the screen (a scaled-down panel): size() alone
+                // would cut it to the screen width before graphicsLayer scales it
+                .wrapContentSize(Alignment.TopStart, unbounded = true)
                 .size(with(density) { aW.toDp() }, with(density) { aH.toDp() })
                 .graphicsLayer {
                     val s = (0.35f + 0.65f * v) * aScale
@@ -339,6 +351,7 @@ fun TesseraFolderPopup(p: FolderPopupParams) {
                             onDragEnd = {
                                 val cur = drag ?: return@FolderItem
                                 if (!cur.out) {
+                                    if (cur.moved) settledOrigin = Offset(place.left + panel.originX * place.scale, place.top + panel.originY * place.scale)
                                     val to = cur.hover
                                     if (to != null && to != cellOf[cur.slot]) {
                                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)

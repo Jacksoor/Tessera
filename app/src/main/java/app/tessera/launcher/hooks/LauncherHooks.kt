@@ -206,6 +206,8 @@ data class FolderPopupParams(
     /** Opens the regular app long-press menu for an app inside the folder. */
     val openAppMenu: (AppKey, Rect) -> Unit,
     val dismiss: () -> Unit,
+    /** Columns of the grid the folder icon sits on (its home page, or the dock): the open folder's cell width follows them. */
+    val gridColumns: Int = 4,
 )
 
 data class DropOnItem(

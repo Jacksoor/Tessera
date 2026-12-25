@@ -390,6 +390,8 @@ fun LauncherRoot(vm: LauncherViewModel, activity: ActivityActions, homePresses: 
                                 launch = { k -> launch(k, open.anchor) },
                                 openAppMenu = { k, r -> ui.menu = MenuRequest.App(k, r, MenuSource.FOLDER, folderId = folder.id) },
                                 dismiss = { ui.openFolder = null },
+                                gridColumns = if (open.item.container == HomeItemEntity.CONTAINER_DOCK) settings.dockColumns
+                                    else home.screens.firstOrNull { it.id == open.item.container }?.cols ?: settings.defaultHomeCols,
                             )
                         )
                     }

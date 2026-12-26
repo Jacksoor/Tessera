@@ -32,8 +32,8 @@ fun TesseraFolderIcon(p: FolderIconParams) {
         p.slots.sortedWith(compareBy({ FolderLattice.isLattice(it.slotIndex) }, { if (FolderLattice.isLattice(it.slotIndex)) FolderLattice.rank(FolderLattice.decode(it.slotIndex)) else it.slotIndex }))
     }
     // Grid: compact centred grid, filled in the open folder's reading order (row, then column).
-    // Exact layout: the lattice arrangement in miniature. Stack, and folders still on legacy slots,
-    // keep the fixed layouts in slot order.
+    // Exact layout: the lattice arrangement in miniature (a window of it for larger folders). Stack,
+    // and folders still on legacy slots, keep the fixed layouts in slot order.
     val lattice = p.slots.isNotEmpty() && p.slots.all { FolderLattice.isLattice(it.slotIndex) }
     val placed = remember(style, count, slots, lattice) {
         val cells = if (lattice) slots.map { FolderLattice.decode(it.slotIndex) } else emptyList()

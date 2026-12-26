@@ -24,48 +24,45 @@ object FolderPreview {
     private const val GAP = 0.08f
 
     /**
-     * The folder's real arrangement in miniature: the first [count] apps (innermost, in ring order)
-     * keep their lattice positions relative to each other, gaps included, scaled into the unit square.
-     * When they span more than [maxSide] cells, the preview crops to the [maxSide]-wide window around
-     * the origin holding the most of them, then fills up with the next apps inside that window.
+     * Exact layout: the folder's real arrangement in miniature, gaps included.
+     *
+     * 1. A folder of at most [count] apps that fits in [maxSide]×[maxSide] cells is shown whole, at true
+     *    positions, centred.
+     * 2. Otherwise the preview is a window onto the folder: a window of [gridSize] of [count] cells
+     *    (3×3 for 5–9 apps). The window holding the most apps wins, then the one holding more of the
+     *    origin pair, then the one centred nearest the origin, then the innermost (ring order), then the
+     *    topmost-leftmost. Its apps (at most [count], innermost first) are shown at their true positions
+     *    inside the window, empty cells included.
      *
      * [cells] are the folder's occupied cells, one per app; the result refers to them by index.
      */
     fun spatial(cells: List<Cell>, count: Int, maxSide: Int = MAX_SIDE): List<PlacedPreview> {
         if (cells.isEmpty() || count <= 0) return emptyList()
-        val ranked = cells.indices.sortedWith(compareBy({ FolderLattice.rank(cells[it]) }, { it }))
-        var chosen = ranked.take(count)
-        val first = chosen.map { cells[it] }
-        val bx0 = first.minOf { it.x }; val bx1 = first.maxOf { it.x }
-        val by0 = first.minOf { it.y }; val by1 = first.maxOf { it.y }
-        if (bx1 - bx0 + 1 > maxSide || by1 - by0 + 1 > maxSide) {
-            // Square window of maxSide cells: most of the first apps, then the innermost of them,
-            // then the most apps overall (so later apps can fill the room the outliers leave).
-            fun inWindow(c: Cell, x0: Int, y0: Int) = c.x in x0 until x0 + maxSide && c.y in y0 until y0 + maxSide
-            var best: Triple<Int, Int, Triple<Int, Long, Int>>? = null
-            for (x0 in bx0 - maxSide + 1..bx1) for (y0 in by0 - maxSide + 1..by1) {
-                val inside = first.filter { inWindow(it, x0, y0) }
-                val score = Triple(inside.size, -inside.sumOf { FolderLattice.rank(it).toLong() }, cells.count { inWindow(it, x0, y0) })
-                if (best == null || compareValuesBy(score, best.third, { it.first }, { it.second }, { it.third }) > 0) best = Triple(x0, y0, score)
-            }
-            val (x0, y0) = best!!
-            chosen = ranked.filter { inWindow(cells[it], x0, y0) }.take(count)
+        val minX = cells.minOf { it.x }; val minY = cells.minOf { it.y }
+        val w = cells.maxOf { it.x } - minX + 1; val h = cells.maxOf { it.y } - minY + 1
+        if (cells.size <= count && w <= maxSide && h <= maxSide) {
+            return place(cells.indices.toList(), cells, minX, minY, w, h)
         }
-        val used = chosen.map { cells[it] }
-        val minX = used.minOf { it.x }; val minY = used.minOf { it.y }
-        val w = used.maxOf { it.x } - minX + 1; val h = used.maxOf { it.y } - minY + 1
-        val n = maxOf(w, h)
-        val size = (1f - GAP * (n + 1)) / n
-        val xOff = (1f - (w * size + (w - 1) * GAP)) / 2
-        val yOff = (1f - (h * size + (h - 1) * GAP)) / 2
-        return chosen.map { i ->
-            val c = cells[i]
-            PlacedPreview(i, PreviewItem(
-                cx = xOff + (c.x - minX) * (size + GAP) + size / 2,
-                cy = yOff + (c.y - minY) * (size + GAP) + size / 2,
-                size = size,
-            ))
+        val (gw, gh) = gridSize(count)
+        val winW = minOf(gw, maxSide); val winH = minOf(gh, maxSide)
+        val origin = listOf(Cell(0, 0), Cell(1, 0))
+        class Window(val x0: Int, val y0: Int, val apps: Int, val origins: Int, val dist: Double, val rank: Long)
+        var best: Window? = null
+        for (x0 in minX - winW + 1..minX + w - 1) for (y0 in minY - winH + 1..minY + h - 1) {
+            fun inside(c: Cell) = c.x in x0 until x0 + winW && c.y in y0 until y0 + winH
+            val held = cells.filter(::inside)
+            if (held.isEmpty()) continue
+            val dx = x0 + (winW - 1) / 2.0 - 0.5; val dy = y0 + (winH - 1) / 2.0
+            val cand = Window(x0, y0, held.size, origin.count(::inside), dx * dx + dy * dy, held.sumOf { FolderLattice.rank(it).toLong() })
+            val b = best
+            if (b == null || compareValuesBy(cand, b, { -it.apps }, { -it.origins }, { it.dist }, { it.rank }, { it.y0 }, { it.x0 }) < 0) best = cand
         }
+        val win = best!!
+        val chosen = cells.indices
+            .filter { cells[it].x in win.x0 until win.x0 + winW && cells[it].y in win.y0 until win.y0 + winH }
+            .sortedWith(compareBy({ FolderLattice.rank(cells[it]) }, { it }))
+            .take(count)
+        return place(chosen, cells, win.x0, win.y0, winW, winH)
     }
 
     /**

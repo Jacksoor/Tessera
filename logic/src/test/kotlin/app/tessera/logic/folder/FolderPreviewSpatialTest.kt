@@ -59,33 +59,55 @@ class FolderPreviewSpatialTest {
         assertEquals(2 * step, abs(placed[1].item.cx - placed[0].item.cx), eps)
     }
 
-    @Test fun previewCountLimitsToInnermostApps() {
+    /** The window a preview shows: the bounding box of the shown cells lies inside a [w]×[h] window. */
+    private fun shownCells(cells: List<Cell>, placed: List<PlacedPreview>) = placed.map { cells[it.index] }.toSet()
+
+    @Test fun fullerWindowWinsOverTheCentre() {
+        // The user's "Medien" folder: 4×3 with 11 apps, bottom-left empty. Exact with 9 shows the
+        // full 3×3 window (right three columns), not the 9 innermost apps scattered over 4 columns.
+        val cells = (-1..2).flatMap { x -> (0..2).map { y -> Cell(x, y) } } - Cell(-1, 2)
+        assertEquals(11, cells.size)
+        val placed = FolderPreview.spatial(cells, 9)
+        assertEquals((0..2).flatMap { x -> (0..2).map { y -> Cell(x, y) } }.toSet(), shownCells(cells, placed))
+        assertMirrors(cells, placed)
+    }
+
+    @Test fun windowKeepsItsGaps() {
+        // 10 apps in a 4×3 box, no full 3×3 window: the fullest one is shown with its gap in place
+        val cells = (-1..2).flatMap { x -> (0..2).map { y -> Cell(x, y) } } - Cell(-1, 2) - Cell(2, 2)
+        val placed = FolderPreview.spatial(cells, 9)
+        assertEquals(8, placed.size)
+        assertMirrors(cells, placed)
+        // a 3×3 window: the step is that of a 3-wide grid, so the gap keeps its cell
+        assertEquals((1f - 0.08f * 4) / 3, placed.first().item.size, eps)
+    }
+
+    @Test fun previewCountPicksAFullWindowAroundTheOrigin() {
         val cells = FolderLattice.cellsFor(12)
         val placed = FolderPreview.spatial(cells, 4)
-        assertEquals(4, placed.size)
-        val shown = placed.map { cells[it.index] }.toSet()
-        assertEquals(cells.sortedBy { FolderLattice.rank(it) }.take(4).toSet(), shown)
+        val shown = shownCells(cells, placed)
+        assertEquals(4, shown.size)
+        assertTrue(Cell(0, 0) in shown && Cell(1, 0) in shown)
+        assertEquals(2, shown.maxOf { it.x } - shown.minOf { it.x } + 1)
+        assertEquals(2, shown.maxOf { it.y } - shown.minOf { it.y } + 1)
         assertMirrors(cells, placed)
     }
 
     @Test fun cropsAroundTheOriginWhenTooWide() {
-        // a row of 7 with the origin pair in the middle: a 4-wide preview keeps the origin pair
+        // a row of 7 with the origin pair in the middle: a 3×3 window keeps the origin pair
         val cells = (-3..3).map { Cell(it, 0) }
-        val placed = FolderPreview.spatial(cells, 9, maxSide = 4)
-        val shown = placed.map { cells[it.index] }
-        assertEquals(4, shown.size)
+        val placed = FolderPreview.spatial(cells, 9)
+        val shown = shownCells(cells, placed)
+        assertEquals(3, shown.size)
         assertTrue(Cell(0, 0) in shown && Cell(1, 0) in shown)
-        assertTrue(shown.maxOf { it.x } - shown.minOf { it.x } + 1 <= 4)
         assertMirrors(cells, placed)
     }
 
-    @Test fun croppedWindowIsFilledUpWithLaterApps() {
-        // the first 3 apps span 4 columns; the 3×3 window around the origin drops (3,0) and takes
-        // the later (2,2) instead
+    @Test fun smallFolderIsShownWhole() {
+        // fits in 4×4 and has no more apps than the preview: everything, gaps included
         val cells = listOf(Cell(0, 0), Cell(1, 0), Cell(3, 0), Cell(2, 2))
-        assertTrue(FolderLattice.rank(Cell(2, 2)) > FolderLattice.rank(Cell(3, 0)))
-        val placed = FolderPreview.spatial(cells, 3, maxSide = 3)
-        assertEquals(setOf(Cell(0, 0), Cell(1, 0), Cell(2, 2)), placed.map { cells[it.index] }.toSet())
+        val placed = FolderPreview.spatial(cells, 9)
+        assertEquals(cells.toSet(), shownCells(cells, placed))
         assertMirrors(cells, placed)
     }
 

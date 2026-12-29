@@ -134,7 +134,7 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
         val suffix = "|v${ThemeOptimizer.ALGORITHM_VERSION}"
         for ((k, v) in tunedPrefs.all) {
             if (!k.endsWith(suffix)) continue
-            val parts = k.removeSuffix(suffix).split("|") // appKey | vc | mode
+            val parts = k.removeSuffix(suffix).split("|") // appKey | vc.installStamp | mode
             if (parts.size < 3) continue
             val params = ThemeParams.decode(v as? String) ?: continue
             tuned.putIfAbsent("${parts[0]}|${parts[2]}", params)
@@ -144,7 +144,7 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
 
     // ------------------------------------------------------------------ parametric theming
     // Every icon is themed: plate + glyph (+ mid tone), from ThemeParams that are auto-tuned per app
-    // (ThemeOptimizer, in the background, cached per component + versionCode + algorithm version)
+    // (ThemeOptimizer, in the background, cached per component + install + algorithm version)
     // or set by the user in the per-icon editor (stored in app_overrides.themeParams).
 
     /** Bumped when tuned or manual params change (Compose state: icons recompose). */
@@ -211,7 +211,7 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
     private val defaults = java.util.concurrent.ConcurrentHashMap<String, ThemeParams>()
 
     /** Quick default (no tuning); cached per app because it loads the icon drawable. */
-    private fun defaultParams(app: AppInfo): ThemeParams = defaults.getOrPut(app.key.toString()) { computeDefault(app) }
+    private fun defaultParams(app: AppInfo): ThemeParams = defaults.getOrPut("${app.key}@${app.installStamp}") { computeDefault(app) }
 
     private fun computeDefault(app: AppInfo): ThemeParams {
         val d = app.activityInfo.getIcon(context.resources.displayMetrics.densityDpi)
@@ -237,15 +237,21 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
         tunedPrefs.all.keys.filterNot { it.endsWith(suffix) }.takeIf { it.isNotEmpty() }?.let { stale ->
             tunedPrefs.edit().apply { stale.forEach { remove(it) } }.apply()
         }
+        // Entries of earlier installs (other version or APK) per app and mode, dropped once retuned.
+        val earlier = tunedPrefs.all.keys.filter { it.endsWith(suffix) }
+            .groupBy { k -> k.removeSuffix(suffix).split("|").let { "${it.first()}|${it.last()}" } }
         for (a in apps) {
             val vc = vcs.getOrPut(a.packageName) { runCatching { pm.getPackageInfo(a.packageName, 0).longVersionCode }.getOrDefault(0L) }
-            val pk = "${a.key}|$vc|$mk|v${ThemeOptimizer.ALGORITHM_VERSION}"
+            val pk = "${a.key}|$vc.${a.installStamp}|$mk|v${ThemeOptimizer.ALGORITHM_VERSION}"
             val dpi = context.resources.displayMetrics.densityDpi
             val hasMono = runCatching { (a.activityInfo.getIcon(dpi) as? AdaptiveIconDrawable)?.monochromeLayer != null }.getOrDefault(false)
             // Designer monochrome layer: always the app glyph, standard tint, never tuned.
             val params = if (hasMono) ThemeParams.MONO else ThemeParams.decode(tunedPrefs.getString(pk, null)) ?: runCatching {
                 ThemeOptimizer.optimize(planes(a, 32), budgetMs, lightGlyph = light).params
             }.getOrElse { defaultParams(a) }.also { tunedPrefs.edit().putString(pk, it.encode()).apply() }
+            earlier["${a.key}|$mk"]?.filter { it != pk }?.takeIf { it.isNotEmpty() }?.let { stale ->
+                tunedPrefs.edit().apply { stale.forEach { remove(it) } }.apply()
+            }
             if (tuned.put("${a.key}|$mk", params) != params) changed = true
         }
         val before = biases[mk]
@@ -299,7 +305,7 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
     }
 
     fun cacheKey(app: AppInfo, mode: IconMode, colors: IconColors, sizePx: Int, customUri: String?, @Suppress("UNUSED_PARAMETER") override: String? = null) =
-        "${app.key}|$mode|${if (mode == IconMode.THEMED && customUri == null) paramsFor(app, colors).encode() + "|" + biasFor(colors).key() else ""}|" +
+        "${app.key}@${app.installStamp}|$mode|${if (mode == IconMode.THEMED && customUri == null) paramsFor(app, colors).encode() + "|" + biasFor(colors).key() else ""}|" +
             "${colors.background}|${colors.foreground}|${colors.mid}|$sizePx|${customUri.orEmpty()}"
 
     fun invalidate() = cache.evictAll()

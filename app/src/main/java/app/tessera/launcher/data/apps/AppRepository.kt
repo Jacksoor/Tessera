@@ -51,6 +51,11 @@ data class AppInfo(
 ) {
     val packageName: String get() = key.packageName
     val component: ComponentName get() = activityInfo.componentName
+    /**
+     * Changes with every install of the app, also a reinstall with the same version code (the APK's
+     * folder is new each time), so caches of its icon can tell an updated icon from the old one.
+     */
+    val installStamp: String get() = Integer.toHexString(activityInfo.applicationInfo.sourceDir.orEmpty().hashCode())
 }
 
 sealed interface AppEvent {

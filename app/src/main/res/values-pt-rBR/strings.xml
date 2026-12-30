@@ -32,6 +32,9 @@
     <string name="settings_group_default_grid">Grade padrão para novas páginas</string>
     <string name="settings_columns">Colunas</string>
     <string name="settings_rows">Linhas</string>
+    <string name="settings_group_wallpaper">Plano de fundo</string>
+    <string name="settings_wallpaper_scroll">Rolar o plano de fundo com as páginas</string>
+    <string name="settings_wallpaper_scroll_summary">Acompanha suas páginas iniciais. Uma imagem estática cortada no tamanho da tela não tem o que rolar.</string>
     <string name="settings_home_grid_hint">Cada página tem a própria grade: toque e mantenha pressionado um espaço vazio → botão de grade da página.</string>
     <string name="settings_show_dock">Mostrar dock</string>
     <string name="settings_show_dock_summary">Linha fixa na parte de baixo de cada página</string>

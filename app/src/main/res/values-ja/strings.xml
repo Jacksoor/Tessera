@@ -32,6 +32,9 @@
     <string name="settings_group_default_grid">新しいページのグリッド</string>
     <string name="settings_columns">列</string>
     <string name="settings_rows">行</string>
+    <string name="settings_group_wallpaper">壁紙</string>
+    <string name="settings_wallpaper_scroll">ページに合わせて壁紙をスクロール</string>
+    <string name="settings_wallpaper_scroll_summary">ホームのページに合わせて動きます。画面サイズに切り抜かれた静止画像はスクロールしません。</string>
     <string name="settings_home_grid_hint">ページごとにグリッドを設定できます。空いている場所を長押し → ページのグリッドボタン。</string>
     <string name="settings_show_dock">ドックを表示</string>
     <string name="settings_show_dock_summary">全ページの下部に固定される行</string>

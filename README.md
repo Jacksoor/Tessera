@@ -17,6 +17,8 @@ that share one grid, and drawer tabs you can sort your apps into.
 - **One grid everywhere.** Home pages and the app drawer use the same grid. Each home page has its own
   rows and columns, with a live preview while you change them.
 - **Dock** across all pages; it can hold folders too.
+- **Wallpaper scrolls with your pages** (can be turned off). A still image that's cropped to the
+  screen has nothing to scroll; live wallpapers and wider images move.
 - **App drawer with tabs.** Sort apps into tabs such as Games or Work. New apps get a dot and a
   suggested tab; "Sort apps into tabs" goes through the unsorted ones quickly. Search sits at the
   bottom, within thumb reach. Drag an app upwards out of the drawer to drop it on a home page.

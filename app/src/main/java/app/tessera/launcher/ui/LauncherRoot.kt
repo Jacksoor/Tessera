@@ -152,6 +152,7 @@ fun LauncherRoot(vm: LauncherViewModel, activity: ActivityActions, homePresses: 
                     val heightPx = constraints.maxHeight.toFloat()
                     ui.screenWidthPx = constraints.maxWidth.toFloat()
                     val pager = rememberPagerState { home.screens.size + if (ui.editMode) 1 else 0 }
+                    WallpaperScrollEffect(pager, home.screens.size, settings.wallpaperScroll)
                     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
 
                     fun setDrawer(open: Boolean, velocity: Float = 0f) {
@@ -628,3 +629,26 @@ private fun startShortcut(ctx: android.content.Context, s: ShortcutInfo, anchor:
     }
 }
 
+/**
+ * Keeps the wallpaper's offset in step with the home pages (or centred when [enabled] is off).
+ * Only the [pages] real pages count; the offset is sent only when it changes.
+ */
+@Composable
+private fun WallpaperScrollEffect(pager: androidx.compose.foundation.pager.PagerState, pages: Int, enabled: Boolean) {
+    val view = androidx.compose.ui.platform.LocalView.current
+    LaunchedEffect(view, pages, enabled) {
+        val wm = android.app.WallpaperManager.getInstance(view.context)
+        val step = if (enabled) app.tessera.logic.home.WallpaperScroll.step(pages) else 0f
+        while (view.windowToken == null) kotlinx.coroutines.delay(100) // not attached yet
+        snapshotFlow {
+            if (enabled) app.tessera.logic.home.WallpaperScroll.offset(pager.currentPage, pager.currentPageOffsetFraction, pages)
+            else app.tessera.logic.home.WallpaperScroll.CENTRE
+        }.distinctUntilChanged().collect { x ->
+            val token = view.windowToken ?: return@collect
+            runCatching {
+                wm.setWallpaperOffsetSteps(step, 1f)
+                wm.setWallpaperOffsets(token, x, 0.5f)
+            }
+        }
+    }
+}

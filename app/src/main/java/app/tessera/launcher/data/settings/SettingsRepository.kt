@@ -30,6 +30,8 @@ data class LauncherSettings(
     val dynamicColor: Boolean = true,
     /** Drawer: continuous (lazy, fling) scrolling; false = vertical pages. */
     val drawerContinuous: Boolean = true,
+    /** The wallpaper follows the home pages while swiping. */
+    val wallpaperScroll: Boolean = true,
     /** Fraction of the drawer width to over-drag past the last tab to reveal sensitive tabs. */
     val sensitiveRevealThreshold: Float = 0.35f,
     /** Which side of the visible tabs the hidden (sensitive) tabs sit on, and where the reveal pull happens. */
@@ -51,6 +53,7 @@ class SettingsRepository(private val context: Context) {
         val defaultHomeCols = intPreferencesKey("home_cols")
         val dynamicColor = booleanPreferencesKey("dynamic_color")
         val drawerContinuous = booleanPreferencesKey("drawer_continuous")
+        val wallpaperScroll = booleanPreferencesKey("wallpaper_scroll")
         /** Float 0.2..0.6 stored as text (custom key so the features module's Tab visibility page can show it). */
         val sensitiveRevealThreshold = custom("sensitive_reveal_threshold")
         /** "left" | "right" (default): side of the hidden tabs (custom key, shown on the Tab visibility page). */
@@ -75,6 +78,7 @@ class SettingsRepository(private val context: Context) {
             defaultHomeCols = p[Keys.defaultHomeCols] ?: d.defaultHomeCols,
             dynamicColor = p[Keys.dynamicColor] ?: d.dynamicColor,
             drawerContinuous = p[Keys.drawerContinuous] ?: d.drawerContinuous,
+            wallpaperScroll = p[Keys.wallpaperScroll] ?: d.wallpaperScroll,
             sensitiveRevealThreshold = p[Keys.sensitiveRevealThreshold]?.toFloatOrNull()?.coerceIn(0.2f, 0.6f)
                 ?: d.sensitiveRevealThreshold,
             sensitiveRevealSide = app.tessera.logic.tabs.TabOrder.Side.fromKey(p[Keys.sensitiveRevealSide]),

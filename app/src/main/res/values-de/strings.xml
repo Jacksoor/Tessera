@@ -32,6 +32,9 @@
     <string name="settings_group_default_grid">Standardraster für neue Seiten</string>
     <string name="settings_columns">Spalten</string>
     <string name="settings_rows">Zeilen</string>
+    <string name="settings_group_wallpaper">Hintergrund</string>
+    <string name="settings_wallpaper_scroll">Hintergrund mit Seiten scrollen</string>
+    <string name="settings_wallpaper_scroll_summary">Bewegt sich mit deinen Startseiten. Ein auf den Bildschirm zugeschnittenes Standbild kann nicht scrollen.</string>
     <string name="settings_home_grid_hint">Jede Seite hat ihr eigenes Raster: Leere Stelle lange drücken → Raster-Schaltfläche der Seite.</string>
     <string name="settings_show_dock">Dock anzeigen</string>
     <string name="settings_show_dock_summary">Feste Leiste unten auf jeder Seite</string>

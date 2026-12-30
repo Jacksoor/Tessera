@@ -32,6 +32,9 @@
     <string name="settings_group_default_grid">Сетка для новых страниц</string>
     <string name="settings_columns">Столбцы</string>
     <string name="settings_rows">Строки</string>
+    <string name="settings_group_wallpaper">Обои</string>
+    <string name="settings_wallpaper_scroll">Прокручивать обои вместе со страницами</string>
+    <string name="settings_wallpaper_scroll_summary">Обои движутся вместе со страницами главного экрана. Неподвижное изображение, обрезанное по размеру экрана, прокручивать нечего.</string>
     <string name="settings_home_grid_hint">У каждой страницы своя сетка: долгое нажатие на пустое место → кнопка сетки на странице.</string>
     <string name="settings_show_dock">Показывать док</string>
     <string name="settings_show_dock_summary">Закреплённый ряд внизу каждой страницы</string>

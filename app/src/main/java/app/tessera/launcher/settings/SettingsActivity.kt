@@ -271,6 +271,9 @@ private fun HomePage(s: LauncherSettings, onBack: () -> Unit) {
             { i, l -> SliderPref(stringResource(R.string.settings_columns), s.defaultHomeCols.toFloat(), 2f..10f, 7, i, l) { setI(Keys.defaultHomeCols, it.roundToInt()) } },
             { i, l -> SliderPref(stringResource(R.string.settings_rows), s.defaultHomeRows.toFloat(), 2f..12f, 9, i, l) { setI(Keys.defaultHomeRows, it.roundToInt()) } },
         ))
+        PreferenceGroup(stringResource(R.string.settings_group_wallpaper), listOf(
+            { i, l -> SwitchPref(stringResource(R.string.settings_wallpaper_scroll), stringResource(R.string.settings_wallpaper_scroll_summary), s.wallpaperScroll, i, l) { setB(Keys.wallpaperScroll, it) } },
+        ))
         Text(stringResource(R.string.settings_home_grid_hint),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(16.dp))

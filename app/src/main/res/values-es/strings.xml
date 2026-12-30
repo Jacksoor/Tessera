@@ -32,6 +32,9 @@
     <string name="settings_group_default_grid">Cuadrícula para páginas nuevas</string>
     <string name="settings_columns">Columnas</string>
     <string name="settings_rows">Filas</string>
+    <string name="settings_group_wallpaper">Fondo de pantalla</string>
+    <string name="settings_wallpaper_scroll">Desplazar el fondo con las páginas</string>
+    <string name="settings_wallpaper_scroll_summary">Se mueve con tus páginas de inicio. Una imagen fija recortada al tamaño de la pantalla no tiene nada que desplazar.</string>
     <string name="settings_home_grid_hint">Cada página tiene su propia cuadrícula: mantén pulsado un espacio vacío → botón de cuadrícula de la página.</string>
     <string name="settings_show_dock">Mostrar dock</string>
     <string name="settings_show_dock_summary">Fila fija en la parte inferior de cada página</string>

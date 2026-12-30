@@ -41,6 +41,9 @@
     <string name="settings_columns">Columns</string>
     <!-- Slider: number of grid rows. -->
     <string name="settings_rows">Rows</string>
+    <string name="settings_group_wallpaper">Wallpaper</string>
+    <string name="settings_wallpaper_scroll">Scroll wallpaper with pages</string>
+    <string name="settings_wallpaper_scroll_summary">Moves with your home pages. A still image cropped to the screen has nothing to scroll.</string>
     <string name="settings_home_grid_hint">Each page has its own grid: long-press empty space → grid button on the page.</string>
     <string name="settings_show_dock">Show dock</string>
     <string name="settings_show_dock_summary">Pinned row at the bottom of every page</string>

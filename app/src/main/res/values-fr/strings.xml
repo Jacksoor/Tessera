@@ -32,6 +32,9 @@
     <string name="settings_group_default_grid">Grille par défaut des nouvelles pages</string>
     <string name="settings_columns">Colonnes</string>
     <string name="settings_rows">Lignes</string>
+    <string name="settings_group_wallpaper">Fond d\'écran</string>
+    <string name="settings_wallpaper_scroll">Faire défiler le fond d\'écran avec les pages</string>
+    <string name="settings_wallpaper_scroll_summary">Suit vos pages d\'accueil. Une image fixe recadrée à la taille de l\'écran n\'a rien à faire défiler.</string>
     <string name="settings_home_grid_hint">Chaque page a sa propre grille : appuyez de manière prolongée sur un espace vide → bouton Grille de la page.</string>
     <string name="settings_show_dock">Afficher le dock</string>
     <string name="settings_show_dock_summary">Rangée fixe en bas de chaque page</string>

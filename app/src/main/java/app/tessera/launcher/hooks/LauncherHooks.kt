@@ -51,6 +51,12 @@ object LauncherHooks {
     val blurSupported: Boolean = android.os.Build.VERSION.SDK_INT >= 31
 
     /**
+     * Whether the wallpaper can be blurred right now: Android turns cross-window blur off at times
+     * (battery saver, some power or thermal states). Kept current by MainActivity.
+     */
+    val wallpaperBlurOn = MutableStateFlow(blurSupported)
+
+    /**
      * Called when an app is dropped onto another home item (app or folder).
      * Return true if handled (e.g. folder created / app added to folder); otherwise the
      * launcher places the dropped app in the nearest free cell.

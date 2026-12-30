@@ -222,12 +222,14 @@ fun TesseraFolderPopup(p: FolderPopupParams) {
             return Offset(o.x + extraX, o.y)
         }
         val v = progress.value
+        val wallpaperBlur by LauncherHooks.wallpaperBlurOn.collectAsState()
 
         Box(
             Modifier.fillMaxSize()
                 .onGloballyPositioned { layerOrigin = it.positionInRoot() }
-                // without blur (below Android 12) the home screen stays sharp: dim it more so the folder stands out
-                .background(Color.Black.copy(alpha = (if (LauncherHooks.blurSupported) 0.28f else 0.5f) * v))
+                // without wallpaper blur (below Android 12, or while Android has it turned off) the
+                // background stays sharp: dim it more so the folder stands out
+                .background(Color.Black.copy(alpha = (if (LauncherHooks.blurSupported && wallpaperBlur) 0.28f else 0.5f) * v))
                 .pointerInput(Unit) { detectTapGestures { close() } },
         )
 

@@ -210,13 +210,28 @@ class MainActivity : ComponentActivity() {
     private fun setupWindowBlur() {
         if (Build.VERSION.SDK_INT < 31) return
         val wm = getSystemService(WindowManager::class.java)
+        // Android turns cross-window blur off and on by itself (battery saver, power and thermal
+        // states). The blur is always requested, so it appears as soon as Android allows it again;
+        // while it's off, the folder dims more instead ([LauncherHooks.wallpaperBlurOn]).
+        // Before, a value sent while blur was off was skipped and the wallpaper stayed sharp.
+        // Asked once directly: on a system without window blur (a OnePlus 5 on /e/OS) the listener
+        // isn't guaranteed to report it, and the stronger dim must apply from the start.
+        LauncherHooks.wallpaperBlurOn.value = wm.isCrossWindowBlurEnabled
+        val listener = java.util.function.Consumer<Boolean> { on -> LauncherHooks.wallpaperBlurOn.value = on }
+        wm.addCrossWindowBlurEnabledListener(mainExecutor, listener)
+        lifecycle.addObserver(object : androidx.lifecycle.DefaultLifecycleObserver {
+            override fun onDestroy(owner: androidx.lifecycle.LifecycleOwner) = wm.removeCrossWindowBlurEnabledListener(listener)
+        })
+        // The blur-behind layer also gets a faint dim. Android puts the blur on the window's dim layer;
+        // with dim 0 that layer has alpha 0, and Android 17's SurfaceFlinger (seen on a Pixel 10 with
+        // GrapheneOS) counts it as invisible ("alpha=0 backgroundBlurRadius=59") and skips the blur on
+        // screen, while screenshots still draw it.
         lifecycleScope.launch {
             LauncherHooks.homeBlur.collect { v ->
-                if (!wm.isCrossWindowBlurEnabled) return@collect
                 val radius = (v * 48 * resources.displayMetrics.density / 2).roundToInt()
-                if (radius > 0) window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
-                else window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
-                window.attributes = window.attributes.apply { blurBehindRadius = radius }
+                if (radius > 0) window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND or WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+                else window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND or WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+                window.attributes = window.attributes.apply { blurBehindRadius = radius; dimAmount = 0.04f * v }
             }
         }
     }

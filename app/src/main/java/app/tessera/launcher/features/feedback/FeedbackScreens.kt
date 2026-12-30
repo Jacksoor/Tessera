@@ -114,24 +114,25 @@ fun FeedbackSettingsScreen() {
     var github by remember { mutableStateOf<SavedReport?>(null) } // report whose GitHub preview is open
     val targets = remember { ReportTargets.available(app) } // extra report targets (local overlay)
 
-    fun sendTo(target: ReportTarget, list: List<SavedReport>) {
+    fun sendTo(target: ReportTarget, list: List<SavedReport>, afterSent: () -> Unit = {}) {
         if (list.isEmpty() || busy.isNotEmpty()) return
         busy = list.map { it.name }.toSet()
         scope.launch {
             runCatching { ReportTargets.send(context, target, list) }
-                .onSuccess { Feedback.action("feedback: sent ${list.size} report(s) to ${target.id}"); selection = null }
+                .onSuccess { Feedback.action("feedback: sent ${list.size} report(s) to ${target.id}"); selection = null; afterSent() }
                 .onFailure { Feedback.snackbar.tryEmit(res.getString(R.string.feedback_send_failed, it.message.orEmpty())) }
             busy = emptySet()
             refresh++
         }
     }
 
-    // "Save & send to <target>" on the report screen: send the new report once the list is here
+    // "Save & send to <target>" on the report screen: send the new report once the list is here, then
+    // close the list again, so finishing the send (or coming back from the target) lands on home
     LaunchedEffect(reports) {
         val (name, id) = Feedback.pendingTarget ?: return@LaunchedEffect
         val r = reports.firstOrNull { it.name == name } ?: return@LaunchedEffect
         Feedback.pendingTarget = null
-        targets.firstOrNull { it.id == id }?.let { sendTo(it, listOf(r)) }
+        targets.firstOrNull { it.id == id }?.let { sendTo(it, listOf(r)) { (context as? Activity)?.finish() } }
     }
 
     fun shareImage(list: List<SavedReport>) {
@@ -211,8 +212,11 @@ fun FeedbackSettingsScreen() {
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.feedback_saved_reports, reports.size), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            // Title on its own line, actions below it: side by side they squeezed the title into
+            // one syllable per line in longer languages.
+            Text(stringResource(R.string.feedback_saved_reports, reports.size), style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp))
+            Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                 targets.singleOrNull()?.let { t ->
                     val unsent = reports.filter { t.id !in it.sentTo }
                     if (unsent.isNotEmpty()) TextButton(enabled = busy.isEmpty(), onClick = { sendTo(t, unsent) }) { Text(stringResource(R.string.feedback_send_all_unsent, unsent.size)) }

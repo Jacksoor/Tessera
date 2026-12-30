@@ -32,6 +32,8 @@
     <string name="settings_group_default_grid">新页面的默认网格</string>
     <string name="settings_columns">列数</string>
     <string name="settings_rows">行数</string>
+    <string name="settings_wallpaper_style">壁纸和样式</string>
+    <string name="settings_wallpaper_style_summary">Material You 颜色来自你的壁纸。可在 Android 的“壁纸和样式”设置中更改。</string>
     <string name="settings_group_wallpaper">壁纸</string>
     <string name="settings_wallpaper_scroll">壁纸随页面滚动</string>
     <string name="settings_wallpaper_scroll_summary">随主屏幕页面移动。裁剪为屏幕大小的静态图片无法滚动。</string>

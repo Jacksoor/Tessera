@@ -355,6 +355,13 @@ private fun IconsPage(s: LauncherSettings, onBack: () -> Unit) {
     val ctx = LocalContext.current
     val res = LocalResources.current
     SettingsScaffold(stringResource(R.string.settings_icons_title), onBack) {
+        // Material You colours come from Android 12 on; below, Tessera always uses its own palette
+        if (Build.VERSION.SDK_INT >= 31) PreferenceGroup(stringResource(R.string.settings_group_colors), listOf(
+            { i, l -> SwitchPref(stringResource(R.string.settings_material_you), stringResource(R.string.settings_material_you_summary), s.dynamicColor, i, l) { setB(Keys.dynamicColor, it) } },
+            { i, l -> PreferenceItem(stringResource(R.string.settings_wallpaper_style), stringResource(R.string.settings_wallpaper_style_summary), i, l, Icons.Rounded.Palette) {
+                openWallpaperAndStyle(ctx)
+            } },
+        ))
         PreferenceGroup(stringResource(R.string.settings_group_icons), listOf(
             { i, l -> SwitchPref(stringResource(R.string.settings_themed_icons), stringResource(R.string.settings_themed_icons_summary), s.iconTheme == IconTheme.THEMED, i, l) {
                 ctx.graph.icons.invalidate()
@@ -366,11 +373,21 @@ private fun IconsPage(s: LauncherSettings, onBack: () -> Unit) {
         ))
         CustomIconsSection()
         IconThemingSection(s)
-        // Material You colours come from Android 12 on; below, Tessera always uses its own palette
-        if (Build.VERSION.SDK_INT >= 31) PreferenceGroup(stringResource(R.string.settings_group_colors), listOf(
-            { i, l -> SwitchPref(stringResource(R.string.settings_material_you), stringResource(R.string.settings_material_you_summary), s.dynamicColor, i, l) { setB(Keys.dynamicColor, it) } },
-        ))
     }
+}
+
+/**
+ * Android's own "Wallpaper & style" screen, where the Material You colours are picked. Asks for
+ * ACTION_SET_WALLPAPER from the phone's wallpaper picker (Pixel, AOSP) when there is one, so other
+ * apps that handle the action (a gallery) don't come up first.
+ */
+private fun openWallpaperAndStyle(ctx: android.content.Context) {
+    val intent = Intent(Intent.ACTION_SET_WALLPAPER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    val pickers = listOf("com.google.android.apps.wallpaper", "com.android.wallpaper", "com.android.wallpaper.picker")
+    @Suppress("DEPRECATION") // the flags overload is API 33+
+    val handlers = ctx.packageManager.queryIntentActivities(intent, 0).map { it.activityInfo.packageName }
+    val picker = pickers.firstOrNull { it in handlers }
+    runCatching { ctx.startActivity(if (picker != null) Intent(intent).setPackage(picker) else intent) }
 }
 
 @Composable

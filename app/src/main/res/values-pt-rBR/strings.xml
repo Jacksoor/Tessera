@@ -32,6 +32,8 @@
     <string name="settings_group_default_grid">Grade padrão para novas páginas</string>
     <string name="settings_columns">Colunas</string>
     <string name="settings_rows">Linhas</string>
+    <string name="settings_wallpaper_style">Plano de fundo e estilo</string>
+    <string name="settings_wallpaper_style_summary">As cores do Material You vêm do seu plano de fundo. Mude-as nas configurações de plano de fundo e estilo do Android.</string>
     <string name="settings_group_wallpaper">Plano de fundo</string>
     <string name="settings_wallpaper_scroll">Rolar o plano de fundo com as páginas</string>
     <string name="settings_wallpaper_scroll_summary">Acompanha suas páginas iniciais. Uma imagem estática cortada no tamanho da tela não tem o que rolar.</string>

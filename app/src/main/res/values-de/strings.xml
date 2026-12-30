@@ -32,6 +32,8 @@
     <string name="settings_group_default_grid">Standardraster für neue Seiten</string>
     <string name="settings_columns">Spalten</string>
     <string name="settings_rows">Zeilen</string>
+    <string name="settings_wallpaper_style">Hintergrund &amp; Stil</string>
+    <string name="settings_wallpaper_style_summary">Die Material-You-Farben kommen von deinem Hintergrund. Ändere sie in den Android-Einstellungen für Hintergrund &amp; Stil.</string>
     <string name="settings_group_wallpaper">Hintergrund</string>
     <string name="settings_wallpaper_scroll">Hintergrund mit Seiten scrollen</string>
     <string name="settings_wallpaper_scroll_summary">Bewegt sich mit deinen Startseiten. Ein auf den Bildschirm zugeschnittenes Standbild kann nicht scrollen.</string>

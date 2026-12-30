@@ -32,6 +32,8 @@
     <string name="settings_group_default_grid">Grille par défaut des nouvelles pages</string>
     <string name="settings_columns">Colonnes</string>
     <string name="settings_rows">Lignes</string>
+    <string name="settings_wallpaper_style">Fond d\'écran et style</string>
+    <string name="settings_wallpaper_style_summary">Les couleurs Material You viennent de votre fond d\'écran. Modifiez-les dans les réglages Fond d\'écran et style d\'Android.</string>
     <string name="settings_group_wallpaper">Fond d\'écran</string>
     <string name="settings_wallpaper_scroll">Faire défiler le fond d\'écran avec les pages</string>
     <string name="settings_wallpaper_scroll_summary">Suit vos pages d\'accueil. Une image fixe recadrée à la taille de l\'écran n\'a rien à faire défiler.</string>

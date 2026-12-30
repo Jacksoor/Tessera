@@ -32,6 +32,8 @@
     <string name="settings_group_default_grid">Сетка для новых страниц</string>
     <string name="settings_columns">Столбцы</string>
     <string name="settings_rows">Строки</string>
+    <string name="settings_wallpaper_style">Обои и стиль</string>
+    <string name="settings_wallpaper_style_summary">Цвета Material You берутся из обоев. Изменить их можно в настройках Android «Обои и стиль».</string>
     <string name="settings_group_wallpaper">Обои</string>
     <string name="settings_wallpaper_scroll">Прокручивать обои вместе со страницами</string>
     <string name="settings_wallpaper_scroll_summary">Обои движутся вместе со страницами главного экрана. Неподвижное изображение, обрезанное по размеру экрана, прокручивать нечего.</string>

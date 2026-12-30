@@ -41,6 +41,8 @@
     <string name="settings_columns">Columns</string>
     <!-- Slider: number of grid rows. -->
     <string name="settings_rows">Rows</string>
+    <string name="settings_wallpaper_style">Wallpaper &amp; style</string>
+    <string name="settings_wallpaper_style_summary">Material You colours come from your wallpaper. Change them in Android\'s wallpaper &amp; style settings.</string>
     <string name="settings_group_wallpaper">Wallpaper</string>
     <string name="settings_wallpaper_scroll">Scroll wallpaper with pages</string>
     <string name="settings_wallpaper_scroll_summary">Moves with your home pages. A still image cropped to the screen has nothing to scroll.</string>

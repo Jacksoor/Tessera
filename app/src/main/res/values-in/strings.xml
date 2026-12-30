@@ -32,6 +32,8 @@
     <string name="settings_group_default_grid">Petak default untuk halaman baru</string>
     <string name="settings_columns">Kolom</string>
     <string name="settings_rows">Baris</string>
+    <string name="settings_wallpaper_style">Wallpaper &amp; gaya</string>
+    <string name="settings_wallpaper_style_summary">Warna Material You berasal dari wallpaper. Ubah di setelan Wallpaper &amp; gaya Android.</string>
     <string name="settings_group_wallpaper">Wallpaper</string>
     <string name="settings_wallpaper_scroll">Gulir wallpaper bersama halaman</string>
     <string name="settings_wallpaper_scroll_summary">Bergerak mengikuti halaman layar utama. Gambar diam yang dipotong seukuran layar tidak bisa digulir.</string>

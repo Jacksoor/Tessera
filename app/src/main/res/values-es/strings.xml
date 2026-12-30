@@ -32,6 +32,8 @@
     <string name="settings_group_default_grid">Cuadrícula para páginas nuevas</string>
     <string name="settings_columns">Columnas</string>
     <string name="settings_rows">Filas</string>
+    <string name="settings_wallpaper_style">Fondo de pantalla y estilo</string>
+    <string name="settings_wallpaper_style_summary">Los colores de Material You salen de tu fondo de pantalla. Cámbialos en los ajustes de fondo de pantalla y estilo de Android.</string>
     <string name="settings_group_wallpaper">Fondo de pantalla</string>
     <string name="settings_wallpaper_scroll">Desplazar el fondo con las páginas</string>
     <string name="settings_wallpaper_scroll_summary">Se mueve con tus páginas de inicio. Una imagen fija recortada al tamaño de la pantalla no tiene nada que desplazar.</string>

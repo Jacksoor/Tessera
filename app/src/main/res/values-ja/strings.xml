@@ -32,6 +32,8 @@
     <string name="settings_group_default_grid">新しいページのグリッド</string>
     <string name="settings_columns">列</string>
     <string name="settings_rows">行</string>
+    <string name="settings_wallpaper_style">壁紙とスタイル</string>
+    <string name="settings_wallpaper_style_summary">Material You の色は壁紙から決まります。Android の「壁紙とスタイル」で変更できます。</string>
     <string name="settings_group_wallpaper">壁紙</string>
     <string name="settings_wallpaper_scroll">ページに合わせて壁紙をスクロール</string>
     <string name="settings_wallpaper_scroll_summary">ホームのページに合わせて動きます。画面サイズに切り抜かれた静止画像はスクロールしません。</string>

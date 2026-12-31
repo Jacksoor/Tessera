@@ -1,0 +1,5 @@
+• Backup: export your layout, tabs and settings to one file and restore it, also on a new phone
+• Tabs remember apps you uninstall: reinstalled, they're back in their tab
+• Status bar icons follow the wallpaper and what's open, not the system theme
+• Tidy up packs a folder into the squarest shape for its apps
+• Icons with wide margins (like Drive) no longer turn blank

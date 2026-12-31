@@ -26,13 +26,15 @@ class Converters {
         AppOverrideEntity::class,
         NewAppEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
     autoMigrations = [
         // v2: app_overrides.iconStyle (nullable, no default needed)
         AutoMigration(from = 1, to = 2),
         // v3: app_overrides.themeParams (nullable)
         AutoMigration(from = 2, to = 3),
+        // v4: folders.previewWindowX/previewWindowY (nullable: the Exact preview's chosen window)
+        AutoMigration(from = 3, to = 4),
     ],
 )
 @TypeConverters(Converters::class)

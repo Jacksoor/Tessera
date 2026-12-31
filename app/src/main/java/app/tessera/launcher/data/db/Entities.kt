@@ -71,6 +71,12 @@ data class FolderEntity(
     val previewCount: Int = 4,
     /** Free-form preview layout id owned by the features module (e.g. "grid", "stack"). */
     val previewLayout: String = "grid",
+    /**
+     * Top-left lattice cell of the window the Exact preview shows, chosen by the user; null = automatic.
+     * Both set or both null. A window that no longer holds an app falls back to automatic for display.
+     */
+    val previewWindowX: Int? = null,
+    val previewWindowY: Int? = null,
 )
 
 /**

@@ -220,8 +220,14 @@
     <!-- Shown under the segmented buttons when Grid is chosen. -->
     <string name="folder_preview_grid_hint">Grid: the preview is a window onto the open folder, around where it started. Without a clear block of apps there, it shows the first apps in order.</string>
     <string name="folder_preview_exact_hint">Exact layout: the preview mirrors the open folder\'s arrangement, gaps included.</string>
-    <!-- %1$d: number of apps the folder icon shows. -->
-    <string name="folder_settings_preview_count">Apps in preview: %1$d</string>
+    <!-- Label above three segmented buttons: 1, 2×2, 3×3 apps in the folder icon. -->
+    <string name="folder_settings_preview_size">Preview size</string>
+    <!-- Label above a map of the folder where a frame marks the part of the folder the closed folder icon shows. -->
+    <string name="folder_preview_window">Shown in the icon</string>
+    <!-- Under that map: the frame can be dragged, or a tap moves it to the tapped app. -->
+    <string name="folder_preview_window_hint">Drag the frame or tap an app.</string>
+    <!-- Chip, keep very short: the app picks the part shown by itself. -->
+    <string name="folder_preview_window_auto">Automatic</string>
 
     <!-- Home pages -->
     <!-- The ONE page set as Home (where the home button goes), not any page of the home screen. -->

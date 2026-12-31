@@ -63,9 +63,9 @@ class FolderPreviewSpatialTest {
     private fun shownCells(cells: List<Cell>, placed: List<PlacedPreview>) = placed.map { cells[it.index] }.toSet()
 
     @Test fun fullerWindowWinsOverTheCentre() {
-        // The user's "Medien" folder: 4×3 with 11 apps, bottom-left empty. Exact with 9 shows the
-        // full 3×3 window (right three columns), not the 9 innermost apps scattered over 4 columns.
-        val cells = (-1..2).flatMap { x -> (0..2).map { y -> Cell(x, y) } } - Cell(-1, 2)
+        // Exact with 9 shows the full 3×3 window (right three columns), not the 9 innermost apps
+        // scattered over 4 columns.
+        val cells = medien
         assertEquals(11, cells.size)
         val placed = FolderPreview.spatial(cells, 9)
         assertEquals((0..2).flatMap { x -> (0..2).map { y -> Cell(x, y) } }.toSet(), shownCells(cells, placed))
@@ -109,6 +109,49 @@ class FolderPreviewSpatialTest {
         val placed = FolderPreview.spatial(cells, 9)
         assertEquals(cells.toSet(), shownCells(cells, placed))
         assertMirrors(cells, placed)
+    }
+
+    /** The user's "Medien" folder: 4×3 with 11 apps, bottom-left empty. */
+    private val medien = (-1..2).flatMap { x -> (0..2).map { y -> Cell(x, y) } } - Cell(-1, 2)
+
+    @Test fun fixedWindowShowsExactlyItsCellsAtTruePositions() {
+        // the left three columns instead of the automatic right three: 8 apps, the empty corner kept
+        val placed = FolderPreview.spatial(medien, 9, window = Cell(-1, 0))
+        val window = (-1..1).flatMap { x -> (0..2).map { y -> Cell(x, y) } } - Cell(-1, 2)
+        assertEquals(window.toSet(), shownCells(medien, placed))
+        assertMirrors(medien, placed)
+        // true positions inside the 3×3 window: cell (x, y) sits in column x + 1, row y
+        val size = (1f - 0.08f * 4) / 3
+        for (p in placed) {
+            val c = medien[p.index]
+            assertEquals(size, p.item.size, eps)
+            assertEquals(0.08f + (c.x + 1) * (size + 0.08f) + size / 2, p.item.cx, eps)
+            assertEquals(0.08f + c.y * (size + 0.08f) + size / 2, p.item.cy, eps)
+        }
+        assertEquals(PreviewWindow(-1, 0, 3, 3), FolderPreview.spatialWindow(medien, 9, Cell(-1, 0)))
+    }
+
+    @Test fun fixedWindowMayHangOverTheEdge() {
+        // a 2×2 window on the top-right corner holding one app is still the user's choice
+        val placed = FolderPreview.spatial(medien, 4, window = Cell(2, -1))
+        assertEquals(setOf(Cell(2, 0)), shownCells(medien, placed))
+        val size = (1f - 0.08f * 3) / 2
+        val only = placed.single().item
+        assertEquals(0.08f + size / 2, only.cx, eps) // left column
+        assertEquals(0.08f + (size + 0.08f) + size / 2, only.cy, eps) // bottom row
+    }
+
+    @Test fun emptyFixedWindowFallsBackToAutomatic() {
+        assertEquals(FolderPreview.spatial(medien, 9), FolderPreview.spatial(medien, 9, window = Cell(10, 10)))
+        assertEquals(FolderPreview.spatialWindow(medien, 9), FolderPreview.spatialWindow(medien, 9, Cell(-4, 0)))
+        // a window whose only cell is the empty corner
+        assertEquals(FolderPreview.spatial(medien, 1), FolderPreview.spatial(medien, 1, window = Cell(-1, 2)))
+    }
+
+    @Test fun fixedWindowIsIgnoredWhileTheFolderIsShownWhole() {
+        val cells = listOf(Cell(0, 0), Cell(1, 0), Cell(0, 1))
+        assertEquals(null, FolderPreview.spatialWindow(cells, 4, Cell(1, 0)))
+        assertEquals(FolderPreview.spatial(cells, 4), FolderPreview.spatial(cells, 4, window = Cell(1, 0)))
     }
 
     @Test fun edgeCases() {

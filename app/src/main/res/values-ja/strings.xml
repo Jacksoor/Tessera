@@ -174,7 +174,10 @@
     <string name="folder_preview_exact">そのまま</string>
     <string name="folder_preview_grid_hint">グリッド: 開いたフォルダの始まり付近を切り取ってプレビューします。すき間のないまとまりがない場合は、先頭のアプリを順に表示します。</string>
     <string name="folder_preview_exact_hint">そのまま: 開いたフォルダの並びを、すき間も含めてそのままプレビューします。</string>
-    <string name="folder_settings_preview_count">プレビューするアプリ数: %1$d</string>
+    <string name="folder_settings_preview_size">プレビューのサイズ</string>
+    <string name="folder_preview_window">アイコンに表示する範囲</string>
+    <string name="folder_preview_window_hint">枠をドラッグするか、アプリをタップします。</string>
+    <string name="folder_preview_window_auto">自動</string>
 
     <!-- Home pages -->
     <string name="home_page_is_home">ホームに設定中</string>

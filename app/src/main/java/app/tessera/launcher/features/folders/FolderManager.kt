@@ -15,6 +15,7 @@ import app.tessera.logic.folder.FolderPreviewStyle
 import app.tessera.logic.folder.Cell
 import app.tessera.logic.folder.FolderLattice
 import app.tessera.logic.folder.FolderSlots
+import app.tessera.logic.folder.FolderTidy
 import app.tessera.logic.folder.Room
 import kotlinx.coroutines.flow.first
 
@@ -132,14 +133,23 @@ class FolderManager(private val context: Context) {
         db.folders().upsertSlots(moved.map { (e, s) -> e.copy(slotIndex = s) })
     }
 
-    /** "Tidy up" (explicit request only): close gaps, keeping the apps' ring order, growing where there's room. */
+    /**
+     * "Tidy up" (explicit request only): close gaps with the fewest moves, keeping the arrangement the
+     * user made ([FolderTidy]). Only the apps that move are rewritten.
+     */
     suspend fun compact(folderId: Long) {
         val room = roomFor(folderId)
         db.withTransaction {
-            val slots = db.folders().getSlots(folderId).sortedBy { if (FolderLattice.isLattice(it.slotIndex)) FolderLattice.rank(FolderLattice.decode(it.slotIndex)) else it.slotIndex }
-            val cells = FolderLattice.cellsFor(slots.size, room)
-            slots.forEach { db.folders().deleteSlot(folderId, it.slotIndex) }
-            db.folders().upsertSlots(slots.mapIndexed { i, s -> s.copy(slotIndex = FolderLattice.encode(cells[i])) })
+            val slots = db.folders().getSlots(folderId)
+            val cells = slots.filter { FolderLattice.isLattice(it.slotIndex) }.associateWith { FolderLattice.decode(it.slotIndex) }
+            val placed = LinkedHashMap(cells + FolderTidy.tidy(cells, room))
+            // legacy spiral slots (normally converted at start-up already) take the next free cells
+            slots.filterNot { FolderLattice.isLattice(it.slotIndex) }.sortedBy { it.slotIndex }
+                .forEach { placed[it] = FolderLattice.nextCell(placed.values.toSet(), room) }
+            val changed = slots.filter { FolderLattice.encode(placed.getValue(it)) != it.slotIndex }
+            if (changed.isEmpty()) return@withTransaction
+            changed.forEach { db.folders().deleteSlot(folderId, it.slotIndex) }
+            db.folders().upsertSlots(changed.map { it.copy(slotIndex = FolderLattice.encode(placed.getValue(it))) })
         }
     }
 

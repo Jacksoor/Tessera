@@ -45,8 +45,8 @@ android {
         minSdk = 30
         targetSdk = 36
         // Set by tools/release.sh; F-Droid's update check reads these two lines.
-        versionCode = 100
-        versionName = "1.0.0"
+        versionCode = 101
+        versionName = "1.1.0"
         buildConfigField("String", "GITHUB_REPO", "\"$githubRepo\"")
         // Builds with a local overlay (below) are personal "Dev builds": same app and key, marked as such.
         val devBuild = rootProject.file("local-overlay").isDirectory

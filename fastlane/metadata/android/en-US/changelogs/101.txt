@@ -1,0 +1,9 @@
+• Runs on Android 11 and 12 too
+• Short introduction: colours, icons, import, shake to report
+• Wallpaper scrolls with your home pages
+• Folders line up with the home grid and can use its full width
+• Folder preview 1, 2×2 or 3×3; pick which part Exact shows
+• Tidy up moves only the apps it has to
+• Icons refresh when an app updates
+• Reliable wallpaper blur behind folders
+• Keyboard closes after renaming

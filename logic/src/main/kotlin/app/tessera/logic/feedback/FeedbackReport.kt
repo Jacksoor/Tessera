@@ -43,7 +43,8 @@ data class SensitiveNames(val tabNames: Set<String>, val appLabels: Set<String>,
         var out = text
         // longest first so "Foo Bar" wins over "Foo"
         for (p in packages.filter { it.isNotBlank() }.sortedByDescending { it.length }) {
-            out = out.replace(Regex(Regex.escape(p) + "(/[\\w.$]+)?", RegexOption.IGNORE_CASE), "[sensitive app]")
+            // only as a whole name: a short package must not eat part of "android.os.Handler"
+            out = out.replace(Regex("(?<![\\w.$])" + Regex.escape(p) + "(?![\\w$])([/.][\\w.$]+)?", RegexOption.IGNORE_CASE), "[sensitive app]")
         }
         for (l in appLabels.filter { it.isNotBlank() }.sortedByDescending { it.length }) {
             out = out.replace(Regex("(?<![\\p{L}\\p{N}])" + Regex.escape(l) + "(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE), "[sensitive app]")

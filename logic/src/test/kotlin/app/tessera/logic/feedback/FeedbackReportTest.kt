@@ -117,4 +117,15 @@ Caused by: java.lang.IllegalStateException: inner Bank App
         assertTrue(FeedbackReport.keyFacts(md).contains("Crashed: 1970-01-01 00:00:00.000"))
         assertFalse(FeedbackReport.markdown(snapshot(), "", false, sensitive, utc).contains("## Crash"))
     }
+
+    @Test
+    fun hiddenPackagesAreRedactedOnlyAsWholeNames() {
+        val names = SensitiveNames(emptySet(), emptySet(), setOf("s.h", "com.bank.app"))
+        // a short package must not eat part of a framework frame
+        assertEquals("at android.os.Handler.handleCallback(Handler.java:1080)",
+            names.redact("at android.os.Handler.handleCallback(Handler.java:1080)"))
+        assertEquals("open [sensitive app] now", names.redact("open s.h now"))
+        assertEquals("[sensitive app] started", names.redact("com.bank.app/.MainActivity started"))
+        assertEquals("at [sensitive app](Main.kt:3)", names.redact("at com.bank.app.Main.run(Main.kt:3)"))
+    }
 }

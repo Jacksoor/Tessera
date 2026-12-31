@@ -50,7 +50,8 @@ from native speakers: see [Translations](CONTRIBUTING.md#translations).
 - **GitHub Releases:** download the APK from the
   [latest release](https://github.com/Jacksoor/Tessera/releases/latest). Each release lists the APK's
   SHA-256 checksum.
-- **Obtainium:** add `https://github.com/Jacksoor/Tessera` to get updates from GitHub Releases.
+- **Obtainium:** [add Tessera to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Jacksoor/Tessera)
+  (or add `https://github.com/Jacksoor/Tessera` by hand) to get updates from GitHub Releases.
 - **F-Droid:** coming soon.
 
 The GitHub and F-Droid builds are signed with different keys. Android won't update one with the

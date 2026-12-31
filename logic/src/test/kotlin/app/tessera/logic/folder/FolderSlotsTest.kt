@@ -410,6 +410,36 @@ class FolderSlotsTest {
         }
     }
 
+    @Test
+    fun folderOpenedMidSwipeStaysOnScreen() {
+        // the reported case: a folder tapped while the home pages swiped. Its icon and its page's grid
+        // were measured shifted by part of a page; lined up with that grid, the panel ran off the screen
+        val settled = homeGrid(4)
+        val w = screenW(settled)
+        assertEquals(settled, settled.settledIn(w)) // a resting grid is used as it is
+        val shapes = listOf(
+            (-1..2).flatMap { x -> (-1..1).map { y -> Cell(x, y) } }.toSet(), // full width
+            (0..2).flatMap { x -> (0..1).map { y -> Cell(x, y) } }.toSet(),
+            setOf(Cell(0, 0), Cell(1, 0)),
+        )
+        for (fraction in listOf(-0.6f, -0.35f, -0.1f, 0.1f, 0.35f, 0.6f)) {
+            val shift = fraction * w
+            val shifted = settled.copy(left = settled.left + shift)
+            assertEquals("fraction $fraction", settled, shifted.settledIn(w))
+            for (occupied in shapes) for (col in 0 until settled.cols) {
+                val iconX = settled.left + (col + 0.5f) * settled.colW + shift
+                val layout = FolderLattice.layout(occupied, settled.cellW, cellH, pad, header, padX = 0f)
+                if (occupied.size == 12) {
+                    val before = FolderLattice.panel(layout, shifted, iconX, 1000f, w, screenH, marginY, minW)
+                    assertTrue("fraction $fraction: lined up with the shifted grid the panel should leave the screen", before.second.left < 0f || before.second.left + before.first.width > w)
+                }
+                // the popup's grid, even with the icon still measured mid-swipe: on screen, on the columns
+                val after = FolderLattice.panel(layout, shifted.settledIn(w), iconX, 1000f, w, screenH, marginY, minW)
+                assertOnScreen("fraction $fraction, icon column $col, $occupied", settled, after, occupied)
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ geometry
 
     @Test

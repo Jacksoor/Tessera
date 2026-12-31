@@ -161,10 +161,12 @@ fun TesseraFolderPopup(p: FolderPopupParams) {
         val containerH = constraints.maxHeight.toFloat()
         val px = { d: Dp -> with(density) { d.toPx() } }
         var layerOrigin by remember { mutableStateOf(Offset.Zero) }
-        // columns line up with the home grid the folder sits on (its measured bounds; else estimated)
+        // columns line up with the home grid the folder sits on (its measured bounds; else estimated);
+        // a grid measured while the pages swiped is shifted off screen: use it as it rests on its page
         val homeGrid = homeDrag.grids[p.homeItem.container]?.takeIf { it.bounds.width > 0f && it.cols > 0 }
         val colGrid = if (homeGrid != null) {
             FolderMetrics.columnGrid(homeGrid.bounds.left - layerOrigin.x, homeGrid.bounds.width, homeGrid.cols, iconDp.value, density.density)
+                .settledIn(containerW)
         } else FolderMetrics.columnGridOnScreen(containerW, p.gridColumns, iconDp.value, density.density)
         val cellWpx = colGrid.cellW
         val cellW = with(density) { cellWpx.toDp() }

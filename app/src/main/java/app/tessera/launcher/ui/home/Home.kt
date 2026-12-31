@@ -7,6 +7,8 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -75,6 +77,9 @@ import kotlinx.coroutines.flow.first
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -345,7 +350,7 @@ private fun HomePage(
                 onGeometry = if (isCurrent) { g -> drag.grids[screen.id] = g } else null,
                 modifier = Modifier.fillMaxSize(),
             ) { item ->
-                HomeItemView(item, home, settings, iconSize, if (item.container == CONTAINER_DOCK) MenuSource.DOCK else MenuSource.HOME, actions)
+                HomeItemView(item, home, settings, iconSize, if (item.container == CONTAINER_DOCK) MenuSource.DOCK else MenuSource.HOME, actions, pager = pager, pageIndex = index)
             }
         }
     }
@@ -359,6 +364,9 @@ fun HomeItemView(
     iconSize: Dp,
     source: MenuSource,
     actions: HomeActions,
+    /** The home pager and this item's page; null in the dock. A folder opens only once the pager rests on its page. */
+    pager: PagerState? = null,
+    pageIndex: Int = 0,
 ) {
     val ui = LocalLauncherUi.current
     val drag = LocalDragController.current
@@ -411,6 +419,8 @@ fun HomeItemView(
             ItemType.FOLDER -> {
                 val folder = item.folderId?.let { home.folders[it] } ?: return@Box
                 val slots = home.slots[folder.id].orEmpty()
+                val scope = rememberCoroutineScope()
+                val iconCoords = remember { arrayOfNulls<LayoutCoordinates>(1) }
                 LauncherIcon(
                     icon = { size ->
                         LauncherHooks.folderIcon(FolderIconParams(folder, slots, size.value) { k, s -> AppIconImage(k, s.dp) })
@@ -418,10 +428,22 @@ fun HomeItemView(
                     label = if (showLabel && !settings.hideFolderLabels) folder.name else null,
                     iconSize = iconSize,
                     pressed = pressed,
-                    modifier = Modifier.dragSource(
+                    modifier = Modifier.onPlaced { iconCoords[0] = it }.dragSource(
                         drag = drag,
                         payload = { DragPayload.Existing(item, null) },
-                        onTap = { r -> ui.openFolder = OpenFolder(item, r) },
+                        onTap = { r ->
+                            // Tapped while the pages swipe (or a touch stopped them half-way): the icon and its
+                            // page's grid are shifted by part of a page, and the panel would be placed from
+                            // there. Settle onto the folder's page first, then measure the icon again.
+                            if (pager == null || pager.restsOn(pageIndex)) ui.openFolder = OpenFolder(item, r)
+                            else scope.launch {
+                                pager.animateScrollToPage(pageIndex, animationSpec = tween(180, easing = FastOutSlowInEasing))
+                                // one frame for the settled layout, one for the page's grid geometry it reports
+                                repeat(2) { withFrameNanos { } }
+                                val settled = iconCoords[0]?.takeIf { it.isAttached }?.boundsInRoot() ?: r
+                                ui.openFolder = OpenFolder(item, settled)
+                            }
+                        },
                         onLongPress = { r -> ui.menu = MenuRequest.Folder(item, r) },
                         onDragStarted = { ui.menu = null },
                         onPressed = { pressed = it },
@@ -611,3 +633,7 @@ private fun ShortcutIconImage(item: HomeItemEntity, owner: AppInfo?, size: Dp) {
         bmp?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize()) }
     }
 }
+
+/** True when the pager stands still exactly on page [index]. */
+private fun PagerState.restsOn(index: Int): Boolean =
+    !isScrollInProgress && currentPage == index && kotlin.math.abs(currentPageOffsetFraction) < 0.001f

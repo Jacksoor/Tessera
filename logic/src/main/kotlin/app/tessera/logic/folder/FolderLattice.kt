@@ -73,6 +73,14 @@ data class ColumnGrid(val left: Float, val colW: Float, val cols: Int, val split
     val cells: Int get() = cols * split
     val right: Float get() = left + cols * colW
 
+    /**
+     * This grid as it rests on a page of a pager [containerW] px wide: itself when it lies inside the
+     * container, else (measured mid-swipe, shifted by part of a page) the same grid centred, as home
+     * pages have the same padding on both sides. Keeps a panel placed on it on screen.
+     */
+    fun settledIn(containerW: Float): ColumnGrid =
+        if (left >= -0.5f && right <= containerW + 0.5f) this else copy(left = (containerW - cols * colW) / 2)
+
     companion object {
         /**
          * The grid [width] px wide from [left], with [cols] columns. A column is split into as many

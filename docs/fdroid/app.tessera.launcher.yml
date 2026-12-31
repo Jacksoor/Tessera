@@ -1,11 +1,3 @@
-# Draft for the fdroiddata merge request (https://gitlab.com/fdroid/fdroiddata), file
-# metadata/app.tessera.launcher.yml. Descriptions, screenshots and changelogs come from
-# fastlane/metadata/android/ in this repository, so they are not repeated here.
-#
-# Before submitting:
-# - check it locally: fdroid readmeta && fdroid lint app.tessera.launcher && fdroid build -v -l app.tessera.launcher
-# - the sudo block installs JDK 21 (the Gradle toolchain needs it); drop it if the build server's
-#   default JDK is already 21.
 Categories:
   - Launcher
   - Theming
@@ -19,11 +11,12 @@ AutoName: Tessera
 
 RepoType: git
 Repo: https://github.com/Jacksoor/Tessera.git
+Binaries: https://github.com/Jacksoor/Tessera/releases/download/v%v/tessera-v%v.apk
 
 Builds:
   - versionName: 1.1.0
     versionCode: 101
-    commit: v1.1.0
+    commit: aaee85701e65b86d6f06ba92e4d53bce3a0a6c50
     subdir: app
     sudo:
       - apt-get update
@@ -31,6 +24,8 @@ Builds:
       - update-alternatives --auto java
     gradle:
       - yes
+
+AllowedAPKSigningKeys: 1d442e6f88ea732b50eade108388f35ca3a514ec223f1b6716cc23d0dae5a153
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$

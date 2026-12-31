@@ -1,7 +1,8 @@
-# On a version tag (v1.2.3, or v1.2.3-rc1 for a pre-release): test, build the release APK signed with
-# the Tessera key from the repository secrets, and publish a GitHub release with the APK, its SHA-256
-# checksum and the changelog from fastlane/metadata/android/en-US/changelogs/<versionCode>.txt.
-# Tags are created by tools/release.sh.
+# On a version tag (v1.2.3, or v1.2.3-rc1 for a pre-release): test, build the unsigned release APK
+# exactly as F-Droid does, sign it with apksigner and the Tessera key from the repository secrets, check
+# that the signature fits the unsigned build (apksigcopier, F-Droid's own check), and publish a GitHub
+# release with the APK, its SHA-256 checksum and the changelog from
+# fastlane/metadata/android/en-US/changelogs/<versionCode>.txt. Tags are created by tools/release.sh.
 name: Release
 
 on:
@@ -10,6 +11,14 @@ on:
 
 permissions:
   contents: write
+
+env:
+  UNSIGNED: app/build/outputs/apk/release/app-release-unsigned.apk
+  # The build-tools version AGP uses (its default); apksigner comes from there.
+  BUILD_TOOLS: 36.0.0
+  APKSIGCOPIER: 1.1.1
+  # SHA-256 of the Tessera signing certificate (also AllowedAPKSigningKeys in F-Droid's recipe)
+  CERT_SHA256: 1d442e6f88ea732b50eade108388f35ca3a514ec223f1b6716cc23d0dae5a153
 
 jobs:
   release:
@@ -48,40 +57,62 @@ jobs:
             echo "CHANGELOG=$changelog"
           } >> "$GITHUB_ENV"
 
-      - name: Restore the keystore
+      - name: Test
+        run: ./gradlew --no-daemon :logic:test :app:testDebugUnitTest
+
+      # The same build as F-Droid's (Gradle task assembleRelease in app/, no keystore, no build cache),
+      # so F-Droid's build from the tag is byte-identical to the APK we publish, minus the signature.
+      - name: Build the unsigned release APK
+        run: ./gradlew --no-daemon --no-build-cache :app:assembleRelease
+
+      # apksigner from build-tools 35+ realigns the APK unless told not to, which would make it
+      # differ from F-Droid's build; --alignment-preserved keeps every byte. v2 only, like AGP does
+      # for minSdk 30 (and like Tessera 1.0.0 to 1.1.0).
+      - name: Sign with the Tessera key
         env:
           TESSERA_KEYSTORE_BASE64: ${{ secrets.TESSERA_KEYSTORE_BASE64 }}
+          TESSERA_KEYSTORE_PASSWORD: ${{ secrets.TESSERA_KEYSTORE_PASSWORD }}
+          TESSERA_KEYSTORE_ALIAS: ${{ secrets.TESSERA_KEYSTORE_ALIAS }}
+          TESSERA_KEYSTORE_KEY_PASSWORD: ${{ secrets.TESSERA_KEYSTORE_KEY_PASSWORD }}
         run: |
           if [ -z "$TESSERA_KEYSTORE_BASE64" ]; then
             echo "::error::The repository secret TESSERA_KEYSTORE_BASE64 is not set"
             exit 1
           fi
-          echo "$TESSERA_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/tessera.jks"
-          echo "TESSERA_KEYSTORE_FILE=$RUNNER_TEMP/tessera.jks" >> "$GITHUB_ENV"
-
-      - name: Test and build the signed release APK
-        env:
-          TESSERA_KEYSTORE_PASSWORD: ${{ secrets.TESSERA_KEYSTORE_PASSWORD }}
-          TESSERA_KEYSTORE_ALIAS: ${{ secrets.TESSERA_KEYSTORE_ALIAS }}
-          TESSERA_KEYSTORE_KEY_PASSWORD: ${{ secrets.TESSERA_KEYSTORE_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon :logic:test :app:testDebugUnitTest :app:assembleRelease
-
-      - name: Verify the signature and add the checksum
-        run: |
-          apk=app/build/outputs/apk/release/app-release.apk
-          build_tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)"
-          "$build_tools/apksigner" verify --print-certs "$apk"
+          ks="$RUNNER_TEMP/tessera.jks"
+          echo "$TESSERA_KEYSTORE_BASE64" | base64 -d > "$ks"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;$BUILD_TOOLS" > /dev/null
+          echo "$ANDROID_HOME/build-tools/$BUILD_TOOLS" >> "$GITHUB_PATH"
           mkdir -p dist
           out="dist/tessera-$GITHUB_REF_NAME.apk"
-          cp "$apk" "$out"
-          (cd dist && sha256sum "$(basename "$out")" > "$(basename "$out").sha256")
+          "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" sign \
+            --ks "$ks" --ks-pass env:TESSERA_KEYSTORE_PASSWORD \
+            --ks-key-alias "$TESSERA_KEYSTORE_ALIAS" --key-pass env:TESSERA_KEYSTORE_KEY_PASSWORD \
+            --alignment-preserved \
+            --v1-signing-enabled false --v2-signing-enabled true \
+            --v3-signing-enabled false --v4-signing-enabled false \
+            --out "$out" "$UNSIGNED"
+          rm -f "$ks"
+          echo "APK=$out" >> "$GITHUB_ENV"
+
+      - name: Verify the signature, the key and the reproducibility
+        run: |
+          apksigner verify --print-certs "$APK" | tee "$RUNNER_TEMP/certs.txt"
+          if ! grep -q "SHA-256 digest: $CERT_SHA256\$" "$RUNNER_TEMP/certs.txt"; then
+            echo "::error::$APK is not signed with the Tessera key ($CERT_SHA256)"
+            exit 1
+          fi
+          # What F-Droid checks: our signature, copied onto the unsigned build, must verify.
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet "apksigcopier==$APKSIGCOPIER"
+          "$RUNNER_TEMP/venv/bin/apksigcopier" compare "$APK" --unsigned "$UNSIGNED"
+          (cd dist && sha256sum "$(basename "$APK")" > "$(basename "$APK").sha256")
           {
             cat "$CHANGELOG"
             echo
             echo
-            echo "SHA-256: \`$(cut -d ' ' -f 1 "$out.sha256")\`"
+            echo "SHA-256: \`$(cut -d ' ' -f 1 "$APK.sha256")\`"
           } > dist/notes.md
-          echo "APK=$out" >> "$GITHUB_ENV"
 
       - name: Publish the GitHub release
         env:

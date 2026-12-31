@@ -131,10 +131,13 @@ last tag; edit it when your editor opens), commits and creates the tag `v1.0.1`.
 git push origin main v1.0.1
 ```
 
-The tag starts `.github/workflows/release.yml`: it runs the tests, builds the release APK signed with
-the Tessera key from the repository secrets, and publishes a GitHub release with the APK, its SHA-256
-checksum and the changelog. Tags with a suffix (`v1.1.0-rc1`) become pre-releases. F-Droid picks up
-new tags by itself and builds and signs its own APK.
+The tag starts `.github/workflows/release.yml`: it runs the tests, builds the unsigned release APK
+exactly as F-Droid does, signs it with `apksigner` and the Tessera key from the repository secrets,
+checks that the signature fits the unsigned build, and publishes a GitHub release with the APK, its
+SHA-256 checksum and the changelog. Tags with a suffix (`v1.1.0-rc1`) become pre-releases. F-Droid
+picks up new tags by itself, builds the APK from source, and publishes our signed APK from the GitHub
+release only if its own build is identical (see below). Don't replace or re-upload a release APK
+after the fact: F-Droid would skip that version.
 
 Repository secrets the release workflow needs:
 
@@ -144,3 +147,30 @@ Repository secrets the release workflow needs:
 | `TESSERA_KEYSTORE_PASSWORD` | Keystore password |
 | `TESSERA_KEYSTORE_ALIAS` | Key alias |
 | `TESSERA_KEYSTORE_KEY_PASSWORD` | Key password |
+
+### Reproducible builds
+
+Release APKs are reproducible: a build of the tagged commit is byte-identical to the GitHub release
+APK, apart from the signature. F-Droid relies on this (`Binaries` and `AllowedAPKSigningKeys` in
+[its recipe](docs/fdroid/app.tessera.launcher.yml)) and ships the APK signed with the Tessera key,
+so updates between the GitHub and F-Droid versions work. To check a release yourself, with JDK 21,
+the Android SDK and [apksigcopier](https://github.com/obfusk/apksigcopier) (`pip install
+apksigcopier`, it needs `apksigner` on the `PATH`):
+
+```sh
+git clone --branch v1.1.0 https://github.com/Jacksoor/Tessera.git && cd Tessera
+./gradlew --no-build-cache :app:assembleRelease
+curl -LO https://github.com/Jacksoor/Tessera/releases/download/v1.1.0/tessera-v1.1.0.apk
+apksigcopier compare tessera-v1.1.0.apk --unsigned app/build/outputs/apk/release/app-release-unsigned.apk
+```
+
+No output and exit code 0 means they match. Build from a fresh clone without `keystore.properties`
+or `local-overlay/` (a local overlay makes a different app). What keeps it reproducible:
+
+- the release workflow signs with `apksigner --alignment-preserved` (build-tools 35 and newer
+  otherwise realign the APK), v2 signature only, and checks the result with `apksigcopier compare`;
+- `dependenciesInfo` stays off, `vcsInfo` stays on (it names the tagged commit);
+- JDK 21, the Gradle version (wrapper with a pinned checksum) and all dependency versions are fixed.
+
+If a change makes the build depend on the machine (build paths, timestamps, the number of CPU cores,
+file order), the check fails; compare two clean builds of your branch with `cmp` before releasing.

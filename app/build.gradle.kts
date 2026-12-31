@@ -16,21 +16,15 @@ kotlin {
     jvmToolchain(21)
 }
 
-// Release signing: a git-ignored keystore.properties in the repository root (storeFile, storePassword,
-// keyAlias, keyPassword; storeFile relative to the root or absolute), or the environment variables
-// TESSERA_KEYSTORE_FILE, TESSERA_KEYSTORE_PASSWORD, TESSERA_KEYSTORE_ALIAS, TESSERA_KEYSTORE_KEY_PASSWORD
-// (CI). Without either, release builds are unsigned (F-Droid signs them with its own key).
+// Local release signing: a git-ignored keystore.properties in the repository root (storeFile,
+// storePassword, keyAlias, keyPassword; storeFile relative to the root or absolute). Without it, release
+// builds are unsigned. The GitHub release is such an unsigned build, signed afterwards with apksigner
+// (.github/workflows/release.yml), so F-Droid can reproduce it byte for byte (docs/fdroid/README.md).
 val signing: Map<String, String> = run {
     val f = rootProject.file("keystore.properties")
-    if (f.exists()) {
-        val p = Properties().apply { f.inputStream().use { load(it) } }
-        listOf("storeFile", "storePassword", "keyAlias", "keyPassword").associateWith { p.getProperty(it).orEmpty() }
-    } else mapOf(
-        "storeFile" to System.getenv("TESSERA_KEYSTORE_FILE").orEmpty(),
-        "storePassword" to System.getenv("TESSERA_KEYSTORE_PASSWORD").orEmpty(),
-        "keyAlias" to System.getenv("TESSERA_KEYSTORE_ALIAS").orEmpty(),
-        "keyPassword" to System.getenv("TESSERA_KEYSTORE_KEY_PASSWORD").orEmpty(),
-    )
+    val p = Properties()
+    if (f.exists()) f.inputStream().use { p.load(it) }
+    listOf("storeFile", "storePassword", "keyAlias", "keyPassword").associateWith { p.getProperty(it).orEmpty() }
 }
 
 // "owner/name" of the GitHub repository that "Report on GitHub" opens issues in (gradle.properties).
@@ -89,6 +83,8 @@ android {
         generateLocaleConfig = true
     }
     // The dependency list AGP embeds is encrypted for Google Play only; F-Droid asks to leave it out.
+    // (vcsInfo stays on: META-INF/version-control-info.textproto names the commit, the same in every
+    // clean checkout of a tag, and F-Droid recommends keeping it.)
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false

@@ -102,7 +102,16 @@ These apply to every home screen app other than the one built into the phone:
 
 ## Build
 
-You need JDK 21 and the Android SDK (compile SDK 37). Then:
+Build requirements:
+
+- JDK 21 (the Gradle toolchain asks for 21; the release builds use 21 too)
+- Android SDK Platform 37 (`platforms;android-37.0`) and Build-Tools 36.0.0, the version Android
+  Gradle Plugin 9.2 uses (Gradle downloads both if the SDK licences are accepted)
+- nothing else: Gradle 9.4.1 comes through the wrapper (its checksum is pinned in
+  `gradle/wrapper/gradle-wrapper.properties`), and there's no NDK, no native code and no extra tooling.
+  On Linux, `./gradlew :app:assembleRelease` gives the unsigned release APK.
+
+Then:
 
 ```sh
 ./gradlew :app:assembleDebug          # debug build
@@ -124,15 +133,15 @@ keyAlias=tessera
 keyPassword=…
 ```
 
-`storeFile` may be absolute or relative to the repository root. CI uses environment variables
-instead: `TESSERA_KEYSTORE_FILE`, `TESSERA_KEYSTORE_PASSWORD`, `TESSERA_KEYSTORE_ALIAS` and
-`TESSERA_KEYSTORE_KEY_PASSWORD`.
+`storeFile` may be absolute or relative to the repository root. The GitHub releases are built
+unsigned and signed afterwards with `apksigner`, so they are reproducible: see
+[Reproducible builds](CONTRIBUTING.md#reproducible-builds).
 
 ### Releasing
 
 `tools/release.sh 1.0.1` raises the version, writes the changelog for F-Droid, commits and tags
-`v1.0.1`. Pushing the tag starts the release workflow, which builds the signed APK and publishes the
-GitHub release. See [CONTRIBUTING.md](CONTRIBUTING.md#releases).
+`v1.0.1`. Pushing the tag starts the release workflow, which builds and signs the APK and publishes
+the GitHub release. See [CONTRIBUTING.md](CONTRIBUTING.md#releases).
 
 ## Built with AI
 

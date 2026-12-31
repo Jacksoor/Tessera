@@ -6,7 +6,6 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
@@ -76,7 +75,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -84,7 +82,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -97,6 +94,7 @@ import app.tessera.launcher.features.feedback.Feedback
 import app.tessera.launcher.features.importer.ImportRoutes
 import app.tessera.launcher.graph
 import app.tessera.launcher.settings.SettingsActivity
+import app.tessera.launcher.ui.SystemBars
 import app.tessera.launcher.ui.icons.AppIconImage
 import app.tessera.launcher.ui.icons.IconMode
 import app.tessera.launcher.ui.icons.LocalAppsState
@@ -199,19 +197,17 @@ private fun OnboardingPager(pages: List<Page>, settings: LauncherSettings, finis
     }
 }
 
-/** Status and navigation bar icons readable on the introduction's surface; put back afterwards. */
+/**
+ * Status and navigation bar icons readable on the introduction's surface. Afterwards the launcher's
+ * own choice (what is behind the bars, [SystemBars]) returns, also when that changed meanwhile.
+ */
 @Composable
 private fun SystemBarIcons() {
-    val window = LocalActivity.current?.window ?: return
-    val view = LocalView.current
     val dark = isSystemInDarkTheme()
-    DisposableEffect(window, dark) {
-        val c = WindowCompat.getInsetsController(window, view)
-        val status = c.isAppearanceLightStatusBars
-        val nav = c.isAppearanceLightNavigationBars
-        c.isAppearanceLightStatusBars = !dark
-        c.isAppearanceLightNavigationBars = !dark
-        onDispose { c.isAppearanceLightStatusBars = status; c.isAppearanceLightNavigationBars = nav }
+    DisposableEffect(dark) {
+        val o = SystemBars.Override(darkIcons = !dark)
+        SystemBars.overrides += o
+        onDispose { SystemBars.overrides -= o }
     }
 }
 

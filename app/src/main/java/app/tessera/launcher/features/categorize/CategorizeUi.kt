@@ -1,5 +1,6 @@
 package app.tessera.launcher.features.categorize
 
+import app.tessera.launcher.ui.SystemBars
 import app.tessera.launcher.R
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -292,7 +293,9 @@ fun NewAppsHeader(app: Application, p: app.tessera.launcher.hooks.DrawerHeaderPa
         AssistChip(
             onClick = {
                 p.host.showDialog { dismiss ->
-                    androidx.compose.material3.ModalBottomSheet(onDismissRequest = dismiss) {
+                    val sheet = androidx.compose.material3.rememberModalBottomSheetState()
+                    androidx.compose.material3.ModalBottomSheet(onDismissRequest = dismiss, sheetState = sheet,
+                        properties = SystemBars.sheetProperties(sheet)) {
                         QuickSortContent(app, includeAllUncategorized = false, onDone = dismiss)
                     }
                 }

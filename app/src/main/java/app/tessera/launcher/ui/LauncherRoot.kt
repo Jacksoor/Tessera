@@ -71,6 +71,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import app.tessera.logic.home.BarIcons
+import app.tessera.launcher.ui.edit.WIDGET_RESIZE_SCRIM
 import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.layout.boundsInRoot
@@ -399,7 +404,9 @@ fun LauncherRoot(vm: LauncherViewModel, activity: ActivityActions, homePresses: 
 
                     // ---------------------------------------------------------- sheets & dialogs
                     if (ui.widgetPickerOpen) {
-                        ModalBottomSheet(onDismissRequest = { ui.widgetPickerOpen = false }) {
+                        val sheet = androidx.compose.material3.rememberModalBottomSheetState()
+                        ModalBottomSheet(onDismissRequest = { ui.widgetPickerOpen = false }, sheetState = sheet,
+                            properties = SystemBars.sheetProperties(sheet)) {
                             app.tessera.launcher.widgets.WidgetPicker { info ->
                                 ui.widgetPickerOpen = false
                                 ui.editMode = false
@@ -418,6 +425,27 @@ fun LauncherRoot(vm: LauncherViewModel, activity: ActivityActions, homePresses: 
                     ui.dialog?.let { d -> d { ui.dialog = null } }
                     LauncherHooks.onboarding(settings)
                     LauncherHooks.rootOverlay(ui)
+
+                    // ---------------------------------------------------------- bar icons
+                    // Whatever is behind each bar right now, over the wallpaper, bottom first.
+                    val drawerSurface = MaterialTheme.colorScheme.surfaceContainerLow.luminance()
+                    val statusBarPx = WindowInsets.statusBars.getTop(LocalDensity.current)
+                    val overlayDim by LauncherHooks.overlayDim.collectAsState()
+                    fun barLayers(drawerCovers: Boolean): List<BarIcons.Layer> = buildList {
+                        add(BarIcons.Layer(0f, 0.04f * homeBlur)) // the window's dim behind the blur (setupWindowBlur)
+                        if (drawerCovers) add(BarIcons.Layer(drawerSurface, 0.97f * ui.drawerProgress.value))
+                        add(BarIcons.Layer(0f, overlayDim))
+                        if (ui.resizingWidget != null) add(BarIcons.Layer(0f, WIDGET_RESIZE_SCRIM))
+                    }
+                    SystemBars.LauncherWindowIcons(
+                        status = {
+                            // the drawer slides up from 35 % down: it reaches the status bar only near the end
+                            val p = ui.drawerProgress.value
+                            barLayers(p > 0f && (1f - p) * heightPx * 0.35f < statusBarPx / 2f)
+                        },
+                        // its bottom edge sits on the navigation bar as soon as it shows
+                        nav = { barLayers(ui.drawerProgress.value > 0f) },
+                    )
                 }
             }
         }

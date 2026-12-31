@@ -38,6 +38,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -140,7 +141,7 @@ fun TesseraFolderPopup(p: FolderPopupParams) {
 
     LaunchedEffect(Unit) { progress.animateTo(1f, spring(dampingRatio = 0.78f, stiffness = 420f)) }
     LaunchedEffect(Unit) { snapshotFlow { progress.value }.collect { FolderBlur.set(it.coerceIn(0f, 1f)) } }
-    DisposableEffect(Unit) { onDispose { FolderBlur.set(0f) } }
+    DisposableEffect(Unit) { onDispose { FolderBlur.set(0f); LauncherHooks.overlayDim.value = 0f } }
     BackHandler { close() }
 
     val density = LocalDensity.current
@@ -225,13 +226,15 @@ fun TesseraFolderPopup(p: FolderPopupParams) {
         }
         val v = progress.value
         val wallpaperBlur by LauncherHooks.wallpaperBlurOn.collectAsState()
+        // without wallpaper blur (below Android 12, or while Android has it turned off) the
+        // background stays sharp: dim it more so the folder stands out
+        val dim = (if (LauncherHooks.blurSupported && wallpaperBlur) 0.28f else 0.5f) * v.coerceIn(0f, 1f)
+        SideEffect { LauncherHooks.overlayDim.value = dim } // the bar icons follow it
 
         Box(
             Modifier.fillMaxSize()
                 .onGloballyPositioned { layerOrigin = it.positionInRoot() }
-                // without wallpaper blur (below Android 12, or while Android has it turned off) the
-                // background stays sharp: dim it more so the folder stands out
-                .background(Color.Black.copy(alpha = (if (LauncherHooks.blurSupported && wallpaperBlur) 0.28f else 0.5f) * v))
+                .background(Color.Black.copy(alpha = dim))
                 .pointerInput(Unit) { detectTapGestures { close() } },
         )
 

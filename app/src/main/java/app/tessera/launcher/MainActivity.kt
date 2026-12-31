@@ -2,11 +2,14 @@ package app.tessera.launcher
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.WallpaperManager
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -23,6 +26,7 @@ import app.tessera.launcher.settings.SettingsActivity
 import app.tessera.launcher.ui.ActivityActions
 import app.tessera.launcher.ui.LauncherRoot
 import app.tessera.launcher.ui.LauncherViewModel
+import app.tessera.launcher.ui.SystemBars
 import app.tessera.launcher.widgets.defaultSpan
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -66,6 +70,7 @@ class MainActivity : ComponentActivity() {
             )
         }
         setupWindowBlur()
+        setupWallpaperColors()
         app.tessera.launcher.util.StartupTrace.mark("activityCreated")
         window.decorView.viewTreeObserver.addOnDrawListener(object : android.view.ViewTreeObserver.OnDrawListener {
             var first = true
@@ -234,6 +239,30 @@ class MainActivity : ComponentActivity() {
                 window.attributes = window.attributes.apply { blurBehindRadius = radius; dimAmount = 0.04f * v }
             }
         }
+    }
+
+    /**
+     * The bar icons on the home screen follow the wallpaper ([SystemBars]): read its colours now, so
+     * the first frame is right, and again whenever they change (a new wallpaper, a live wallpaper
+     * reporting new colours, a lock screen wallpaper standing in for a live one that reports none).
+     */
+    private fun setupWallpaperColors() {
+        val wm = WallpaperManager.getInstance(this)
+        SystemBars.wallpaperDarkText.value = SystemBars.supportsDarkText(SystemBars.wallpaperColors(wm))
+        val listener = WallpaperManager.OnColorsChangedListener { colors, which ->
+            val home = if ((which and WallpaperManager.FLAG_SYSTEM) != 0 && colors != null) colors else SystemBars.wallpaperColors(wm)
+            SystemBars.wallpaperDarkText.value = SystemBars.supportsDarkText(home)
+        }
+        wm.addOnColorsChangedListener(listener, Handler(Looper.getMainLooper()))
+        wallpaperListener = { wm.removeOnColorsChangedListener(listener) }
+    }
+
+    private var wallpaperListener: (() -> Unit)? = null
+
+    override fun onDestroy() {
+        wallpaperListener?.invoke()
+        wallpaperListener = null
+        super.onDestroy()
     }
 
     @SuppressLint("WrongConstant")

@@ -54,6 +54,11 @@ current one. `tools/release.sh` adds the schema of each release to that list.
 - Home pages, dock and drawer all draw through one grid component, `CellGrid` (`ui/grid`).
 - Drag and drop (`ui/drag`) is global: any item can be picked up anywhere and dropped on any drop
   surface (home pages, dock, folders, drawer tabs, the uninstall and remove zones).
+- The status and navigation bar icons follow what is behind the bars, not the system theme
+  (`ui/SystemBars`, `:logic/home/BarIcons`): the wallpaper's colours on the home screen (kept current
+  by `MainActivity`), the drawer's surface, the open folder's dim, scrims; bottom sheets get the same
+  through their properties. A full-screen layer with its own surface (the introduction) adds a
+  `SystemBars.Override` while it shows.
 - `SettingsActivity` hosts the settings pages. Pages from feature packages register themselves.
 - Every text the user sees comes from `res/values/strings.xml` (`stringResource`, or
   `context.getString` outside Compose) and its translations in `values-xx`; see

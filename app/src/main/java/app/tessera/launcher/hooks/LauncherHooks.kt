@@ -47,6 +47,12 @@ object LauncherHooks {
      */
     val homeBlur = MutableStateFlow(0f)
 
+    /**
+     * 0..1 alpha of the black dim the open folder draws over the whole screen, set alongside it and
+     * back to 0 when it goes: the status and navigation bar icons follow what is behind them.
+     */
+    val overlayDim = MutableStateFlow(0f)
+
     /** RenderEffect and window blur exist from Android 12 (API 31); below, dim more strongly instead. */
     val blurSupported: Boolean = android.os.Build.VERSION.SDK_INT >= 31
 

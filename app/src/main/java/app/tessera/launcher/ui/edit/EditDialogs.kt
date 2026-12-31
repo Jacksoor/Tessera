@@ -141,7 +141,8 @@ fun GridEditorSheet(screen: ScreenEntity, items: List<HomeItemEntity>, settings:
     var rows by remember { mutableIntStateOf(screen.rows) }
     var cols by remember { mutableIntStateOf(screen.cols) }
     val misfits = items.count { !it.rect().fitsIn(cols, rows) }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, properties = app.tessera.launcher.ui.SystemBars.sheetProperties(sheet)) {
         Column(Modifier.padding(horizontal = 24.dp).navigationBarsPadding()) {
             Text(stringResource(R.string.page_grid_title), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(12.dp))
@@ -204,6 +205,9 @@ private fun PreviewItem(item: HomeItemEntity, settings: LauncherSettings) {
  * Free resize/move frame over a widget. Snaps to cells; provider min/max are ignored.
  * The item is updated live while dragging.
  */
+/** Alpha of the black scrim around the widget being resized (the bar icons follow it). */
+const val WIDGET_RESIZE_SCRIM = 0.25f
+
 @Composable
 fun WidgetResizeOverlay(item: HomeItemEntity, geometry: GridGeometry?, vm: LauncherViewModel, onDone: () -> Unit) {
     geometry ?: return
@@ -225,7 +229,7 @@ fun WidgetResizeOverlay(item: HomeItemEntity, geometry: GridGeometry?, vm: Launc
 
     BoxWithConstraints(Modifier.fillMaxSize().pointerInput(Unit) { detectDragGestures { _, _ -> } }) {
         // Scrim tap area: anything outside the frame finishes.
-        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.25f)).pointerInput(Unit) {
+        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = WIDGET_RESIZE_SCRIM)).pointerInput(Unit) {
             detectTapGestures { onDone() }
         })
         val wDp = with(density) { rect.width.toDp() }

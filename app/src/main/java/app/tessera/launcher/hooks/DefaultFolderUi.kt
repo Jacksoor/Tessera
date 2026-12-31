@@ -50,6 +50,10 @@ object DefaultFolderUi {
     @Composable
     fun Popup(p: FolderPopupParams) {
         // Full-size layer in root coordinates: dim + tap outside to dismiss.
+        androidx.compose.runtime.DisposableEffect(Unit) {
+            LauncherHooks.overlayDim.value = 0.3f
+            onDispose { LauncherHooks.overlayDim.value = 0f }
+        }
         Box(
             Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.3f))
                 .pointerInput(Unit) { detectTapGestures { p.dismiss() } }

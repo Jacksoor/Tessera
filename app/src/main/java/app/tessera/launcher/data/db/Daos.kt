@@ -142,6 +142,9 @@ interface FolderDao {
 
     @Query("DELETE FROM folders")
     suspend fun clear()
+
+    @Query("DELETE FROM folder_slots")
+    suspend fun clearSlots()
 }
 
 @Dao
@@ -219,6 +222,9 @@ interface DrawerTabDao {
 
     @Query("DELETE FROM drawer_tabs")
     suspend fun clear()
+
+    @Query("DELETE FROM tab_membership")
+    suspend fun clearMembership()
 }
 
 @Dao
@@ -237,6 +243,9 @@ interface AppOverrideDao {
 
     @Query("DELETE FROM app_overrides WHERE componentKey = :componentKey AND userSerial = :userSerial")
     suspend fun delete(componentKey: String, userSerial: Long)
+
+    @Query("DELETE FROM app_overrides")
+    suspend fun clearAll()
 }
 
 @Dao

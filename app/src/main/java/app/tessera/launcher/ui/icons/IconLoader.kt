@@ -182,6 +182,15 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
         recomputeBiases(); scoreVersion++
     }
 
+    /** The hand edits "Reset" excluded from learning ("appKey=params"), for a backup. */
+    fun biasExcluded(): Set<String> = excluded()
+
+    /** Replaces them (a backup import). */
+    fun setBiasExcluded(entries: Set<String>) {
+        biasPrefs.edit().putStringSet("excluded", entries).apply()
+        recomputeBiases(); scoreVersion++
+    }
+
     private fun recomputeBiases() {
         val ex = excluded()
         for (mk in listOf("dark", "light")) {

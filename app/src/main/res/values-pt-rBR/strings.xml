@@ -567,7 +567,7 @@
     <string name="onboarding_icons_original_hint">Como os apps os fizeram</string>
     <string name="onboarding_look_later">Você pode mudar isso depois em Configurações › Ícones e tema.</string>
     <string name="onboarding_import_title">Traga seu layout</string>
-    <string name="onboarding_import_body">Vindo do NeoLauncher ou do Nova Launcher? Importe suas telas iniciais, dock, pastas e abas de um backup.</string>
+    <string name="onboarding_import_body">Celular novo, ou vindo do NeoLauncher ou do Nova Launcher? Traga suas telas iniciais, dock, pastas e abas de um backup.</string>
     <string name="onboarding_import_fresh">Começar do zero</string>
     <string name="onboarding_import_later">Você também pode importar depois nas Configurações.</string>
     <string name="onboarding_shake_title">Viu um problema?</string>
@@ -581,4 +581,76 @@
     <string name="onboarding_tip_search">Deslize para cima para abrir a gaveta de apps. A pesquisa fica embaixo, ao alcance do polegar.</string>
     <string name="about_show_intro_title">Mostrar introdução</string>
     <string name="about_show_intro_summary">O tour de boas-vindas do primeiro uso</string>
+
+    <!-- Settings › Backup (Tessera's own backup file) -->
+    <string name="backup_title">Backup</string>
+    <string name="backup_summary">Exportar e restaurar layout e configurações</string>
+    <string name="backup_intro">Salve suas telas iniciais, dock, pastas, widgets, abas, nomes e ícones de apps e todas as configurações em um só arquivo. Restaure depois ou em um celular novo.</string>
+    <string name="backup_export_heading">Exportar</string>
+    <string name="backup_export_action">Exportar backup</string>
+    <string name="backup_export_hint">O arquivo traz os nomes dos apps das suas abas ocultas. Guarde-o em um lugar privado.</string>
+    <string name="backup_exporting">Salvando backup…</string>
+    <string name="backup_exported">Backup salvo</string>
+    <string name="backup_export_failed">Não foi possível salvar o backup: %1$s</string>
+    <plurals name="backup_icons_unreadable">
+        <item quantity="one">%1$d ícone personalizado não pôde ser lido e ficou de fora</item>
+        <item quantity="many">%1$d ícones personalizados não puderam ser lidos e ficaram de fora</item>
+        <item quantity="other">%1$d ícones personalizados não puderam ser lidos e ficaram de fora</item>
+    </plurals>
+    <string name="backup_restore_heading">Restaurar</string>
+    <string name="backup_preview_title">Backup do Tessera</string>
+    <string name="backup_preview_from">Criado em %1$s com o Tessera %2$s</string>
+    <plurals name="backup_widgets">
+        <item quantity="one">%1$d widget</item>
+        <item quantity="many">%1$d widgets</item>
+        <item quantity="other">%1$d widgets</item>
+    </plurals>
+    <plurals name="backup_custom_icons">
+        <item quantity="one">%1$d ícone personalizado</item>
+        <item quantity="many">%1$d ícones personalizados</item>
+        <item quantity="other">%1$d ícones personalizados</item>
+    </plurals>
+    <plurals name="backup_settings">
+        <item quantity="one">%1$d configuração</item>
+        <item quantity="many">%1$d configurações</item>
+        <item quantity="other">%1$d configurações</item>
+    </plurals>
+    <plurals name="backup_hidden_tabs">
+        <item quantity="one">%1$d aba oculta</item>
+        <item quantity="many">%1$d abas ocultas</item>
+        <item quantity="other">%1$d abas ocultas</item>
+    </plurals>
+    <plurals name="backup_missing">
+        <item quantity="one">%1$d app não está instalado neste celular: seus lugares na tela inicial, no dock e em pastas ficam de fora.</item>
+        <item quantity="many">%1$d apps não estão instalados neste celular: seus lugares na tela inicial, no dock e em pastas ficam de fora.</item>
+        <item quantity="other">%1$d apps não estão instalados neste celular: seus lugares na tela inicial, no dock e em pastas ficam de fora.</item>
+    </plurals>
+    <plurals name="backup_remembered">
+        <item quantity="one">%1$d app ainda não está instalado: ele vai para a aba dele quando você instalá-lo.</item>
+        <item quantity="many">%1$d apps ainda não estão instalados: eles vão para as abas deles quando você instalá-los.</item>
+        <item quantity="other">%1$d apps ainda não estão instalados: eles vão para as abas deles quando você instalá-los.</item>
+    </plurals>
+    <string name="backup_widgets_note">Os widgets mantêm lugar e tamanho. Quando o Android pergunta antes, eles esperam na tela inicial: toque em um para adicioná-lo de novo.</string>
+    <string name="backup_skip_folder">Pasta “%1$s”: nenhum dos apps dela está instalado</string>
+    <string name="backup_skip_outside">Página %1$d: itens fora da grade ficam de fora</string>
+    <string name="backup_skip_work">Apps do perfil de trabalho ficam de fora: este celular não tem perfil de trabalho</string>
+    <string name="backup_replace_action">Substituir por este backup</string>
+    <string name="backup_confirm_title">Substituir tudo?</string>
+    <string name="backup_confirm_text">Suas telas iniciais, dock, pastas, abas, nomes e ícones de apps e todas as configurações serão substituídos pelo backup. Isso não pode ser desfeito: exporte um backup antes se quiser manter o estado atual.</string>
+    <string name="backup_confirm_replace">Substituir</string>
+    <string name="backup_restoring">Restaurando…</string>
+    <string name="backup_restored">Backup restaurado</string>
+    <plurals name="backup_widgets_to_add">
+        <item quantity="one">%1$d widget espera na tela inicial: toque nele para adicioná-lo de novo.</item>
+        <item quantity="many">%1$d widgets esperam na tela inicial: toque em cada um para adicioná-lo de novo.</item>
+        <item quantity="other">%1$d widgets esperam na tela inicial: toque em cada um para adicioná-lo de novo.</item>
+    </plurals>
+    <string name="backup_error_corrupt">Este arquivo está danificado ou não é um backup do Tessera.</string>
+    <string name="backup_error_not_backup">Isto não é um backup do Tessera.</string>
+    <string name="backup_error_newer">Este backup vem de uma versão mais nova do Tessera. Atualize o Tessera para restaurá-lo.</string>
+    <string name="backup_error_other">Não foi possível ler o backup: %1$s</string>
+    <string name="backup_restore_failed">Não foi possível restaurar o backup: %1$s</string>
+    <string name="backup_prompt_export">Exportar abas ocultas</string>
+    <string name="backup_prompt_import">Substituir abas ocultas</string>
+    <string name="onboarding_import_tessera">Restaurar de um backup do Tessera</string>
 </resources>

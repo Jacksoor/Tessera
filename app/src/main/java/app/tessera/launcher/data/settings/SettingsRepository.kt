@@ -92,4 +92,27 @@ class SettingsRepository(private val context: Context) {
     suspend fun <T> set(key: Preferences.Key<T>, value: T) {
         context.dataStore.edit { it[key] = value }
     }
+
+    /**
+     * Replaces the settings in one write (a backup import): removes every key [replaced] accepts,
+     * then stores [values] (Boolean, Int, Long, Float, Double, String or Set<String>, by key name).
+     * Keys [replaced] rejects stay as they are.
+     */
+    suspend fun replaceAll(replaced: (String) -> Boolean, values: Map<String, Any>) {
+        context.dataStore.edit { p ->
+            p.asMap().keys.filter { replaced(it.name) }.forEach { p.remove(it) }
+            for ((k, v) in values) {
+                @Suppress("UNCHECKED_CAST")
+                when (v) {
+                    is Boolean -> p[booleanPreferencesKey(k)] = v
+                    is Int -> p[intPreferencesKey(k)] = v
+                    is Long -> p[androidx.datastore.preferences.core.longPreferencesKey(k)] = v
+                    is Float -> p[floatPreferencesKey(k)] = v
+                    is Double -> p[androidx.datastore.preferences.core.doublePreferencesKey(k)] = v
+                    is String -> p[stringPreferencesKey(k)] = v
+                    is Set<*> -> p[androidx.datastore.preferences.core.stringSetPreferencesKey(k)] = v as Set<String>
+                }
+            }
+        }
+    }
 }

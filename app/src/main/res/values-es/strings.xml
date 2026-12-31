@@ -567,7 +567,7 @@
     <string name="onboarding_icons_original_hint">Tal como los hacen las aplicaciones</string>
     <string name="onboarding_look_later">Puedes cambiarlo más tarde en Ajustes › Iconos y tema.</string>
     <string name="onboarding_import_title">Trae tu diseño</string>
-    <string name="onboarding_import_body">¿Vienes de NeoLauncher o Nova Launcher? Importa tus pantallas de inicio, dock, carpetas y pestañas desde una copia de seguridad.</string>
+    <string name="onboarding_import_body">¿Teléfono nuevo, o vienes de NeoLauncher o Nova Launcher? Recupera tus pantallas de inicio, dock, carpetas y pestañas desde una copia de seguridad.</string>
     <string name="onboarding_import_fresh">Empezar de cero</string>
     <string name="onboarding_import_later">También puedes importar más tarde en Ajustes.</string>
     <string name="onboarding_shake_title">¿Has visto un problema?</string>
@@ -581,4 +581,76 @@
     <string name="onboarding_tip_search">Desliza hacia arriba para abrir el cajón de aplicaciones. La búsqueda está abajo, al alcance del pulgar.</string>
     <string name="about_show_intro_title">Mostrar introducción</string>
     <string name="about_show_intro_summary">El recorrido de bienvenida del primer inicio</string>
+
+    <!-- Settings › Backup (Tessera's own backup file) -->
+    <string name="backup_title">Copia de seguridad</string>
+    <string name="backup_summary">Exportar y restaurar el diseño y los ajustes</string>
+    <string name="backup_intro">Guarda tus pantallas de inicio, dock, carpetas, widgets, pestañas, nombres e iconos de aplicaciones y todos los ajustes en un solo archivo. Restáuralo más tarde o en un teléfono nuevo.</string>
+    <string name="backup_export_heading">Exportar</string>
+    <string name="backup_export_action">Exportar copia</string>
+    <string name="backup_export_hint">El archivo incluye los nombres de las aplicaciones de tus pestañas ocultas. Guárdalo en un lugar privado.</string>
+    <string name="backup_exporting">Guardando copia…</string>
+    <string name="backup_exported">Copia guardada</string>
+    <string name="backup_export_failed">No se pudo guardar la copia: %1$s</string>
+    <plurals name="backup_icons_unreadable">
+        <item quantity="one">%1$d icono personalizado no se pudo leer y se omitió</item>
+        <item quantity="many">%1$d iconos personalizados no se pudieron leer y se omitieron</item>
+        <item quantity="other">%1$d iconos personalizados no se pudieron leer y se omitieron</item>
+    </plurals>
+    <string name="backup_restore_heading">Restaurar</string>
+    <string name="backup_preview_title">Copia de Tessera</string>
+    <string name="backup_preview_from">Creada el %1$s con Tessera %2$s</string>
+    <plurals name="backup_widgets">
+        <item quantity="one">%1$d widget</item>
+        <item quantity="many">%1$d widgets</item>
+        <item quantity="other">%1$d widgets</item>
+    </plurals>
+    <plurals name="backup_custom_icons">
+        <item quantity="one">%1$d icono personalizado</item>
+        <item quantity="many">%1$d iconos personalizados</item>
+        <item quantity="other">%1$d iconos personalizados</item>
+    </plurals>
+    <plurals name="backup_settings">
+        <item quantity="one">%1$d ajuste</item>
+        <item quantity="many">%1$d ajustes</item>
+        <item quantity="other">%1$d ajustes</item>
+    </plurals>
+    <plurals name="backup_hidden_tabs">
+        <item quantity="one">%1$d pestaña oculta</item>
+        <item quantity="many">%1$d pestañas ocultas</item>
+        <item quantity="other">%1$d pestañas ocultas</item>
+    </plurals>
+    <plurals name="backup_missing">
+        <item quantity="one">%1$d aplicación no está instalada en este teléfono: sus lugares en la pantalla de inicio, el dock y las carpetas se omiten.</item>
+        <item quantity="many">%1$d aplicaciones no están instaladas en este teléfono: sus lugares en la pantalla de inicio, el dock y las carpetas se omiten.</item>
+        <item quantity="other">%1$d aplicaciones no están instaladas en este teléfono: sus lugares en la pantalla de inicio, el dock y las carpetas se omiten.</item>
+    </plurals>
+    <plurals name="backup_remembered">
+        <item quantity="one">%1$d aplicación aún no está instalada: irá a su pestaña cuando la instales.</item>
+        <item quantity="many">%1$d aplicaciones aún no están instaladas: irán a sus pestañas cuando las instales.</item>
+        <item quantity="other">%1$d aplicaciones aún no están instaladas: irán a sus pestañas cuando las instales.</item>
+    </plurals>
+    <string name="backup_widgets_note">Los widgets conservan su lugar y tamaño. Cuando Android pregunta primero, esperan en la pantalla de inicio: toca uno para añadirlo de nuevo.</string>
+    <string name="backup_skip_folder">Carpeta «%1$s»: ninguna de sus aplicaciones está instalada</string>
+    <string name="backup_skip_outside">Página %1$d: se omiten los elementos fuera de su cuadrícula</string>
+    <string name="backup_skip_work">Se omiten las aplicaciones del perfil de trabajo: este teléfono no tiene perfil de trabajo</string>
+    <string name="backup_replace_action">Reemplazar con esta copia</string>
+    <string name="backup_confirm_title">¿Reemplazarlo todo?</string>
+    <string name="backup_confirm_text">Tus pantallas de inicio, dock, carpetas, pestañas, nombres e iconos de aplicaciones y todos los ajustes se reemplazan por la copia. No se puede deshacer: exporta antes una copia si quieres conservar el estado actual.</string>
+    <string name="backup_confirm_replace">Reemplazar</string>
+    <string name="backup_restoring">Restaurando…</string>
+    <string name="backup_restored">Copia restaurada</string>
+    <plurals name="backup_widgets_to_add">
+        <item quantity="one">%1$d widget espera en la pantalla de inicio: tócalo para añadirlo de nuevo.</item>
+        <item quantity="many">%1$d widgets esperan en la pantalla de inicio: toca cada uno para añadirlo de nuevo.</item>
+        <item quantity="other">%1$d widgets esperan en la pantalla de inicio: toca cada uno para añadirlo de nuevo.</item>
+    </plurals>
+    <string name="backup_error_corrupt">Este archivo está dañado o no es una copia de Tessera.</string>
+    <string name="backup_error_not_backup">Esto no es una copia de Tessera.</string>
+    <string name="backup_error_newer">Esta copia viene de una versión más reciente de Tessera. Actualiza Tessera para restaurarla.</string>
+    <string name="backup_error_other">No se pudo leer la copia: %1$s</string>
+    <string name="backup_restore_failed">No se pudo restaurar la copia: %1$s</string>
+    <string name="backup_prompt_export">Exportar pestañas ocultas</string>
+    <string name="backup_prompt_import">Reemplazar pestañas ocultas</string>
+    <string name="onboarding_import_tessera">Restaurar una copia de Tessera</string>
 </resources>

@@ -652,7 +652,7 @@
     <!-- "Icons &amp; theme" is the settings page settings_icons_title. -->
     <string name="onboarding_look_later">You can change this later in Settings › Icons &amp; theme.</string>
     <string name="onboarding_import_title">Bring your layout</string>
-    <string name="onboarding_import_body">Coming from NeoLauncher or Nova Launcher? Import your home screens, dock, folders and drawer tabs from a backup.</string>
+    <string name="onboarding_import_body">Moving to a new phone, or coming from NeoLauncher or Nova Launcher? Bring your home screens, dock, folders and drawer tabs along from a backup.</string>
     <string name="onboarding_import_fresh">Start fresh</string>
     <string name="onboarding_import_later">You can also import later in Settings.</string>
     <string name="onboarding_shake_title">Spotted a problem?</string>
@@ -670,4 +670,80 @@
     <string name="about_show_intro_title">Show introduction</string>
     <!-- Settings › About: opens the introduction from the first start again. -->
     <string name="about_show_intro_summary">The welcome tour from the first start</string>
+
+    <!-- Settings › Backup (Tessera's own backup file) -->
+    <!-- Settings page: Tessera's own backup (export to a file, restore from it). -->
+    <string name="backup_title">Backup</string>
+    <string name="backup_summary">Export and restore layout and settings</string>
+    <string name="backup_intro">Save your home screens, dock, folders, widgets, drawer tabs, app names and icons and all settings in one file. Restore it later, or on a new phone.</string>
+    <string name="backup_export_heading">Export</string>
+    <string name="backup_export_action">Export backup</string>
+    <string name="backup_export_hint">The file names the apps in your hidden tabs. Keep it somewhere private.</string>
+    <string name="backup_exporting">Saving backup…</string>
+    <string name="backup_exported">Backup saved</string>
+    <!-- %1$s: the system's error message. -->
+    <string name="backup_export_failed">Couldn\'t save the backup: %1$s</string>
+    <plurals name="backup_icons_unreadable">
+        <item quantity="one">%1$d custom icon couldn\'t be read and was left out</item>
+        <item quantity="other">%1$d custom icons couldn\'t be read and were left out</item>
+    </plurals>
+    <string name="backup_restore_heading">Restore</string>
+    <string name="backup_preview_title">Tessera backup</string>
+    <!-- %1$s: date and time the backup was made, %2$s: Tessera version that made it. -->
+    <string name="backup_preview_from">Made %1$s with Tessera %2$s</string>
+    <plurals name="backup_widgets">
+        <item quantity="one">%1$d widget</item>
+        <item quantity="other">%1$d widgets</item>
+    </plurals>
+    <plurals name="backup_custom_icons">
+        <item quantity="one">%1$d custom icon</item>
+        <item quantity="other">%1$d custom icons</item>
+    </plurals>
+    <plurals name="backup_settings">
+        <item quantity="one">%1$d setting</item>
+        <item quantity="other">%1$d settings</item>
+    </plurals>
+    <plurals name="backup_hidden_tabs">
+        <item quantity="one">%1$d hidden tab</item>
+        <item quantity="other">%1$d hidden tabs</item>
+    </plurals>
+    <!-- Import preview: apps of the backup that aren't installed; their home/dock/folder places are skipped. -->
+    <plurals name="backup_missing">
+        <item quantity="one">%1$d app isn\'t installed on this phone: its places on the home screen, in the dock and in folders are left out.</item>
+        <item quantity="other">%1$d apps aren\'t installed on this phone: their places on the home screen, in the dock and in folders are left out.</item>
+    </plurals>
+    <!-- Import preview: apps in drawer tabs that aren't installed; tabs remember them for later installs. -->
+    <plurals name="backup_remembered">
+        <item quantity="one">%1$d app isn\'t installed yet: it goes into its tab when you install it.</item>
+        <item quantity="other">%1$d apps aren\'t installed yet: they go into their tabs when you install them.</item>
+    </plurals>
+    <string name="backup_widgets_note">Widgets keep their place and size. Where Android asks first, they wait on the home screen: tap one to add it again.</string>
+    <!-- %1$s: folder name. -->
+    <string name="backup_skip_folder">Folder “%1$s”: none of its apps is installed</string>
+    <!-- %1$d: page number (1 = first). -->
+    <string name="backup_skip_outside">Page %1$d: items outside its grid are left out</string>
+    <string name="backup_skip_work">Work profile apps are left out: this phone has no work profile</string>
+    <string name="backup_replace_action">Replace with this backup</string>
+    <string name="backup_confirm_title">Replace everything?</string>
+    <string name="backup_confirm_text">Your home screens, dock, folders, drawer tabs, app names and icons and all settings are replaced by the backup. This can\'t be undone: export a backup first if you want to keep the current state.</string>
+    <string name="backup_confirm_replace">Replace</string>
+    <string name="backup_restoring">Restoring…</string>
+    <string name="backup_restored">Backup restored</string>
+    <plurals name="backup_widgets_to_add">
+        <item quantity="one">%1$d widget waits on the home screen: tap it to add it again.</item>
+        <item quantity="other">%1$d widgets wait on the home screen: tap each one to add it again.</item>
+    </plurals>
+    <string name="backup_error_corrupt">This file is damaged or isn\'t a Tessera backup.</string>
+    <string name="backup_error_not_backup">This isn\'t a Tessera backup.</string>
+    <string name="backup_error_newer">This backup comes from a newer version of Tessera. Update Tessera to restore it.</string>
+    <!-- %1$s: the system's error message. -->
+    <string name="backup_error_other">Couldn\'t read the backup: %1$s</string>
+    <!-- %1$s: the kind of error. -->
+    <string name="backup_restore_failed">Couldn\'t restore the backup: %1$s</string>
+    <!-- Title of the fingerprint / screen lock prompt before exporting while hidden tabs are protected. -->
+    <string name="backup_prompt_export">Export hidden tabs</string>
+    <!-- Title of the fingerprint / screen lock prompt before a restore replaces protected hidden tabs. -->
+    <string name="backup_prompt_import">Replace hidden tabs</string>
+    <!-- Introduction, import page: opens Settings › Backup to restore a Tessera backup. -->
+    <string name="onboarding_import_tessera">Restore from a Tessera backup</string>
 </resources>

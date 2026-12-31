@@ -91,6 +91,7 @@ import app.tessera.launcher.data.settings.IconTheme
 import app.tessera.launcher.data.settings.LauncherSettings
 import app.tessera.launcher.data.settings.SettingsRepository
 import app.tessera.launcher.features.feedback.Feedback
+import app.tessera.launcher.features.backup.BackupRoutes
 import app.tessera.launcher.features.importer.ImportRoutes
 import app.tessera.launcher.graph
 import app.tessera.launcher.settings.SettingsActivity
@@ -461,6 +462,9 @@ private fun ImportPage(startFresh: () -> Unit) {
         )
     }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedButton(onClick = { open(BackupRoutes.BACKUP) }, Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text(stringResource(R.string.onboarding_import_tessera))
+        }
         OutlinedButton(onClick = { open(ImportRoutes.NEO) }, Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text(stringResource(R.string.import_neo_title))
         }

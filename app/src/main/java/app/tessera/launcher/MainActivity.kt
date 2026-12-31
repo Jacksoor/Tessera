@@ -187,6 +187,8 @@ class MainActivity : ComponentActivity() {
         if (p.into != null) {
             // Imported placeholder: keep its cells and padding, just attach the bound id.
             vm.updateItem(p.into.copy(appWidgetId = id, widgetProvider = info.provider.flattenToString()))
+            val itemId = p.into.id
+            graph.appScope.launch { app.tessera.launcher.features.widgets.WidgetScales.adopt(application, itemId, id) }
             return
         }
         val (cols, rows) = vm.gridOf(container)

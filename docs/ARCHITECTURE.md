@@ -35,6 +35,53 @@ change bumps the database version and adds a migration. `SchemaGuardTest` checks
 in `app/schemas/released-schemas.txt` never change and that every released version can migrate to the
 current one. `tools/release.sh` adds the schema of each release to that list.
 
+## Backup
+
+Settings › Backup (`features/backup`) exports everything to one file and restores it. The file
+(`tessera-backup-YYYY-MM-DD.tessera`) is a zip, read and written by `:logic/backup` (`BackupFile`):
+
+- `manifest.json`: format version, app version name and code, creation time, database schema version;
+- `content.json`: Tessera's own description of the layout (`BackupModel.kt`), not a copy of the
+  database, so a backup imports into later versions whatever their schema;
+- `icons/`: the images of custom icons.
+
+Adding a field keeps the format version (readers ignore unknown fields and item kinds); removing or
+changing one raises it, and a reader refuses a newer format with "update Tessera first". Every later
+version keeps reading all older formats. Reading takes only the known entries with checked names and
+caps each entry's size. The save dialog gets `application/octet-stream`, because with
+`application/zip` Android's file picker appends `.zip` to the `.tessera` name.
+
+**What goes in:** home pages with their grids, the dock, folders with their exact lattice cells and
+settings, widgets (place, size, padding, scale and provider), drawer tabs with order, hidden and
+"hidden from All" flags and their apps (also apps that aren't installed: tabs remember them), the home
+page, hidden apps, custom names and icons, hand-edited themed icons and the hand edits excluded from
+learning, and every setting. **What stays on the phone** (`BackupSettings`): the introduction's
+progress, finished one-time migrations, the auto-tuned icon parameters and rendered icon cache
+(per install, recomputed), the "new app" dots, which custom-icon hints were shown, widget ids
+(per device; restored widgets get new ones), feedback reports and crash files.
+
+**Import:** reading maps the backup onto this phone (`BackupImport.plan`, unit-tested): an app
+resolves to the same activity or its package's main one, main and work profile by role (not by serial).
+Home, dock and folder entries of apps that aren't installed are skipped and listed in the preview,
+as an uninstall drops them; tab memberships and per-app choices of such apps are kept, so an app
+installed later lands in its tabs. The preview reuses the import screen's pieces; after a
+confirmation the plan is made again (apps may have changed meanwhile), and the database is replaced in
+one Room transaction. Icon files (downscaled like a picked image) and widget bindings are made before
+it and removed again if anything up to the commit fails. After the commit nothing is rolled back: the
+settings (one DataStore write) and the clean-up run to their end in the app scope, also when the
+screen goes away. Imported settings must match the type and range this version reads
+(`BackupSettings.KNOWN`, kept in step with `SettingsRepository` by a test); others are dropped.
+
+**Widgets:** Android doesn't let a launcher restore widget bindings silently in general.
+`bindAppWidgetIdIfAllowed` works only when the user allowed Tessera to bind widgets, and a widget with a
+setup screen would be bound unconfigured. So a widget without a setup screen is bound right away where
+Android allows it; every other one keeps its place as the existing "Tap to add" placeholder, which
+binds (and opens the setup) in place, carrying the scale over (`WidgetScales.adopt`).
+
+**Hidden tabs:** with "Require fingerprint or screen lock" on and hidden tabs present, Export asks for
+it first (the file names their apps), and so does a restore over such a setup. The introduction offers
+"Restore from a Tessera backup" next to the NeoLauncher and Nova imports.
+
 ## Apps, icons and widgets
 
 - `AppRepository` lists launchable activities through `LauncherApps` and keeps the list current with
@@ -94,6 +141,7 @@ a simple default. `features/Features.install()` (called from `TesseraApp`) plugs
 | `features/folders` | Folder popup, folder icon preview, folder operations. Apps sit on a square lattice that grows outwards from the first two apps; a slot, once given, never moves (`:logic/folder`); "Tidy up" closes gaps with the fewest moves and keeps the arrangement, and moves a folder that spans more cells than it needs into the squarest box for its count (`FolderTidy`). The open folder's columns line up with the home grid it sits on, and it may grow to any size that fits the screen, by hand or automatically (same rule). The closed folder's Exact preview shows a 1, 2×2 or 3×3 window of a larger folder: the one the user picks in the folder settings, else the fullest one near the origin. |
 | `features/tabs`, `features/sensitive` | Drawer tab menu, tab order, hidden tabs and how they are revealed (pull past the first tab or the last home page). |
 | `features/categorize` | Suggested tabs for new apps (`:logic/category/Categorizer`) and "Move to tab…". |
+| `features/backup` | Tessera's own backup: export to one file, preview and restore (see [Backup](#backup)). |
 | `features/importer` | Layout import from launcher backups; parsing and mapping live in `:logic` (see [neo-import.md](neo-import.md)). |
 | `features/icons` | Custom icon storage. |
 | `features/feedback` | Shake to report, crash capture, saved reports, Report on GitHub. |

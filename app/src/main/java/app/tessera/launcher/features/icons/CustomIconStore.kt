@@ -68,6 +68,20 @@ class CustomIconStore(private val context: Context) {
         save(if (w != decoded.width || h != decoded.height) decoded.scale(w, h) else decoded, key)
     }.onFailure { Log.w(TAG, "custom icon import failed", it) }.getOrNull()
 
+    /**
+     * Stores image [bytes] (from a restored backup) for [key], downscaled like a picked image.
+     * Returns the new ref, or null when they aren't a readable image. Blocking.
+     */
+    fun importBytes(bytes: ByteArray, key: AppKey): String? = runCatching {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+        val opts = BitmapFactory.Options().apply { inSampleSize = CustomIconRefs.sampleSize(bounds.outWidth, bounds.outHeight) }
+        val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts) ?: return null
+        val (w, h) = CustomIconRefs.scaledSize(decoded.width, decoded.height)
+        save(if (w != decoded.width || h != decoded.height) decoded.scale(w, h) else decoded, key)
+    }.onFailure { Log.w(TAG, "restored icon unreadable (${it.javaClass.simpleName})") }.getOrNull()
+
     /** Writes [bmp] as a new icon file for [key] and returns its ref. */
     fun save(bmp: Bitmap, key: AppKey): String {
         val name = CustomIconRefs.fileNameFor(key.componentKey, key.userSerial, System.currentTimeMillis())
@@ -105,6 +119,9 @@ class CustomIconStore(private val context: Context) {
         val all = unreadable + plan.missingLocal.map { it.key }
         if (all.isNotEmpty()) { _unreadable.update { it + all }; maybeHint() }
     }
+
+    /** Forgets every unreadable mark (a backup import replaced all custom icons). */
+    fun resetUnreadable() = _unreadable.update { emptySet() }
 
     /** Clears [key] from the unreadable set (after the user picked a new image or reset it). */
     fun clearUnreadable(key: AppKey) = _unreadable.update { it - key.toString() }

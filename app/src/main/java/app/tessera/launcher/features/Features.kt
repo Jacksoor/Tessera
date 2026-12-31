@@ -7,6 +7,9 @@ import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CleaningServices
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.SettingsBackupRestore
+import app.tessera.launcher.features.backup.BackupRoutes
+import app.tessera.launcher.features.backup.BackupScreen
 import androidx.compose.material.icons.outlined.Logout
 import androidx.compose.material.icons.outlined.Tune
 import app.tessera.launcher.data.db.ItemType
@@ -161,6 +164,9 @@ object Features {
         LauncherHooks.settingsPages += SettingsPageEntry(
             "feedback_reports", R.string.feedback_settings_title, R.string.feedback_settings_summary, Icons.Outlined.BugReport,
         ) { FeedbackSettingsScreen() }
+        LauncherHooks.settingsPages += SettingsPageEntry(
+            BackupRoutes.BACKUP, R.string.backup_title, R.string.backup_summary, Icons.Outlined.SettingsBackupRestore,
+        ) { BackupScreen() }
         LauncherHooks.settingsPages += SettingsPageEntry(
             ImportRoutes.NEO, R.string.import_neo_title, R.string.import_summary, Icons.Outlined.Download,
         ) { NeoImportScreen() }

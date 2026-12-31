@@ -58,6 +58,8 @@ that share one grid, and drawer tabs you can sort your apps into.
 - **Themed icons for every app.** Material You tinted icons, also for apps that don't ship a
   monochrome icon, with a per-icon editor. Custom icons and names per app.
 - **Clean look.** Hide app names and folder names separately.
+- **Backup:** export your whole setup (pages, dock, folders, widgets' places, drawer tabs, custom names
+  and icons, settings) to one file and restore it later or on a new phone.
 - **Import** your layout from NeoLauncher or Nova Launcher backups: pages, dock, folders, drawer tabs
   and hidden apps.
 - **Shake to report** a problem: a report with a screenshot stays on your phone until you decide to

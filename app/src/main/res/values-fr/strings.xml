@@ -567,7 +567,7 @@
     <string name="onboarding_icons_original_hint">Telles que les applis les fournissent</string>
     <string name="onboarding_look_later">Vous pourrez changer cela plus tard dans Paramètres › Icônes et thème.</string>
     <string name="onboarding_import_title">Apportez votre disposition</string>
-    <string name="onboarding_import_body">Vous venez de NeoLauncher ou de Nova Launcher ? Importez vos écrans d’accueil, dock, dossiers et onglets depuis une sauvegarde.</string>
+    <string name="onboarding_import_body">Nouveau téléphone, ou vous venez de NeoLauncher ou de Nova Launcher ? Récupérez vos écrans d’accueil, dock, dossiers et onglets depuis une sauvegarde.</string>
     <string name="onboarding_import_fresh">Repartir de zéro</string>
     <string name="onboarding_import_later">Vous pourrez aussi importer plus tard dans les Paramètres.</string>
     <string name="onboarding_shake_title">Un problème ?</string>
@@ -581,4 +581,76 @@
     <string name="onboarding_tip_search">Balayez vers le haut pour le tiroir d’applis. Sa recherche se trouve en bas, à portée de pouce.</string>
     <string name="about_show_intro_title">Revoir l’introduction</string>
     <string name="about_show_intro_summary">La visite de bienvenue du premier démarrage</string>
+
+    <!-- Settings › Backup (Tessera's own backup file) -->
+    <string name="backup_title">Sauvegarde</string>
+    <string name="backup_summary">Exporter et restaurer la disposition et les paramètres</string>
+    <string name="backup_intro">Enregistrez vos écrans d’accueil, dock, dossiers, widgets, onglets, noms et icônes d’applis et tous les paramètres dans un seul fichier. Restaurez-le plus tard ou sur un nouveau téléphone.</string>
+    <string name="backup_export_heading">Exporter</string>
+    <string name="backup_export_action">Exporter une sauvegarde</string>
+    <string name="backup_export_hint">Le fichier contient les noms des applis de vos onglets masqués. Gardez-le en lieu sûr.</string>
+    <string name="backup_exporting">Enregistrement de la sauvegarde…</string>
+    <string name="backup_exported">Sauvegarde enregistrée</string>
+    <string name="backup_export_failed">Impossible d’enregistrer la sauvegarde : %1$s</string>
+    <plurals name="backup_icons_unreadable">
+        <item quantity="one">%1$d icône personnalisée illisible a été ignorée</item>
+        <item quantity="many">%1$d icônes personnalisées illisibles ont été ignorées</item>
+        <item quantity="other">%1$d icônes personnalisées illisibles ont été ignorées</item>
+    </plurals>
+    <string name="backup_restore_heading">Restaurer</string>
+    <string name="backup_preview_title">Sauvegarde Tessera</string>
+    <string name="backup_preview_from">Créée le %1$s avec Tessera %2$s</string>
+    <plurals name="backup_widgets">
+        <item quantity="one">%1$d widget</item>
+        <item quantity="many">%1$d widgets</item>
+        <item quantity="other">%1$d widgets</item>
+    </plurals>
+    <plurals name="backup_custom_icons">
+        <item quantity="one">%1$d icône personnalisée</item>
+        <item quantity="many">%1$d icônes personnalisées</item>
+        <item quantity="other">%1$d icônes personnalisées</item>
+    </plurals>
+    <plurals name="backup_settings">
+        <item quantity="one">%1$d paramètre</item>
+        <item quantity="many">%1$d paramètres</item>
+        <item quantity="other">%1$d paramètres</item>
+    </plurals>
+    <plurals name="backup_hidden_tabs">
+        <item quantity="one">%1$d onglet masqué</item>
+        <item quantity="many">%1$d onglets masqués</item>
+        <item quantity="other">%1$d onglets masqués</item>
+    </plurals>
+    <plurals name="backup_missing">
+        <item quantity="one">%1$d appli n’est pas installée sur ce téléphone : ses emplacements sur l’écran d’accueil, dans le dock et dans les dossiers sont ignorés.</item>
+        <item quantity="many">%1$d applis ne sont pas installées sur ce téléphone : leurs emplacements sur l’écran d’accueil, dans le dock et dans les dossiers sont ignorés.</item>
+        <item quantity="other">%1$d applis ne sont pas installées sur ce téléphone : leurs emplacements sur l’écran d’accueil, dans le dock et dans les dossiers sont ignorés.</item>
+    </plurals>
+    <plurals name="backup_remembered">
+        <item quantity="one">%1$d appli n’est pas encore installée : elle rejoindra son onglet dès que vous l’installerez.</item>
+        <item quantity="many">%1$d applis ne sont pas encore installées : elles rejoindront leurs onglets dès que vous les installerez.</item>
+        <item quantity="other">%1$d applis ne sont pas encore installées : elles rejoindront leurs onglets dès que vous les installerez.</item>
+    </plurals>
+    <string name="backup_widgets_note">Les widgets gardent leur place et leur taille. Quand Android demande d’abord, ils attendent sur l’écran d’accueil : appuyez sur l’un d’eux pour l’ajouter à nouveau.</string>
+    <string name="backup_skip_folder">Dossier « %1$s » : aucune de ses applis n’est installée</string>
+    <string name="backup_skip_outside">Page %1$d : les éléments hors de la grille sont ignorés</string>
+    <string name="backup_skip_work">Les applis du profil professionnel sont ignorées : ce téléphone n’a pas de profil professionnel</string>
+    <string name="backup_replace_action">Remplacer par cette sauvegarde</string>
+    <string name="backup_confirm_title">Tout remplacer ?</string>
+    <string name="backup_confirm_text">Vos écrans d’accueil, dock, dossiers, onglets, noms et icônes d’applis et tous les paramètres seront remplacés par la sauvegarde. C’est irréversible : exportez d’abord une sauvegarde si vous voulez garder l’état actuel.</string>
+    <string name="backup_confirm_replace">Remplacer</string>
+    <string name="backup_restoring">Restauration…</string>
+    <string name="backup_restored">Sauvegarde restaurée</string>
+    <plurals name="backup_widgets_to_add">
+        <item quantity="one">%1$d widget attend sur l’écran d’accueil : appuyez dessus pour l’ajouter à nouveau.</item>
+        <item quantity="many">%1$d widgets attendent sur l’écran d’accueil : appuyez sur chacun pour l’ajouter à nouveau.</item>
+        <item quantity="other">%1$d widgets attendent sur l’écran d’accueil : appuyez sur chacun pour l’ajouter à nouveau.</item>
+    </plurals>
+    <string name="backup_error_corrupt">Ce fichier est endommagé ou n’est pas une sauvegarde Tessera.</string>
+    <string name="backup_error_not_backup">Ce n’est pas une sauvegarde Tessera.</string>
+    <string name="backup_error_newer">Cette sauvegarde vient d’une version plus récente de Tessera. Mettez Tessera à jour pour la restaurer.</string>
+    <string name="backup_error_other">Impossible de lire la sauvegarde : %1$s</string>
+    <string name="backup_restore_failed">Impossible de restaurer la sauvegarde : %1$s</string>
+    <string name="backup_prompt_export">Exporter les onglets masqués</string>
+    <string name="backup_prompt_import">Remplacer les onglets masqués</string>
+    <string name="onboarding_import_tessera">Restaurer une sauvegarde Tessera</string>
 </resources>

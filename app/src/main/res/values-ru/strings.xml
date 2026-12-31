@@ -595,7 +595,7 @@
     <string name="onboarding_icons_original_hint">Как их сделали приложения</string>
     <string name="onboarding_look_later">Это можно изменить позже в разделе Настройки › Значки и тема.</string>
     <string name="onboarding_import_title">Перенесите свой экран</string>
-    <string name="onboarding_import_body">Переходите с NeoLauncher или Nova Launcher? Импортируйте главные экраны, док, папки и вкладки из резервной копии.</string>
+    <string name="onboarding_import_body">Новый телефон или переходите с NeoLauncher или Nova Launcher? Перенесите главные экраны, док, папки и вкладки из резервной копии.</string>
     <string name="onboarding_import_fresh">Начать с нуля</string>
     <string name="onboarding_import_later">Импортировать можно и позже в настройках.</string>
     <string name="onboarding_shake_title">Заметили проблему?</string>
@@ -609,4 +609,84 @@
     <string name="onboarding_tip_search">Проведите вверх, чтобы открыть меню приложений. Поиск находится внизу, под большим пальцем.</string>
     <string name="about_show_intro_title">Показать введение</string>
     <string name="about_show_intro_summary">Приветственный тур с первого запуска</string>
+
+    <!-- Settings › Backup (Tessera's own backup file) -->
+    <string name="backup_title">Резервная копия</string>
+    <string name="backup_summary">Экспорт и восстановление раскладки и настроек</string>
+    <string name="backup_intro">Сохраните главные экраны, док, папки, виджеты, вкладки, названия и значки приложений и все настройки в одном файле. Восстановите их позже или на новом телефоне.</string>
+    <string name="backup_export_heading">Экспорт</string>
+    <string name="backup_export_action">Экспортировать копию</string>
+    <string name="backup_export_hint">В файле есть названия приложений из скрытых вкладок. Храните его в надёжном месте.</string>
+    <string name="backup_exporting">Сохранение копии…</string>
+    <string name="backup_exported">Копия сохранена</string>
+    <string name="backup_export_failed">Не удалось сохранить копию: %1$s</string>
+    <plurals name="backup_icons_unreadable">
+        <item quantity="one">%1$d свой значок не удалось прочитать, он пропущен</item>
+        <item quantity="few">%1$d своих значка не удалось прочитать, они пропущены</item>
+        <item quantity="many">%1$d своих значков не удалось прочитать, они пропущены</item>
+        <item quantity="other">%1$d своих значка не удалось прочитать, они пропущены</item>
+    </plurals>
+    <string name="backup_restore_heading">Восстановление</string>
+    <string name="backup_preview_title">Резервная копия Tessera</string>
+    <string name="backup_preview_from">Создана %1$s в Tessera %2$s</string>
+    <plurals name="backup_widgets">
+        <item quantity="one">%1$d виджет</item>
+        <item quantity="few">%1$d виджета</item>
+        <item quantity="many">%1$d виджетов</item>
+        <item quantity="other">%1$d виджета</item>
+    </plurals>
+    <plurals name="backup_custom_icons">
+        <item quantity="one">%1$d свой значок</item>
+        <item quantity="few">%1$d своих значка</item>
+        <item quantity="many">%1$d своих значков</item>
+        <item quantity="other">%1$d своих значка</item>
+    </plurals>
+    <plurals name="backup_settings">
+        <item quantity="one">%1$d настройка</item>
+        <item quantity="few">%1$d настройки</item>
+        <item quantity="many">%1$d настроек</item>
+        <item quantity="other">%1$d настройки</item>
+    </plurals>
+    <plurals name="backup_hidden_tabs">
+        <item quantity="one">%1$d скрытая вкладка</item>
+        <item quantity="few">%1$d скрытые вкладки</item>
+        <item quantity="many">%1$d скрытых вкладок</item>
+        <item quantity="other">%1$d скрытые вкладки</item>
+    </plurals>
+    <plurals name="backup_missing">
+        <item quantity="one">%1$d приложение не установлено на этом телефоне: его места на главном экране, в доке и в папках пропущены.</item>
+        <item quantity="few">%1$d приложения не установлены на этом телефоне: их места на главном экране, в доке и в папках пропущены.</item>
+        <item quantity="many">%1$d приложений не установлено на этом телефоне: их места на главном экране, в доке и в папках пропущены.</item>
+        <item quantity="other">%1$d приложения не установлены на этом телефоне: их места на главном экране, в доке и в папках пропущены.</item>
+    </plurals>
+    <plurals name="backup_remembered">
+        <item quantity="one">%1$d приложение ещё не установлено: после установки оно попадёт в свою вкладку.</item>
+        <item quantity="few">%1$d приложения ещё не установлены: после установки они попадут в свои вкладки.</item>
+        <item quantity="many">%1$d приложений ещё не установлено: после установки они попадут в свои вкладки.</item>
+        <item quantity="other">%1$d приложения ещё не установлены: после установки они попадут в свои вкладки.</item>
+    </plurals>
+    <string name="backup_widgets_note">Виджеты сохраняют место и размер. Если Android сначала спрашивает разрешение, они ждут на главном экране: нажмите на виджет, чтобы добавить его снова.</string>
+    <string name="backup_skip_folder">Папка «%1$s»: ни одно её приложение не установлено</string>
+    <string name="backup_skip_outside">Экран %1$d: элементы за пределами сетки пропущены</string>
+    <string name="backup_skip_work">Приложения рабочего профиля пропущены: на этом телефоне нет рабочего профиля</string>
+    <string name="backup_replace_action">Заменить этой копией</string>
+    <string name="backup_confirm_title">Заменить всё?</string>
+    <string name="backup_confirm_text">Главные экраны, док, папки, вкладки, названия и значки приложений и все настройки будут заменены данными из копии. Это нельзя отменить: сначала экспортируйте копию, если хотите сохранить текущее состояние.</string>
+    <string name="backup_confirm_replace">Заменить</string>
+    <string name="backup_restoring">Восстановление…</string>
+    <string name="backup_restored">Копия восстановлена</string>
+    <plurals name="backup_widgets_to_add">
+        <item quantity="one">%1$d виджет ждёт на главном экране: нажмите на него, чтобы добавить снова.</item>
+        <item quantity="few">%1$d виджета ждут на главном экране: нажмите на каждый, чтобы добавить снова.</item>
+        <item quantity="many">%1$d виджетов ждут на главном экране: нажмите на каждый, чтобы добавить снова.</item>
+        <item quantity="other">%1$d виджета ждут на главном экране: нажмите на каждый, чтобы добавить снова.</item>
+    </plurals>
+    <string name="backup_error_corrupt">Файл повреждён или не является резервной копией Tessera.</string>
+    <string name="backup_error_not_backup">Это не резервная копия Tessera.</string>
+    <string name="backup_error_newer">Эта копия создана более новой версией Tessera. Обновите Tessera, чтобы восстановить её.</string>
+    <string name="backup_error_other">Не удалось прочитать копию: %1$s</string>
+    <string name="backup_restore_failed">Не удалось восстановить копию: %1$s</string>
+    <string name="backup_prompt_export">Экспорт скрытых вкладок</string>
+    <string name="backup_prompt_import">Замена скрытых вкладок</string>
+    <string name="onboarding_import_tessera">Восстановить из копии Tessera</string>
 </resources>

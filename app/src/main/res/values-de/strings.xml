@@ -539,7 +539,7 @@
     <string name="onboarding_icons_original_hint">So, wie die Apps sie liefern</string>
     <string name="onboarding_look_later">Du kannst das später in Einstellungen › Symbole &amp; Design ändern.</string>
     <string name="onboarding_import_title">Bring dein Layout mit</string>
-    <string name="onboarding_import_body">Du kommst von NeoLauncher oder Nova Launcher? Übernimm Startbildschirme, Dock, Ordner und Tabs aus einem Backup.</string>
+    <string name="onboarding_import_body">Neues Handy, oder du kommst von NeoLauncher oder Nova Launcher? Übernimm Startbildschirme, Dock, Ordner und Tabs aus einer Sicherung.</string>
     <string name="onboarding_import_fresh">Neu anfangen</string>
     <string name="onboarding_import_later">Du kannst auch später in den Einstellungen importieren.</string>
     <string name="onboarding_shake_title">Ein Problem entdeckt?</string>
@@ -553,4 +553,68 @@
     <string name="onboarding_tip_search">Wisch nach oben für die App-Übersicht. Die Suche sitzt unten, in Reichweite deines Daumens.</string>
     <string name="about_show_intro_title">Einführung zeigen</string>
     <string name="about_show_intro_summary">Die Begrüßungstour vom ersten Start</string>
+
+    <!-- Settings › Backup (Tessera's own backup file) -->
+    <string name="backup_title">Sicherung</string>
+    <string name="backup_summary">Layout und Einstellungen exportieren und wiederherstellen</string>
+    <string name="backup_intro">Speichere Startbildschirme, Dock, Ordner, Widgets, Tabs, App-Namen und -Symbole und alle Einstellungen in einer Datei. Stelle sie später wieder her, auch auf einem neuen Handy.</string>
+    <string name="backup_export_heading">Exportieren</string>
+    <string name="backup_export_action">Sicherung exportieren</string>
+    <string name="backup_export_hint">Die Datei nennt die Apps in deinen versteckten Tabs. Bewahre sie an einem privaten Ort auf.</string>
+    <string name="backup_exporting">Sicherung wird gespeichert…</string>
+    <string name="backup_exported">Sicherung gespeichert</string>
+    <string name="backup_export_failed">Die Sicherung konnte nicht gespeichert werden: %1$s</string>
+    <plurals name="backup_icons_unreadable">
+        <item quantity="one">%1$d eigenes Symbol war nicht lesbar und fehlt</item>
+        <item quantity="other">%1$d eigene Symbole waren nicht lesbar und fehlen</item>
+    </plurals>
+    <string name="backup_restore_heading">Wiederherstellen</string>
+    <string name="backup_preview_title">Tessera-Sicherung</string>
+    <string name="backup_preview_from">Erstellt am %1$s mit Tessera %2$s</string>
+    <plurals name="backup_widgets">
+        <item quantity="one">%1$d Widget</item>
+        <item quantity="other">%1$d Widgets</item>
+    </plurals>
+    <plurals name="backup_custom_icons">
+        <item quantity="one">%1$d eigenes Symbol</item>
+        <item quantity="other">%1$d eigene Symbole</item>
+    </plurals>
+    <plurals name="backup_settings">
+        <item quantity="one">%1$d Einstellung</item>
+        <item quantity="other">%1$d Einstellungen</item>
+    </plurals>
+    <plurals name="backup_hidden_tabs">
+        <item quantity="one">%1$d versteckter Tab</item>
+        <item quantity="other">%1$d versteckte Tabs</item>
+    </plurals>
+    <plurals name="backup_missing">
+        <item quantity="one">%1$d App ist auf diesem Handy nicht installiert: ihre Plätze auf dem Startbildschirm, im Dock und in Ordnern fallen weg.</item>
+        <item quantity="other">%1$d Apps sind auf diesem Handy nicht installiert: ihre Plätze auf dem Startbildschirm, im Dock und in Ordnern fallen weg.</item>
+    </plurals>
+    <plurals name="backup_remembered">
+        <item quantity="one">%1$d App ist noch nicht installiert: sie kommt in ihren Tab, sobald du sie installierst.</item>
+        <item quantity="other">%1$d Apps sind noch nicht installiert: sie kommen in ihre Tabs, sobald du sie installierst.</item>
+    </plurals>
+    <string name="backup_widgets_note">Widgets behalten Platz und Größe. Wo Android erst nachfragt, warten sie auf dem Startbildschirm: Tippe eins an, um es wieder hinzuzufügen.</string>
+    <string name="backup_skip_folder">Ordner „%1$s“: Keine seiner Apps ist installiert</string>
+    <string name="backup_skip_outside">Seite %1$d: Elemente außerhalb des Rasters fallen weg</string>
+    <string name="backup_skip_work">Apps des Arbeitsprofils fallen weg: Dieses Handy hat kein Arbeitsprofil</string>
+    <string name="backup_replace_action">Durch diese Sicherung ersetzen</string>
+    <string name="backup_confirm_title">Alles ersetzen?</string>
+    <string name="backup_confirm_text">Startbildschirme, Dock, Ordner, Tabs, App-Namen und -Symbole und alle Einstellungen werden durch die Sicherung ersetzt. Das lässt sich nicht rückgängig machen: Exportiere vorher eine Sicherung, wenn du den jetzigen Stand behalten willst.</string>
+    <string name="backup_confirm_replace">Ersetzen</string>
+    <string name="backup_restoring">Wird wiederhergestellt…</string>
+    <string name="backup_restored">Sicherung wiederhergestellt</string>
+    <plurals name="backup_widgets_to_add">
+        <item quantity="one">%1$d Widget wartet auf dem Startbildschirm: Tippe es an, um es wieder hinzuzufügen.</item>
+        <item quantity="other">%1$d Widgets warten auf dem Startbildschirm: Tippe jedes an, um es wieder hinzuzufügen.</item>
+    </plurals>
+    <string name="backup_error_corrupt">Diese Datei ist beschädigt oder keine Tessera-Sicherung.</string>
+    <string name="backup_error_not_backup">Das ist keine Tessera-Sicherung.</string>
+    <string name="backup_error_newer">Diese Sicherung stammt von einer neueren Tessera-Version. Aktualisiere Tessera, um sie wiederherzustellen.</string>
+    <string name="backup_error_other">Die Sicherung konnte nicht gelesen werden: %1$s</string>
+    <string name="backup_restore_failed">Die Sicherung konnte nicht wiederhergestellt werden: %1$s</string>
+    <string name="backup_prompt_export">Versteckte Tabs exportieren</string>
+    <string name="backup_prompt_import">Versteckte Tabs ersetzen</string>
+    <string name="onboarding_import_tessera">Aus einer Tessera-Sicherung wiederherstellen</string>
 </resources>

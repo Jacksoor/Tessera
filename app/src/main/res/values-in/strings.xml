@@ -511,7 +511,7 @@
     <string name="onboarding_icons_original_hint">Seperti buatan aplikasinya</string>
     <string name="onboarding_look_later">Anda bisa mengubahnya nanti di Setelan › Ikon &amp; tema.</string>
     <string name="onboarding_import_title">Bawa tata letak Anda</string>
-    <string name="onboarding_import_body">Pindah dari NeoLauncher atau Nova Launcher? Impor layar utama, dock, folder, dan tab dari cadangan.</string>
+    <string name="onboarding_import_body">Pindah ke ponsel baru, atau dari NeoLauncher atau Nova Launcher? Bawa layar utama, dock, folder, dan tab Anda dari cadangan.</string>
     <string name="onboarding_import_fresh">Mulai dari awal</string>
     <string name="onboarding_import_later">Anda juga bisa mengimpor nanti di Setelan.</string>
     <string name="onboarding_shake_title">Menemukan masalah?</string>
@@ -525,4 +525,60 @@
     <string name="onboarding_tip_search">Geser ke atas untuk laci aplikasi. Pencariannya ada di bawah, dalam jangkauan ibu jari.</string>
     <string name="about_show_intro_title">Tampilkan pengenalan</string>
     <string name="about_show_intro_summary">Tur sambutan dari awal penggunaan</string>
+
+    <!-- Settings › Backup (Tessera's own backup file) -->
+    <string name="backup_title">Cadangan</string>
+    <string name="backup_summary">Ekspor dan pulihkan tata letak serta setelan</string>
+    <string name="backup_intro">Simpan layar utama, dock, folder, widget, tab, nama dan ikon aplikasi, serta semua setelan dalam satu file. Pulihkan nanti, atau di ponsel baru.</string>
+    <string name="backup_export_heading">Ekspor</string>
+    <string name="backup_export_action">Ekspor cadangan</string>
+    <string name="backup_export_hint">File ini memuat nama aplikasi di tab tersembunyi Anda. Simpan di tempat yang privat.</string>
+    <string name="backup_exporting">Menyimpan cadangan…</string>
+    <string name="backup_exported">Cadangan disimpan</string>
+    <string name="backup_export_failed">Tidak dapat menyimpan cadangan: %1$s</string>
+    <plurals name="backup_icons_unreadable">
+        <item quantity="other">%1$d ikon kustom tidak dapat dibaca dan dilewati</item>
+    </plurals>
+    <string name="backup_restore_heading">Pulihkan</string>
+    <string name="backup_preview_title">Cadangan Tessera</string>
+    <string name="backup_preview_from">Dibuat %1$s dengan Tessera %2$s</string>
+    <plurals name="backup_widgets">
+        <item quantity="other">%1$d widget</item>
+    </plurals>
+    <plurals name="backup_custom_icons">
+        <item quantity="other">%1$d ikon kustom</item>
+    </plurals>
+    <plurals name="backup_settings">
+        <item quantity="other">%1$d setelan</item>
+    </plurals>
+    <plurals name="backup_hidden_tabs">
+        <item quantity="other">%1$d tab tersembunyi</item>
+    </plurals>
+    <plurals name="backup_missing">
+        <item quantity="other">%1$d aplikasi tidak terinstal di ponsel ini: tempatnya di layar utama, dock, dan folder dilewati.</item>
+    </plurals>
+    <plurals name="backup_remembered">
+        <item quantity="other">%1$d aplikasi belum terinstal: aplikasi akan masuk ke tabnya saat Anda menginstalnya.</item>
+    </plurals>
+    <string name="backup_widgets_note">Widget tetap di tempat dan ukurannya. Jika Android bertanya dulu, widget menunggu di layar utama: ketuk untuk menambahkannya lagi.</string>
+    <string name="backup_skip_folder">Folder “%1$s”: tidak ada aplikasinya yang terinstal</string>
+    <string name="backup_skip_outside">Halaman %1$d: item di luar kisi dilewati</string>
+    <string name="backup_skip_work">Aplikasi profil kerja dilewati: ponsel ini tidak punya profil kerja</string>
+    <string name="backup_replace_action">Ganti dengan cadangan ini</string>
+    <string name="backup_confirm_title">Ganti semuanya?</string>
+    <string name="backup_confirm_text">Layar utama, dock, folder, tab, nama dan ikon aplikasi, serta semua setelan akan diganti dengan isi cadangan. Ini tidak dapat diurungkan: ekspor cadangan dulu jika Anda ingin menyimpan keadaan saat ini.</string>
+    <string name="backup_confirm_replace">Ganti</string>
+    <string name="backup_restoring">Memulihkan…</string>
+    <string name="backup_restored">Cadangan dipulihkan</string>
+    <plurals name="backup_widgets_to_add">
+        <item quantity="other">%1$d widget menunggu di layar utama: ketuk untuk menambahkannya lagi.</item>
+    </plurals>
+    <string name="backup_error_corrupt">File ini rusak atau bukan cadangan Tessera.</string>
+    <string name="backup_error_not_backup">Ini bukan cadangan Tessera.</string>
+    <string name="backup_error_newer">Cadangan ini berasal dari versi Tessera yang lebih baru. Perbarui Tessera untuk memulihkannya.</string>
+    <string name="backup_error_other">Tidak dapat membaca cadangan: %1$s</string>
+    <string name="backup_restore_failed">Tidak dapat memulihkan cadangan: %1$s</string>
+    <string name="backup_prompt_export">Ekspor tab tersembunyi</string>
+    <string name="backup_prompt_import">Ganti tab tersembunyi</string>
+    <string name="onboarding_import_tessera">Pulihkan dari cadangan Tessera</string>
 </resources>

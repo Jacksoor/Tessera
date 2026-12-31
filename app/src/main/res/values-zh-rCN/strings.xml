@@ -511,7 +511,7 @@
     <string name="onboarding_icons_original_hint">保持应用原样</string>
     <string name="onboarding_look_later">之后可在 设置 › 图标和主题 中更改。</string>
     <string name="onboarding_import_title">带上你的布局</string>
-    <string name="onboarding_import_body">从 NeoLauncher 或 Nova Launcher 迁移？从备份导入主屏幕、Dock 栏、文件夹和抽屉标签页。</string>
+    <string name="onboarding_import_body">换了新手机，或从 NeoLauncher、Nova Launcher 迁移？从备份中带上你的主屏幕、Dock 栏、文件夹和抽屉标签页。</string>
     <string name="onboarding_import_fresh">从头开始</string>
     <string name="onboarding_import_later">之后也可以在设置中导入。</string>
     <string name="onboarding_shake_title">发现问题了？</string>
@@ -525,4 +525,60 @@
     <string name="onboarding_tip_search">向上滑动打开应用抽屉。搜索栏位于底部，拇指即可够到。</string>
     <string name="about_show_intro_title">再次显示介绍</string>
     <string name="about_show_intro_summary">首次启动时的欢迎导览</string>
+
+    <!-- Settings › Backup (Tessera's own backup file) -->
+    <string name="backup_title">备份</string>
+    <string name="backup_summary">导出和恢复布局与设置</string>
+    <string name="backup_intro">将主屏幕、Dock 栏、文件夹、微件、抽屉标签页、应用名称和图标以及所有设置保存到一个文件中，之后或在新手机上恢复。</string>
+    <string name="backup_export_heading">导出</string>
+    <string name="backup_export_action">导出备份</string>
+    <string name="backup_export_hint">该文件包含隐藏标签页中应用的名称，请存放在私密的位置。</string>
+    <string name="backup_exporting">正在保存备份…</string>
+    <string name="backup_exported">备份已保存</string>
+    <string name="backup_export_failed">无法保存备份：%1$s</string>
+    <plurals name="backup_icons_unreadable">
+        <item quantity="other">%1$d 个自定义图标无法读取，已略过</item>
+    </plurals>
+    <string name="backup_restore_heading">恢复</string>
+    <string name="backup_preview_title">Tessera 备份</string>
+    <string name="backup_preview_from">于 %1$s 由 Tessera %2$s 创建</string>
+    <plurals name="backup_widgets">
+        <item quantity="other">%1$d 个微件</item>
+    </plurals>
+    <plurals name="backup_custom_icons">
+        <item quantity="other">%1$d 个自定义图标</item>
+    </plurals>
+    <plurals name="backup_settings">
+        <item quantity="other">%1$d 项设置</item>
+    </plurals>
+    <plurals name="backup_hidden_tabs">
+        <item quantity="other">%1$d 个隐藏标签页</item>
+    </plurals>
+    <plurals name="backup_missing">
+        <item quantity="other">%1$d 个应用未安装在这部手机上：它们在主屏幕、Dock 栏和文件夹中的位置将被略过。</item>
+    </plurals>
+    <plurals name="backup_remembered">
+        <item quantity="other">%1$d 个应用尚未安装：安装后会自动进入各自的标签页。</item>
+    </plurals>
+    <string name="backup_widgets_note">微件会保留位置和大小。如果 Android 需要先询问，它们会在主屏幕上等待：点按即可重新添加。</string>
+    <string name="backup_skip_folder">文件夹“%1$s”：其中没有已安装的应用</string>
+    <string name="backup_skip_outside">第 %1$d 页：网格之外的项目已略过</string>
+    <string name="backup_skip_work">工作资料中的应用已略过：这部手机没有工作资料</string>
+    <string name="backup_replace_action">用此备份替换</string>
+    <string name="backup_confirm_title">全部替换？</string>
+    <string name="backup_confirm_text">主屏幕、Dock 栏、文件夹、抽屉标签页、应用名称和图标以及所有设置都将被备份内容替换。此操作无法撤消：如果想保留当前状态，请先导出一份备份。</string>
+    <string name="backup_confirm_replace">替换</string>
+    <string name="backup_restoring">正在恢复…</string>
+    <string name="backup_restored">备份已恢复</string>
+    <plurals name="backup_widgets_to_add">
+        <item quantity="other">%1$d 个微件在主屏幕上等待：点按即可重新添加。</item>
+    </plurals>
+    <string name="backup_error_corrupt">此文件已损坏或不是 Tessera 备份。</string>
+    <string name="backup_error_not_backup">这不是 Tessera 备份。</string>
+    <string name="backup_error_newer">此备份来自更新版本的 Tessera。请先更新 Tessera 再恢复。</string>
+    <string name="backup_error_other">无法读取备份：%1$s</string>
+    <string name="backup_restore_failed">无法恢复备份：%1$s</string>
+    <string name="backup_prompt_export">导出隐藏标签页</string>
+    <string name="backup_prompt_import">替换隐藏标签页</string>
+    <string name="onboarding_import_tessera">从 Tessera 备份恢复</string>
 </resources>

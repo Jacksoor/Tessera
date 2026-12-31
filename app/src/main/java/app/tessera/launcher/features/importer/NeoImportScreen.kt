@@ -131,14 +131,9 @@ private fun ImportScreen(
         AnimatedContent(state, label = "import") { s ->
             when (s) {
                 ImportState.Idle -> {}
-                ImportState.Loading, ImportState.Writing -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(Modifier.size(24.dp))
-                    Spacer(Modifier.size(12.dp))
-                    Text(if (s == ImportState.Loading) stringResource(R.string.import_reading) else stringResource(R.string.import_importing))
-                }
-                is ImportState.Error -> Card(colors = CardDefaults.cardColors(MaterialTheme.colorScheme.errorContainer)) {
-                    Text(s.message, Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onErrorContainer)
-                }
+                ImportState.Loading, ImportState.Writing ->
+                    ImportBusy(if (s == ImportState.Loading) stringResource(R.string.import_reading) else stringResource(R.string.import_importing))
+                is ImportState.Error -> ImportErrorCard(s.message)
                 is ImportState.Preview -> PreviewContent(s.preview, options, { options = it }) {
                     state = ImportState.Writing
                     scope.launch {
@@ -178,7 +173,6 @@ private fun PreviewContent(
     val l = p.layout
     fun count(items: List<ImportedItem>): Int = items.sumOf { if (it is ImportedItem.Folder) 1 else 1 }
     val folderCount = l.pages.sumOf { pg -> pg.items.count { it.item is ImportedItem.Folder } } + l.dock.count { it is ImportedItem.Folder }
-    var showSkipped by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -268,12 +262,36 @@ private fun PreviewContent(
         OptionRow(stringResource(R.string.import_option_settings), null, options.importSettings, p.hasPrefs) { onOptions(options.copy(importSettings = it)) }
 
         val skippedAll = l.skipped.map { ImportNotes.text(context, it) } + p.missingApps.map { stringResource(R.string.import_not_installed, it) }
-        if (skippedAll.isNotEmpty()) {
-            TextButton(onClick = { showSkipped = !showSkipped }) { Text(if (showSkipped) stringResource(R.string.import_hide_skipped) else pluralStringResource(R.plurals.import_show_skipped, skippedAll.size, skippedAll.size)) }
-            if (showSkipped) skippedAll.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
-        }
+        ImportListToggle(pluralStringResource(R.plurals.import_show_skipped, skippedAll.size, skippedAll.size), stringResource(R.string.import_hide_skipped), skippedAll)
         Button(onClick = onImport, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.import_action)) }
     }
+}
+
+/** Progress row while a backup is read or written (shared with Settings › Backup). */
+@Composable
+internal fun ImportBusy(text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        CircularProgressIndicator(Modifier.size(24.dp))
+        Spacer(Modifier.size(12.dp))
+        Text(text)
+    }
+}
+
+/** Why a backup can't be read or written (shared with Settings › Backup). */
+@Composable
+internal fun ImportErrorCard(message: String) {
+    Card(colors = CardDefaults.cardColors(MaterialTheme.colorScheme.errorContainer)) {
+        Text(message, Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onErrorContainer)
+    }
+}
+
+/** A "Show …" button that opens a bullet list; nothing when [lines] is empty (shared with Settings › Backup). */
+@Composable
+internal fun ImportListToggle(showLabel: String, hideLabel: String, lines: List<String>) {
+    if (lines.isEmpty()) return
+    var open by remember { mutableStateOf(false) }
+    TextButton(onClick = { open = !open }) { Text(if (open) hideLabel else showLabel) }
+    if (open) lines.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
 }
 
 @Composable

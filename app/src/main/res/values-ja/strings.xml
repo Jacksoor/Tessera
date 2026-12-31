@@ -511,7 +511,7 @@
     <string name="onboarding_icons_original_hint">アプリが用意したまま</string>
     <string name="onboarding_look_later">あとで 設定 › アイコンとテーマ で変更できます。</string>
     <string name="onboarding_import_title">レイアウトを引き継ぐ</string>
-    <string name="onboarding_import_body">NeoLauncher や Nova Launcher から移行しますか？バックアップからホーム画面、ドック、フォルダ、タブをインポートできます。</string>
+    <string name="onboarding_import_body">新しいスマートフォンに移行しますか？それとも NeoLauncher や Nova Launcher から移行しますか？バックアップからホーム画面、ドック、フォルダ、タブを引き継げます。</string>
     <string name="onboarding_import_fresh">新しく始める</string>
     <string name="onboarding_import_later">インポートはあとで設定からもできます。</string>
     <string name="onboarding_shake_title">問題を見つけたら</string>
@@ -525,4 +525,60 @@
     <string name="onboarding_tip_search">上にスワイプするとアプリ一覧が開きます。検索は下にあり、親指が届きます。</string>
     <string name="about_show_intro_title">紹介をもう一度見る</string>
     <string name="about_show_intro_summary">初回起動時のウェルカムツアー</string>
+
+    <!-- Settings › Backup (Tessera's own backup file) -->
+    <string name="backup_title">バックアップ</string>
+    <string name="backup_summary">レイアウトと設定のエクスポートと復元</string>
+    <string name="backup_intro">ホーム画面、ドック、フォルダ、ウィジェット、タブ、アプリ名とアイコン、すべての設定を 1 つのファイルに保存します。あとで、または新しいスマートフォンで復元できます。</string>
+    <string name="backup_export_heading">エクスポート</string>
+    <string name="backup_export_action">バックアップをエクスポート</string>
+    <string name="backup_export_hint">ファイルには非表示のタブにあるアプリの名前が含まれます。人に見られない場所に保管してください。</string>
+    <string name="backup_exporting">バックアップを保存中…</string>
+    <string name="backup_exported">バックアップを保存しました</string>
+    <string name="backup_export_failed">バックアップを保存できませんでした: %1$s</string>
+    <plurals name="backup_icons_unreadable">
+        <item quantity="other">読み取れなかったカスタムアイコン %1$d 個を除外しました</item>
+    </plurals>
+    <string name="backup_restore_heading">復元</string>
+    <string name="backup_preview_title">Tessera のバックアップ</string>
+    <string name="backup_preview_from">%1$s に Tessera %2$s で作成</string>
+    <plurals name="backup_widgets">
+        <item quantity="other">%1$d 個のウィジェット</item>
+    </plurals>
+    <plurals name="backup_custom_icons">
+        <item quantity="other">%1$d 個のカスタムアイコン</item>
+    </plurals>
+    <plurals name="backup_settings">
+        <item quantity="other">%1$d 件の設定</item>
+    </plurals>
+    <plurals name="backup_hidden_tabs">
+        <item quantity="other">%1$d 個の非表示のタブ</item>
+    </plurals>
+    <plurals name="backup_missing">
+        <item quantity="other">%1$d 個のアプリがこのスマートフォンにインストールされていません。ホーム画面、ドック、フォルダ内の配置は省略されます。</item>
+    </plurals>
+    <plurals name="backup_remembered">
+        <item quantity="other">%1$d 個のアプリはまだインストールされていません。インストールするとタブに入ります。</item>
+    </plurals>
+    <string name="backup_widgets_note">ウィジェットは位置とサイズを保ちます。Android が確認を求める場合はホーム画面で待機するので、タップして追加し直してください。</string>
+    <string name="backup_skip_folder">フォルダ「%1$s」: インストール済みのアプリがありません</string>
+    <string name="backup_skip_outside">%1$d ページ目: グリッド外のアイテムは省略されます</string>
+    <string name="backup_skip_work">仕事用プロファイルのアプリは省略されます: このスマートフォンには仕事用プロファイルがありません</string>
+    <string name="backup_replace_action">このバックアップで置き換える</string>
+    <string name="backup_confirm_title">すべて置き換えますか？</string>
+    <string name="backup_confirm_text">ホーム画面、ドック、フォルダ、タブ、アプリ名とアイコン、すべての設定がバックアップの内容に置き換わります。元に戻せません。現在の状態を残したい場合は、先にバックアップをエクスポートしてください。</string>
+    <string name="backup_confirm_replace">置き換える</string>
+    <string name="backup_restoring">復元中…</string>
+    <string name="backup_restored">バックアップを復元しました</string>
+    <plurals name="backup_widgets_to_add">
+        <item quantity="other">%1$d 個のウィジェットがホーム画面で待機しています。タップして追加し直してください。</item>
+    </plurals>
+    <string name="backup_error_corrupt">このファイルは破損しているか、Tessera のバックアップではありません。</string>
+    <string name="backup_error_not_backup">これは Tessera のバックアップではありません。</string>
+    <string name="backup_error_newer">このバックアップは新しいバージョンの Tessera で作成されています。復元するには Tessera を更新してください。</string>
+    <string name="backup_error_other">バックアップを読み取れませんでした: %1$s</string>
+    <string name="backup_restore_failed">バックアップを復元できませんでした: %1$s</string>
+    <string name="backup_prompt_export">非表示のタブをエクスポート</string>
+    <string name="backup_prompt_import">非表示のタブを置き換え</string>
+    <string name="onboarding_import_tessera">Tessera のバックアップから復元</string>
 </resources>

@@ -54,6 +54,8 @@ class SettingsRepository(private val context: Context) {
         val dynamicColor = booleanPreferencesKey("dynamic_color")
         val drawerContinuous = booleanPreferencesKey("drawer_continuous")
         val wallpaperScroll = booleanPreferencesKey("wallpaper_scroll")
+        /** Introduction version the user has seen or skipped (absent / 0 = never; see features Onboarding). */
+        val onboardingVersion = intPreferencesKey("onboarding_version")
         /** Float 0.2..0.6 stored as text (custom key so the features module's Tab visibility page can show it). */
         val sensitiveRevealThreshold = custom("sensitive_reveal_threshold")
         /** "left" | "right" (default): side of the hidden tabs (custom key, shown on the Tab visibility page). */

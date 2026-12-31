@@ -488,4 +488,41 @@
 
     <!-- Activity labels -->
     <string name="settings_activity_label">Tessera の設定</string>
+
+    <!-- Introduction on the first start (Settings › About › Show introduction) -->
+    <string name="onboarding_skip_all">すべてスキップ</string>
+    <string name="onboarding_next">次へ</string>
+    <string name="onboarding_done">完了</string>
+    <string name="onboarding_page_of">%2$d ページ中 %1$d ページ</string>
+    <string name="onboarding_welcome_title">Tessera へようこそ</string>
+    <string name="onboarding_welcome_body">置いた場所にそのまま留まるホーム画面です。いくつかのステップで設定しましょう。</string>
+    <string name="onboarding_set_default">デフォルトのホームアプリに設定</string>
+    <string name="onboarding_is_default">Tessera はホームアプリに設定されています</string>
+    <string name="onboarding_look_title">自分好みに</string>
+    <string name="onboarding_look_body">好きな見た目を選んでください。</string>
+    <string name="onboarding_colors_heading">色</string>
+    <string name="onboarding_colors_wallpaper">壁紙から</string>
+    <string name="onboarding_colors_wallpaper_hint">Material You</string>
+    <string name="onboarding_colors_tessera">Tessera の色</string>
+    <string name="onboarding_colors_tessera_hint">いつも同じ</string>
+    <string name="onboarding_icons_heading">アイコン</string>
+    <string name="onboarding_icons_themed_hint">色をそろえて</string>
+    <string name="onboarding_icons_original">元のアイコン</string>
+    <string name="onboarding_icons_original_hint">アプリが用意したまま</string>
+    <string name="onboarding_look_later">あとで 設定 › アイコンとテーマ で変更できます。</string>
+    <string name="onboarding_import_title">レイアウトを引き継ぐ</string>
+    <string name="onboarding_import_body">NeoLauncher や Nova Launcher から移行しますか？バックアップからホーム画面、ドック、フォルダ、タブをインポートできます。</string>
+    <string name="onboarding_import_fresh">新しく始める</string>
+    <string name="onboarding_import_later">インポートはあとで設定からもできます。</string>
+    <string name="onboarding_shake_title">問題を見つけたら</string>
+    <string name="onboarding_shake_body">Tessera を開いているときにスマートフォンを振ると、見ている画面のスクリーンショット付きで報告できます。</string>
+    <string name="onboarding_shake_privacy">レポートは共有するまでスマートフォンに残ります。「GitHub で報告」では、送信前に公開される内容を正確に確認できます。</string>
+    <string name="onboarding_tips_title">知っておくと便利</string>
+    <string name="onboarding_tips_body">見落としやすい 3 つのこと。</string>
+    <string name="onboarding_tip_hidden_tabs_left">プライベートタブは非表示のままです。アプリ一覧の最初のタブで右に引くと表示されます。</string>
+    <string name="onboarding_tip_hidden_tabs_right">プライベートタブは非表示のままです。アプリ一覧の最後のタブで左に引くと表示されます。</string>
+    <string name="onboarding_tip_long_press">ホーム画面の空いている場所を長押しすると、ページの編集やウィジェットの追加ができます。</string>
+    <string name="onboarding_tip_search">上にスワイプするとアプリ一覧が開きます。検索は下にあり、親指が届きます。</string>
+    <string name="about_show_intro_title">紹介をもう一度見る</string>
+    <string name="about_show_intro_summary">初回起動時のウェルカムツアー</string>
 </resources>

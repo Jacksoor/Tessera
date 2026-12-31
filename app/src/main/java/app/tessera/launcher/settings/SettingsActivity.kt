@@ -36,6 +36,7 @@ import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -79,6 +80,8 @@ import kotlin.math.roundToInt
 class SettingsActivity : ComponentActivity() {
     companion object {
         const val EXTRA_ROUTE = "route"
+        /** With [EXTRA_ROUTE]: show only that page; leaving it closes Settings (the introduction's import). */
+        const val EXTRA_SINGLE = "single"
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -88,8 +91,9 @@ class SettingsActivity : ComponentActivity() {
             val smoke = (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 &&
                 intent.getBooleanExtra("smoke", false)
             // features hook: EXTRA_ROUTE opens that page on top of the main page (e.g. Feedback reports); fresh start only
-            val route = if (savedInstanceState == null) intent.getStringExtra(EXTRA_ROUTE) else null
-            TesseraTheme(dynamicColor = s.dynamicColor) { SettingsNav(s, smoke, route) { finish() } }
+            val single = intent.getBooleanExtra(EXTRA_SINGLE, false)
+            val route = if (savedInstanceState == null || single) intent.getStringExtra(EXTRA_ROUTE) else null
+            TesseraTheme(dynamicColor = s.dynamicColor) { SettingsNav(s, smoke, route, single) { finish() } }
         }
     }
 }
@@ -100,9 +104,12 @@ private object Routes {
 }
 
 @Composable
-private fun SettingsNav(s: LauncherSettings, smoke: Boolean, startRoute: String? = null, onExit: () -> Unit) {
+private fun SettingsNav(s: LauncherSettings, smoke: Boolean, startRoute: String? = null, single: Boolean = false, onExit: () -> Unit) {
     val nav = rememberNavController()
-    if (startRoute != null) androidx.compose.runtime.LaunchedEffect(Unit) { runCatching { nav.navigate(startRoute) } }
+    // single: the page is the start destination, so back from it (button or gesture) closes Settings
+    val singleRoute = startRoute?.takeIf { single }
+    if (startRoute != null && singleRoute == null) androidx.compose.runtime.LaunchedEffect(Unit) { runCatching { nav.navigate(startRoute) } }
+    val back: () -> Unit = { if (nav.previousBackStackEntry == null) onExit() else nav.popBackStack() }
     if (smoke) {
         // Debug-only: visit every page once so a page breaking the scroll contract crashes here.
         androidx.compose.runtime.LaunchedEffect(Unit) {
@@ -117,21 +124,21 @@ private fun SettingsNav(s: LauncherSettings, smoke: Boolean, startRoute: String?
         }
     }
     NavHost(
-        nav, Routes.MAIN,
+        nav, singleRoute ?: Routes.MAIN,
         enterTransition = { slideInHorizontally { it / 4 } + fadeIn() },
         exitTransition = { fadeOut() },
         popEnterTransition = { fadeIn() },
         popExitTransition = { slideOutHorizontally { it / 4 } + fadeOut() },
     ) {
         composable(Routes.MAIN) { MainPage(onBack = onExit) { nav.navigate(it) } }
-        composable(Routes.HOME) { HomePage(s) { nav.popBackStack() } }
-        composable(Routes.DOCK) { DockPage(s) { nav.popBackStack() } }
-        composable(Routes.DRAWER) { DrawerPage(s) { nav.popBackStack() } }
-        composable(Routes.FOLDERS) { FoldersPage(s) { nav.popBackStack() } }
-        composable(Routes.ICONS) { IconsPage(s) { nav.popBackStack() } }
-        composable(Routes.ABOUT) { AboutPage { nav.popBackStack() } }
+        composable(Routes.HOME) { HomePage(s) { back() } }
+        composable(Routes.DOCK) { DockPage(s) { back() } }
+        composable(Routes.DRAWER) { DrawerPage(s) { back() } }
+        composable(Routes.FOLDERS) { FoldersPage(s) { back() } }
+        composable(Routes.ICONS) { IconsPage(s) { back() } }
+        composable(Routes.ABOUT) { AboutPage(onBack = back, onExit = onExit) }
         LauncherHooks.settingsPages.forEach { page ->
-            composable(page.route) { SettingsScaffold(stringResource(page.title), { nav.popBackStack() }) { page.content() } /* contract: see SettingsPageEntry */ }
+            composable(page.route) { SettingsScaffold(stringResource(page.title), { back() }) { page.content() } /* contract: see SettingsPageEntry */ }
         }
     }
     val current by nav.currentBackStackEntryAsState()
@@ -391,8 +398,9 @@ private fun openWallpaperAndStyle(ctx: android.content.Context) {
 }
 
 @Composable
-private fun AboutPage(onBack: () -> Unit) {
+private fun AboutPage(onBack: () -> Unit, onExit: () -> Unit) {
     val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
     val version = remember { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }
     SettingsScaffold(stringResource(R.string.settings_about_title), onBack) {
         PreferenceGroup(null, listOfNotNull<@Composable (Int, Int) -> Unit>(
@@ -404,6 +412,14 @@ private fun AboutPage(onBack: () -> Unit) {
                 runCatching { ctx.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, uri)) }
                     .recoverCatching { ctx.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri)) }
             } } else null,
+            { i, l -> PreferenceItem(stringResource(R.string.about_show_intro_title), stringResource(R.string.about_show_intro_summary), i, l, Icons.Rounded.School) {
+                // the launcher shows the introduction again once the stored version is 0
+                scope.launch {
+                    ctx.graph.settings.set(Keys.onboardingVersion, 0)
+                    ctx.startActivity(Intent(ctx, app.tessera.launcher.MainActivity::class.java))
+                    onExit()
+                }
+            } },
         ))
     }
 }

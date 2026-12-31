@@ -23,10 +23,8 @@ fun TesseraTheme(
     val scheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= 31 ->
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        // Android 11 has no Material You colours: use Tessera's own palette instead
-        Build.VERSION.SDK_INT < 31 -> if (darkTheme) TesseraDark else TesseraLight
-        darkTheme -> darkColorScheme()
-        else -> lightColorScheme()
+        // Material You off ("Tessera colours"), and always on Android 11, which has no Material You
+        else -> if (darkTheme) TesseraDark else TesseraLight
     }
     MaterialTheme(colorScheme = scheme) {
         // The launcher draws over the wallpaper without a root Surface, so LocalContentColor would stay
@@ -36,7 +34,7 @@ fun TesseraTheme(
     }
 }
 
-// Tessera's fixed palette (Android 11, without Material You), taken from the mosaic app icon: teal as
+// Tessera's fixed palette (Material You off, and Android 11, which has none), taken from the mosaic app icon: teal as
 // primary, sky blue as secondary, coral as tertiary, and neutrals tinted towards the icon's navy.
 
 private val TesseraLight = lightColorScheme(

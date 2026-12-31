@@ -623,4 +623,51 @@
     <!-- Activity labels -->
     <!-- Name of the settings screen in the recent apps list. -->
     <string name="settings_activity_label">Tessera settings</string>
+
+    <!-- Introduction on the first start (Settings › About › Show introduction) -->
+    <!-- Closes the whole introduction at once (top corner of every page). Keep it short. -->
+    <string name="onboarding_skip_all">Skip all</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_done">Done</string>
+    <!-- Spoken by screen readers for the page dots: page %1$d of %2$d. -->
+    <string name="onboarding_page_of">Page %1$d of %2$d</string>
+    <string name="onboarding_welcome_title">Welcome to Tessera</string>
+    <string name="onboarding_welcome_body">A home screen that keeps things where you put them. Let\'s set it up in a few steps.</string>
+    <string name="onboarding_set_default">Set as default home app</string>
+    <string name="onboarding_is_default">Tessera is your home app</string>
+    <string name="onboarding_look_title">Make it yours</string>
+    <string name="onboarding_look_body">Pick the look you like.</string>
+    <string name="onboarding_colors_heading">Colors</string>
+    <!-- Choice card: colours taken from the wallpaper (Material You). The card is half the screen wide. -->
+    <string name="onboarding_colors_wallpaper">From your wallpaper</string>
+    <string name="onboarding_colors_wallpaper_hint">Material You</string>
+    <!-- Choice card: Tessera's own fixed colours, which don't change with the wallpaper. -->
+    <string name="onboarding_colors_tessera">Tessera colors</string>
+    <string name="onboarding_colors_tessera_hint">Always the same</string>
+    <string name="onboarding_icons_heading">Icons</string>
+    <string name="onboarding_icons_themed_hint">In matching colors</string>
+    <!-- Choice card: app icons as the apps ship them, not themed. The card is half the screen wide. -->
+    <string name="onboarding_icons_original">Original icons</string>
+    <string name="onboarding_icons_original_hint">As the apps made them</string>
+    <!-- "Icons &amp; theme" is the settings page settings_icons_title. -->
+    <string name="onboarding_look_later">You can change this later in Settings › Icons &amp; theme.</string>
+    <string name="onboarding_import_title">Bring your layout</string>
+    <string name="onboarding_import_body">Coming from NeoLauncher or Nova Launcher? Import your home screens, dock, folders and drawer tabs from a backup.</string>
+    <string name="onboarding_import_fresh">Start fresh</string>
+    <string name="onboarding_import_later">You can also import later in Settings.</string>
+    <string name="onboarding_shake_title">Spotted a problem?</string>
+    <string name="onboarding_shake_body">Shake your phone while Tessera is open to report it, with a screenshot of what you see.</string>
+    <!-- "Report on GitHub" is the button feedback_report_on_github. -->
+    <string name="onboarding_shake_privacy">The report stays on your phone until you share it. \"Report on GitHub\" shows you exactly what becomes public before anything is sent.</string>
+    <string name="onboarding_tips_title">Good to know</string>
+    <string name="onboarding_tips_body">Three things that are easy to miss.</string>
+    <!-- Sensitive tabs (tab_visibility_sensitive_group) sit before All; this is how they are shown. -->
+    <string name="onboarding_tip_hidden_tabs_left">Sensitive tabs stay hidden. Pull right on the first tab of the app drawer to show them.</string>
+    <!-- Sensitive tabs (tab_visibility_sensitive_group) sit after the last tab; this is how they are shown. -->
+    <string name="onboarding_tip_hidden_tabs_right">Sensitive tabs stay hidden. Pull left on the last tab of the app drawer to show them.</string>
+    <string name="onboarding_tip_long_press">Long-press an empty spot on the home screen to edit pages and add widgets.</string>
+    <string name="onboarding_tip_search">Swipe up for the app drawer. Its search sits at the bottom, within thumb reach.</string>
+    <string name="about_show_intro_title">Show introduction</string>
+    <!-- Settings › About: opens the introduction from the first start again. -->
+    <string name="about_show_intro_summary">The welcome tour from the first start</string>
 </resources>

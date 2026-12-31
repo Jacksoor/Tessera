@@ -516,4 +516,41 @@
 
     <!-- Activity labels -->
     <string name="settings_activity_label">Tessera-Einstellungen</string>
+
+    <!-- Introduction on the first start (Settings › About › Show introduction) -->
+    <string name="onboarding_skip_all">Alle überspringen</string>
+    <string name="onboarding_next">Weiter</string>
+    <string name="onboarding_done">Fertig</string>
+    <string name="onboarding_page_of">Seite %1$d von %2$d</string>
+    <string name="onboarding_welcome_title">Willkommen bei Tessera</string>
+    <string name="onboarding_welcome_body">Ein Startbildschirm, der alles dort lässt, wo du es hinlegst. Lass ihn uns in ein paar Schritten einrichten.</string>
+    <string name="onboarding_set_default">Als Standard-Start-App festlegen</string>
+    <string name="onboarding_is_default">Tessera ist deine Start-App</string>
+    <string name="onboarding_look_title">Mach es zu deinem</string>
+    <string name="onboarding_look_body">Wähle den Look, der dir gefällt.</string>
+    <string name="onboarding_colors_heading">Farben</string>
+    <string name="onboarding_colors_wallpaper">Aus deinem Hintergrund</string>
+    <string name="onboarding_colors_wallpaper_hint">Material You</string>
+    <string name="onboarding_colors_tessera">Tessera-Farben</string>
+    <string name="onboarding_colors_tessera_hint">Immer gleich</string>
+    <string name="onboarding_icons_heading">Symbole</string>
+    <string name="onboarding_icons_themed_hint">In passenden Farben</string>
+    <string name="onboarding_icons_original">Originalsymbole</string>
+    <string name="onboarding_icons_original_hint">So, wie die Apps sie liefern</string>
+    <string name="onboarding_look_later">Du kannst das später in Einstellungen › Symbole &amp; Design ändern.</string>
+    <string name="onboarding_import_title">Bring dein Layout mit</string>
+    <string name="onboarding_import_body">Du kommst von NeoLauncher oder Nova Launcher? Übernimm Startbildschirme, Dock, Ordner und Tabs aus einem Backup.</string>
+    <string name="onboarding_import_fresh">Neu anfangen</string>
+    <string name="onboarding_import_later">Du kannst auch später in den Einstellungen importieren.</string>
+    <string name="onboarding_shake_title">Ein Problem entdeckt?</string>
+    <string name="onboarding_shake_body">Schüttle dein Handy, während Tessera offen ist, um es zu melden – mit einem Screenshot von dem, was du siehst.</string>
+    <string name="onboarding_shake_privacy">Der Bericht bleibt auf deinem Handy, bis du ihn teilst. „Auf GitHub melden“ zeigt dir genau, was öffentlich wird, bevor etwas gesendet wird.</string>
+    <string name="onboarding_tips_title">Gut zu wissen</string>
+    <string name="onboarding_tips_body">Drei Dinge, die man leicht übersieht.</string>
+    <string name="onboarding_tip_hidden_tabs_left">Private Tabs bleiben versteckt. Zieh in der App-Übersicht auf dem ersten Tab nach rechts, um sie anzuzeigen.</string>
+    <string name="onboarding_tip_hidden_tabs_right">Private Tabs bleiben versteckt. Zieh in der App-Übersicht auf dem letzten Tab nach links, um sie anzuzeigen.</string>
+    <string name="onboarding_tip_long_press">Drück lange auf eine freie Stelle des Startbildschirms, um Seiten zu bearbeiten und Widgets hinzuzufügen.</string>
+    <string name="onboarding_tip_search">Wisch nach oben für die App-Übersicht. Die Suche sitzt unten, in Reichweite deines Daumens.</string>
+    <string name="about_show_intro_title">Einführung zeigen</string>
+    <string name="about_show_intro_summary">Die Begrüßungstour vom ersten Start</string>
 </resources>

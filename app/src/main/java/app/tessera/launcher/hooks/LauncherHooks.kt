@@ -122,6 +122,12 @@ object LauncherHooks {
     var rootOverlay: @Composable (ui: app.tessera.launcher.ui.LauncherUi) -> Unit = {}
 
     /**
+     * Full-screen introduction over the launcher (features: shown once, see `Onboarding`), drawn
+     * below [rootOverlay]. Draws nothing when not shown; while shown it takes all touches and back.
+     */
+    var onboarding: @Composable (settings: app.tessera.launcher.data.settings.LauncherSettings) -> Unit = {}
+
+    /**
      * Overscroll effect of the home pager (features: hidden-tab reveal by over-swiping the last
      * page). Gets the pager; returns the effect to use, the platform default when not installed.
      * Must look like the platform stretch at both edges and leave paging, drags and edit mode alone.

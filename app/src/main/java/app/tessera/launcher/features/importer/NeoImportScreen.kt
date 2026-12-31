@@ -53,6 +53,12 @@ private sealed interface ImportState {
     data class Error(val message: String) : ImportState
 }
 
+/** Settings routes of the two import pages (registered in Features, opened by the introduction too). */
+object ImportRoutes {
+    const val NEO = "neo_import"
+    const val NOVA = "nova_import"
+}
+
 /** Settings page: pick a NeoLauncher backup, preview what will be imported, import. */
 @Composable
 fun NeoImportScreen() {

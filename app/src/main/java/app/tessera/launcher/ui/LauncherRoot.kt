@@ -416,6 +416,7 @@ fun LauncherRoot(vm: LauncherViewModel, activity: ActivityActions, homePresses: 
                         EditAppDialog(key, apps, onSave = { label, uri -> vm.setOverride(key, label, uri) }, onSaveTheme = { vm.setThemeParams(key, it) }, onDismiss = { ui.editAppFor = null })
                     }
                     ui.dialog?.let { d -> d { ui.dialog = null } }
+                    LauncherHooks.onboarding(settings)
                     LauncherHooks.rootOverlay(ui)
                 }
             }

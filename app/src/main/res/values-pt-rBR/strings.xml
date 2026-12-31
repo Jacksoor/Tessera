@@ -544,4 +544,41 @@
 
     <!-- Activity labels -->
     <string name="settings_activity_label">Configurações do Tessera</string>
+
+    <!-- Introduction on the first start (Settings › About › Show introduction) -->
+    <string name="onboarding_skip_all">Pular tudo</string>
+    <string name="onboarding_next">Próximo</string>
+    <string name="onboarding_done">Concluído</string>
+    <string name="onboarding_page_of">Página %1$d de %2$d</string>
+    <string name="onboarding_welcome_title">Boas-vindas ao Tessera</string>
+    <string name="onboarding_welcome_body">Uma tela inicial que deixa tudo onde você colocou. Vamos configurá-la em poucos passos.</string>
+    <string name="onboarding_set_default">Definir como app de início padrão</string>
+    <string name="onboarding_is_default">O Tessera é seu app de início</string>
+    <string name="onboarding_look_title">Do seu jeito</string>
+    <string name="onboarding_look_body">Escolha o visual que você gosta.</string>
+    <string name="onboarding_colors_heading">Cores</string>
+    <string name="onboarding_colors_wallpaper">Do seu plano de fundo</string>
+    <string name="onboarding_colors_wallpaper_hint">Material You</string>
+    <string name="onboarding_colors_tessera">Cores do Tessera</string>
+    <string name="onboarding_colors_tessera_hint">Sempre as mesmas</string>
+    <string name="onboarding_icons_heading">Ícones</string>
+    <string name="onboarding_icons_themed_hint">Em cores combinando</string>
+    <string name="onboarding_icons_original">Ícones originais</string>
+    <string name="onboarding_icons_original_hint">Como os apps os fizeram</string>
+    <string name="onboarding_look_later">Você pode mudar isso depois em Configurações › Ícones e tema.</string>
+    <string name="onboarding_import_title">Traga seu layout</string>
+    <string name="onboarding_import_body">Vindo do NeoLauncher ou do Nova Launcher? Importe suas telas iniciais, dock, pastas e abas de um backup.</string>
+    <string name="onboarding_import_fresh">Começar do zero</string>
+    <string name="onboarding_import_later">Você também pode importar depois nas Configurações.</string>
+    <string name="onboarding_shake_title">Viu um problema?</string>
+    <string name="onboarding_shake_body">Agite o smartphone com o Tessera aberto para relatá-lo, com uma captura de tela do que você vê.</string>
+    <string name="onboarding_shake_privacy">O relatório fica no seu smartphone até você compartilhá-lo. \"Relatar no GitHub\" mostra exatamente o que vai ficar público antes de qualquer envio.</string>
+    <string name="onboarding_tips_title">Bom saber</string>
+    <string name="onboarding_tips_body">Três coisas fáceis de passar despercebidas.</string>
+    <string name="onboarding_tip_hidden_tabs_left">As abas privadas ficam ocultas. Puxe para a direita na primeira aba da gaveta de apps para mostrá-las.</string>
+    <string name="onboarding_tip_hidden_tabs_right">As abas privadas ficam ocultas. Puxe para a esquerda na última aba da gaveta de apps para mostrá-las.</string>
+    <string name="onboarding_tip_long_press">Toque e mantenha pressionado um espaço vazio da tela inicial para editar páginas e adicionar widgets.</string>
+    <string name="onboarding_tip_search">Deslize para cima para abrir a gaveta de apps. A pesquisa fica embaixo, ao alcance do polegar.</string>
+    <string name="about_show_intro_title">Mostrar introdução</string>
+    <string name="about_show_intro_summary">O tour de boas-vindas do primeiro uso</string>
 </resources>

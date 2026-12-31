@@ -488,4 +488,41 @@
 
     <!-- Activity labels -->
     <string name="settings_activity_label">Setelan Tessera</string>
+
+    <!-- Introduction on the first start (Settings › About › Show introduction) -->
+    <string name="onboarding_skip_all">Lewati semua</string>
+    <string name="onboarding_next">Berikutnya</string>
+    <string name="onboarding_done">Selesai</string>
+    <string name="onboarding_page_of">Halaman %1$d dari %2$d</string>
+    <string name="onboarding_welcome_title">Selamat datang di Tessera</string>
+    <string name="onboarding_welcome_body">Layar utama yang menjaga semuanya tetap di tempat Anda menaruhnya. Mari siapkan dalam beberapa langkah.</string>
+    <string name="onboarding_set_default">Jadikan aplikasi layar utama default</string>
+    <string name="onboarding_is_default">Tessera adalah aplikasi layar utama Anda</string>
+    <string name="onboarding_look_title">Sesuaikan</string>
+    <string name="onboarding_look_body">Pilih tampilan yang Anda suka.</string>
+    <string name="onboarding_colors_heading">Warna</string>
+    <string name="onboarding_colors_wallpaper">Dari wallpaper Anda</string>
+    <string name="onboarding_colors_wallpaper_hint">Material You</string>
+    <string name="onboarding_colors_tessera">Warna Tessera</string>
+    <string name="onboarding_colors_tessera_hint">Selalu sama</string>
+    <string name="onboarding_icons_heading">Ikon</string>
+    <string name="onboarding_icons_themed_hint">Dengan warna serasi</string>
+    <string name="onboarding_icons_original">Ikon asli</string>
+    <string name="onboarding_icons_original_hint">Seperti buatan aplikasinya</string>
+    <string name="onboarding_look_later">Anda bisa mengubahnya nanti di Setelan › Ikon &amp; tema.</string>
+    <string name="onboarding_import_title">Bawa tata letak Anda</string>
+    <string name="onboarding_import_body">Pindah dari NeoLauncher atau Nova Launcher? Impor layar utama, dock, folder, dan tab dari cadangan.</string>
+    <string name="onboarding_import_fresh">Mulai dari awal</string>
+    <string name="onboarding_import_later">Anda juga bisa mengimpor nanti di Setelan.</string>
+    <string name="onboarding_shake_title">Menemukan masalah?</string>
+    <string name="onboarding_shake_body">Guncang ponsel saat Tessera terbuka untuk melaporkannya, dengan screenshot dari yang Anda lihat.</string>
+    <string name="onboarding_shake_privacy">Laporan tetap di ponsel Anda sampai Anda membagikannya. \"Laporkan di GitHub\" menunjukkan dengan tepat apa yang akan menjadi publik sebelum apa pun dikirim.</string>
+    <string name="onboarding_tips_title">Perlu diketahui</string>
+    <string name="onboarding_tips_body">Tiga hal yang mudah terlewat.</string>
+    <string name="onboarding_tip_hidden_tabs_left">Tab privat tetap tersembunyi. Tarik ke kanan di tab pertama laci aplikasi untuk menampilkannya.</string>
+    <string name="onboarding_tip_hidden_tabs_right">Tab privat tetap tersembunyi. Tarik ke kiri di tab terakhir laci aplikasi untuk menampilkannya.</string>
+    <string name="onboarding_tip_long_press">Tekan lama tempat kosong di layar utama untuk mengedit halaman dan menambahkan widget.</string>
+    <string name="onboarding_tip_search">Geser ke atas untuk laci aplikasi. Pencariannya ada di bawah, dalam jangkauan ibu jari.</string>
+    <string name="about_show_intro_title">Tampilkan pengenalan</string>
+    <string name="about_show_intro_summary">Tur sambutan dari awal penggunaan</string>
 </resources>

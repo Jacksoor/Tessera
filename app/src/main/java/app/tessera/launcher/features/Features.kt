@@ -18,7 +18,9 @@ import app.tessera.launcher.features.folders.FolderManager
 import app.tessera.launcher.features.folders.FolderSettingsDialog
 import app.tessera.launcher.features.folders.TesseraFolderIcon
 import app.tessera.launcher.features.folders.TesseraFolderPopup
+import app.tessera.launcher.features.importer.ImportRoutes
 import app.tessera.launcher.features.importer.NeoImportScreen
+import app.tessera.launcher.features.onboarding.OnboardingOverlay
 import app.tessera.launcher.features.importer.NovaImportScreen
 import app.tessera.launcher.features.sensitive.HomeReveal
 import app.tessera.launcher.features.home.HomePage
@@ -116,6 +118,8 @@ object Features {
         // ---------------- feedback reports (shake / Settings › Report an issue…)
         Feedback.install(app)
         LauncherHooks.rootOverlay = { ui -> FeedbackTrace.LauncherObserver(ui); FeedbackSnackbarHost(crashPrompt = true) }
+        // ---------------- introduction on the first start (over the launcher, below the feedback snackbar)
+        LauncherHooks.onboarding = { s -> OnboardingOverlay(s) }
         LauncherHooks.settingsOverlay = { route -> FeedbackTrace.SettingsObserver(route); FeedbackSnackbarHost() }
         SensitiveTabs.install(app)
         // optional fingerprint / screen-lock check before hidden tabs show, and on the settings that expose them
@@ -158,10 +162,10 @@ object Features {
             "feedback_reports", R.string.feedback_settings_title, R.string.feedback_settings_summary, Icons.Outlined.BugReport,
         ) { FeedbackSettingsScreen() }
         LauncherHooks.settingsPages += SettingsPageEntry(
-            "neo_import", R.string.import_neo_title, R.string.import_summary, Icons.Outlined.Download,
+            ImportRoutes.NEO, R.string.import_neo_title, R.string.import_summary, Icons.Outlined.Download,
         ) { NeoImportScreen() }
         LauncherHooks.settingsPages += SettingsPageEntry(
-            "nova_import", R.string.import_nova_title, R.string.import_summary, Icons.Outlined.Download,
+            ImportRoutes.NOVA, R.string.import_nova_title, R.string.import_summary, Icons.Outlined.Download,
         ) { NovaImportScreen() }
         LauncherHooks.settingsPages += SettingsPageEntry(
             "sensitive_tabs", R.string.tab_visibility_title, R.string.tab_visibility_summary, Icons.Outlined.Lock,

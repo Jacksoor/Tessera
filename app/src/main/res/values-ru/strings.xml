@@ -572,4 +572,41 @@
 
     <!-- Activity labels -->
     <string name="settings_activity_label">Настройки Tessera</string>
+
+    <!-- Introduction on the first start (Settings › About › Show introduction) -->
+    <string name="onboarding_skip_all">Пропустить всё</string>
+    <string name="onboarding_next">Далее</string>
+    <string name="onboarding_done">Готово</string>
+    <string name="onboarding_page_of">Страница %1$d из %2$d</string>
+    <string name="onboarding_welcome_title">Добро пожаловать в Tessera</string>
+    <string name="onboarding_welcome_body">Главный экран, на котором всё остаётся там, куда вы это положили. Давайте настроим его за несколько шагов.</string>
+    <string name="onboarding_set_default">Сделать главным экраном по умолчанию</string>
+    <string name="onboarding_is_default">Tessera — ваш главный экран</string>
+    <string name="onboarding_look_title">Под себя</string>
+    <string name="onboarding_look_body">Выберите оформление, которое вам нравится.</string>
+    <string name="onboarding_colors_heading">Цвета</string>
+    <string name="onboarding_colors_wallpaper">Из обоев</string>
+    <string name="onboarding_colors_wallpaper_hint">Material You</string>
+    <string name="onboarding_colors_tessera">Цвета Tessera</string>
+    <string name="onboarding_colors_tessera_hint">Всегда одинаковые</string>
+    <string name="onboarding_icons_heading">Значки</string>
+    <string name="onboarding_icons_themed_hint">В подходящих цветах</string>
+    <string name="onboarding_icons_original">Оригинальные значки</string>
+    <string name="onboarding_icons_original_hint">Как их сделали приложения</string>
+    <string name="onboarding_look_later">Это можно изменить позже в разделе Настройки › Значки и тема.</string>
+    <string name="onboarding_import_title">Перенесите свой экран</string>
+    <string name="onboarding_import_body">Переходите с NeoLauncher или Nova Launcher? Импортируйте главные экраны, док, папки и вкладки из резервной копии.</string>
+    <string name="onboarding_import_fresh">Начать с нуля</string>
+    <string name="onboarding_import_later">Импортировать можно и позже в настройках.</string>
+    <string name="onboarding_shake_title">Заметили проблему?</string>
+    <string name="onboarding_shake_body">Встряхните телефон, пока Tessera открыта, чтобы сообщить о ней, со снимком того, что вы видите.</string>
+    <string name="onboarding_shake_privacy">Отчёт остаётся на телефоне, пока вы им не поделитесь. «Сообщить на GitHub» заранее показывает, что именно станет общедоступным.</string>
+    <string name="onboarding_tips_title">Полезно знать</string>
+    <string name="onboarding_tips_body">Три вещи, которые легко пропустить.</string>
+    <string name="onboarding_tip_hidden_tabs_left">Приватные вкладки скрыты. Чтобы показать их, потяните вправо на первой вкладке меню приложений.</string>
+    <string name="onboarding_tip_hidden_tabs_right">Приватные вкладки скрыты. Чтобы показать их, потяните влево на последней вкладке меню приложений.</string>
+    <string name="onboarding_tip_long_press">Нажмите и удерживайте пустое место на главном экране, чтобы редактировать страницы и добавлять виджеты.</string>
+    <string name="onboarding_tip_search">Проведите вверх, чтобы открыть меню приложений. Поиск находится внизу, под большим пальцем.</string>
+    <string name="about_show_intro_title">Показать введение</string>
+    <string name="about_show_intro_summary">Приветственный тур с первого запуска</string>
 </resources>

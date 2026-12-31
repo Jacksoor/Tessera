@@ -87,6 +87,7 @@ a simple default. `features/Features.install()` (called from `TesseraApp`) plugs
 | `features/importer` | Layout import from launcher backups; parsing and mapping live in `:logic` (see [neo-import.md](neo-import.md)). |
 | `features/icons` | Custom icon storage. |
 | `features/feedback` | Shake to report, crash capture, saved reports, Report on GitHub. |
+| `features/onboarding` | The introduction shown once over the launcher (look, import, shake to report, tips). The version seen is stored as `onboarding_version`; a later version shows only its new pages. Settings › About › Show introduction resets it. |
 
 ## Problem reports
 
@@ -110,7 +111,7 @@ The minimum is Android 11 (API 30); features from newer versions are checked wit
 
 | Needs | What | Below that |
 |---|---|---|
-| API 31 | Material You (`ui/theme/Theme.kt`) | A fixed Tessera palette; the Material You switch is hidden. |
+| API 31 | Material You (`ui/theme/Theme.kt`) | The fixed Tessera palette (also used when Material You is off); the Material You switch and the introduction's colour choice are hidden. |
 | API 31 | Blur (`LauncherHooks.blurSupported`: RenderEffect, window blur-behind) | No blur; the open folder dims the home screen more. |
 | API 31 | Widget target cells, size lists, "configuration optional" (`widgets/WidgetCompat.kt`) | Cells estimated from the minimum size; the old `updateAppWidgetSize`; the configure activity always runs. |
 | API 33 | Apps' monochrome icon layer (`IconLoader`, `monochromeLayer`) | Every app gets the generated themed glyph. |

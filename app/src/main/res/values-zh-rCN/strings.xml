@@ -488,4 +488,41 @@
 
     <!-- Activity labels -->
     <string name="settings_activity_label">Tessera 设置</string>
+
+    <!-- Introduction on the first start (Settings › About › Show introduction) -->
+    <string name="onboarding_skip_all">全部跳过</string>
+    <string name="onboarding_next">下一步</string>
+    <string name="onboarding_done">完成</string>
+    <string name="onboarding_page_of">第 %1$d 页，共 %2$d 页</string>
+    <string name="onboarding_welcome_title">欢迎使用 Tessera</string>
+    <string name="onboarding_welcome_body">一个让一切都留在你放置位置的主屏幕。只需几步即可完成设置。</string>
+    <string name="onboarding_set_default">设为默认主屏幕应用</string>
+    <string name="onboarding_is_default">Tessera 已是你的主屏幕应用</string>
+    <string name="onboarding_look_title">打造你的风格</string>
+    <string name="onboarding_look_body">选择你喜欢的外观。</string>
+    <string name="onboarding_colors_heading">颜色</string>
+    <string name="onboarding_colors_wallpaper">取自壁纸</string>
+    <string name="onboarding_colors_wallpaper_hint">Material You</string>
+    <string name="onboarding_colors_tessera">Tessera 配色</string>
+    <string name="onboarding_colors_tessera_hint">始终不变</string>
+    <string name="onboarding_icons_heading">图标</string>
+    <string name="onboarding_icons_themed_hint">配色统一</string>
+    <string name="onboarding_icons_original">原始图标</string>
+    <string name="onboarding_icons_original_hint">保持应用原样</string>
+    <string name="onboarding_look_later">之后可在 设置 › 图标和主题 中更改。</string>
+    <string name="onboarding_import_title">带上你的布局</string>
+    <string name="onboarding_import_body">从 NeoLauncher 或 Nova Launcher 迁移？从备份导入主屏幕、Dock 栏、文件夹和抽屉标签页。</string>
+    <string name="onboarding_import_fresh">从头开始</string>
+    <string name="onboarding_import_later">之后也可以在设置中导入。</string>
+    <string name="onboarding_shake_title">发现问题了？</string>
+    <string name="onboarding_shake_body">在 Tessera 打开时摇动手机即可报告，并附上当前画面的截图。</string>
+    <string name="onboarding_shake_privacy">报告会一直保存在你的手机上，直到你分享它。“在 GitHub 上报告”会在发送前准确显示哪些内容将会公开。</string>
+    <string name="onboarding_tips_title">小贴士</string>
+    <string name="onboarding_tips_body">三个容易错过的功能。</string>
+    <string name="onboarding_tip_hidden_tabs_left">私密标签页默认隐藏。在应用抽屉的第一个标签页上向右拉即可显示。</string>
+    <string name="onboarding_tip_hidden_tabs_right">私密标签页默认隐藏。在应用抽屉的最后一个标签页上向左拉即可显示。</string>
+    <string name="onboarding_tip_long_press">长按主屏幕上的空白处，即可编辑页面和添加微件。</string>
+    <string name="onboarding_tip_search">向上滑动打开应用抽屉。搜索栏位于底部，拇指即可够到。</string>
+    <string name="about_show_intro_title">再次显示介绍</string>
+    <string name="about_show_intro_summary">首次启动时的欢迎导览</string>
 </resources>

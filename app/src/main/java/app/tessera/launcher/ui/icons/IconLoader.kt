@@ -20,6 +20,9 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.scale
+import app.tessera.logic.icons.LayerRaster
+import kotlin.math.roundToInt
 import app.tessera.launcher.data.apps.AppInfo
 import app.tessera.logic.icons.Extraction
 import app.tessera.logic.icons.GlyphSource
@@ -304,8 +307,14 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
         return paint(ThemeRenderer.render(p, params), p.mask, colors).asImageBitmap()
     }
 
+    /**
+     * Part of every render's cache key: bump it when rendering changes, so renders cached on disk by
+     * an earlier version are redone (2: layers drawn at their natural size, [drawScaled]).
+     */
+    private val renderVersion = 2
+
     fun cacheKey(app: AppInfo, mode: IconMode, colors: IconColors, sizePx: Int, customUri: String?, @Suppress("UNUSED_PARAMETER") override: String? = null) =
-        "${app.key}@${app.installStamp}|$mode|${if (mode == IconMode.THEMED && customUri == null) paramsFor(app, colors).encode() + "|" + biasFor(colors).key() else ""}|" +
+        "r$renderVersion|${app.key}@${app.installStamp}|$mode|${if (mode == IconMode.THEMED && customUri == null) paramsFor(app, colors).encode() + "|" + biasFor(colors).key() else ""}|" +
             "${colors.background}|${colors.foreground}|${colors.mid}|$sizePx|${customUri.orEmpty()}"
 
     fun invalidate() = cache.evictAll()
@@ -435,17 +444,41 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
     /** Adaptive layers are 108dp with the inner 72dp visible: draw at 150% centered. */
     private fun drawLayer(canvas: Canvas, d: Drawable, size: Int, filter: android.graphics.ColorFilter?) {
         val inset = size / 4
-        d.setBounds(-inset, -inset, size + inset, size + inset)
-        d.colorFilter = filter
-        d.draw(canvas)
-        d.colorFilter = null
+        drawScaled(canvas, d, -inset, -inset, size + inset, layerPx, filter)
     }
 
     private fun drawLegacyInset(canvas: Canvas, d: Drawable, size: Int, filter: android.graphics.ColorFilter?) {
         val inset = (size * 0.16f).toInt()
-        d.setBounds(inset, inset, size - inset, size - inset)
+        drawScaled(canvas, d, inset, inset, size - inset, d.intrinsicWidth, filter)
+    }
+
+    /** An adaptive icon layer's natural size: 108 dp. */
+    private val layerPx: Int get() = (108 * context.resources.displayMetrics.density).roundToInt()
+
+    /**
+     * Draws [d] into the square of [side] px at ([left], [top]). Below its [natural] size it is drawn
+     * at that size offscreen and scaled down ([LayerRaster]): insets and paddings fixed in dp (Drive's
+     * monochrome layer is an `<inset>` of 26 dp) would otherwise swallow the content at small sizes.
+     */
+    private fun drawScaled(canvas: Canvas, d: Drawable, left: Int, top: Int, right: Int, natural: Int, filter: android.graphics.ColorFilter?) {
+        val side = right - left
+        val drawn = LayerRaster.drawSize(side, natural)
         d.colorFilter = filter
-        d.draw(canvas)
+        if (drawn == side || side <= 0) {
+            d.setBounds(left, top, right, top + side)
+            d.draw(canvas)
+        } else {
+            var bmp = createBitmap(drawn, drawn)
+            d.setBounds(0, 0, drawn, drawn)
+            d.draw(Canvas(bmp))
+            for (s in LayerRaster.halvings(drawn, side)) {
+                val next = bmp.scale(s, s, true)
+                bmp.recycle()
+                bmp = next
+            }
+            canvas.drawBitmap(bmp, null, android.graphics.Rect(left, top, right, top + side), Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+            bmp.recycle()
+        }
         d.colorFilter = null
     }
 
@@ -462,12 +495,7 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
         fg ?: return
         val layer = createBitmap(size, size)
         val lc = Canvas(layer)
-        if (legacy) {
-            val inset = (size * 0.16f).toInt(); fg.setBounds(inset, inset, size - inset, size - inset)
-        } else {
-            val inset = size / 4; fg.setBounds(-inset, -inset, size + inset, size + inset)
-        }
-        fg.draw(lc)
+        if (legacy) drawLegacyInset(lc, fg, size, null) else drawLayer(lc, fg, size, null)
         val px = IntArray(size * size)
         layer.getPixels(px, 0, size, 0, 0, size, size)
         layer.recycle()
@@ -506,7 +534,7 @@ class IconLoader(private val context: Context, private val customIcons: app.tess
             // Pixel-like: darkness of the whole composite (background + foreground) becomes the glyph.
             val comp = createBitmap(size, size)
             Canvas(comp).apply {
-                if (bg != null) { val inset = size / 4; bg.setBounds(-inset, -inset, size + inset, size + inset); bg.draw(this) }
+                if (bg != null) drawLayer(this, bg, size, null)
                 drawBitmap(Bitmap.createBitmap(px, size, size, Bitmap.Config.ARGB_8888), 0f, 0f, null)
             }
             val cp = IntArray(size * size); comp.getPixels(cp, 0, size, 0, 0, size, size); comp.recycle()

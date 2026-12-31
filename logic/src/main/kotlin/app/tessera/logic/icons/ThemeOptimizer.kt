@@ -9,7 +9,8 @@ package app.tessera.logic.icons
  * the continuous parameters, both under a wall-clock [budgetMs].
  */
 object ThemeOptimizer {
-    const val ALGORITHM_VERSION = 7
+    /** Bumped when tuned results must be redone (8: icon layers are drawn at their natural size, [LayerRaster]). */
+    const val ALGORITHM_VERSION = 8
 
     data class Result(val params: ThemeParams, val score: Float, val evaluations: Int)
 

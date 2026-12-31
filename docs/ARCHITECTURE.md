@@ -43,7 +43,9 @@ current one. `tools/release.sh` adds the schema of each release to that list.
   has one. For apps without one, Tessera generates a glyph: `:logic/icons` renders candidates
   (`ThemeRenderer`), scores how recognisable they are next to the original (`IconScore`, `ThemePrior`)
   and picks the best parameters (`ThemeOptimizer`). Hand edits in the icon editor teach a per-theme
-  bias (`ThemeBias`). Icons are cached on disk so they never show blank on a cold start.
+  bias (`ThemeBias`). Icon layers are drawn at least at their natural size and scaled down (`LayerRaster`), as
+  insets fixed in dp would swallow them at small sizes. Icons are cached on disk so they never show
+  blank on a cold start.
 - Widgets are hosted through `AppWidgetHost` (`widgets/`). They fill their grid cells exactly; the
   provider's minimum and maximum sizes are ignored on purpose.
 

@@ -22,8 +22,9 @@ import kotlinx.coroutines.launch
 /** Bridges Android/Room data to the pure [Categorizer]. */
 object Categorization {
 
-    fun tabDescriptors(tabs: List<DrawerTabEntity>, members: List<TabMembershipEntity>): List<TabDescriptor> {
-        val byTab = members.groupBy { it.tabId }
+    /** Tabs with the packages of their installed apps (tabs also remember uninstalled ones, which don't count here). */
+    fun tabDescriptors(tabs: List<DrawerTabEntity>, members: List<TabMembershipEntity>, installed: Set<AppKey>): List<TabDescriptor> {
+        val byTab = members.filter { AppKey(it.componentKey, it.userSerial) in installed }.groupBy { it.tabId }
         return tabs.map { t ->
             TabDescriptor(t.id, t.name, byTab[t.id].orEmpty().map { it.componentKey.substringBefore('/') }.toSet(), t.sensitive)
         }
@@ -84,7 +85,7 @@ object Categorization {
             ) { news, tabs, members, apps -> Quad(news, tabs, members, apps) }
                 .debounce(400)
                 .collect { (news, tabs, members, apps) ->
-                    val descriptors = tabDescriptors(tabs, members)
+                    val descriptors = tabDescriptors(tabs, members, apps.map { it.key }.toSet())
                     val byKey = apps.associateBy { it.key }
                     for (n in news) {
                         val info = byKey[AppKey(n.componentKey, n.userSerial)] ?: continue

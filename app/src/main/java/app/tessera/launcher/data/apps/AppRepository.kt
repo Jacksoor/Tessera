@@ -13,6 +13,9 @@ import android.os.UserHandle
 import android.os.UserManager
 import app.tessera.launcher.data.db.TesseraDatabase
 import app.tessera.launcher.data.db.NewAppEntity
+import app.tessera.launcher.data.db.TabMembershipEntity
+import app.tessera.logic.tabs.RememberedMembers
+import androidx.room.withTransaction
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -92,25 +95,25 @@ class AppRepository(
             reload()
             scope.launch(Dispatchers.IO) {
                 val serial = serialOf(user)
+                val activities = launcherApps.getActivityList(packageName, user).map { it.componentName.flattenToString() }
+                restoreTabs(packageName, serial, activities)
                 if (!isGenuinelyNew(packageName, user, serial)) return@launch
-                launcherApps.getActivityList(packageName, user).forEach {
-                    db.newApps().mark(NewAppEntity(it.componentName.flattenToString(), serial))
-                }
+                activities.forEach { db.newApps().mark(NewAppEntity(it, serial)) }
             }
             _events.tryEmit(AppEvent.Added(packageName, user))
         }
 
         override fun onPackageRemoved(packageName: String, user: UserHandle) {
             reload()
-            // Uninstalled: drop it from home/dock, folders, tabs and the "new" markers (overrides are kept,
-            // so a reinstall gets its custom label/icon back).
+            // Uninstalled: drop it from home/dock, folders and the "new" markers. Overrides and tab
+            // memberships are kept, so a reinstall gets its custom label/icon back and lands in its tabs
+            // (the drawer shows installed apps only). Updates and replacing installs don't come here.
             val serial = serialOf(user)
             scope.launch(Dispatchers.IO) {
                 db.homeItems().deletePackage(packageName, serial)
                 db.folders().deletePackageSlots(packageName, serial)
                 db.folders().deleteEmptyFolderItems()
                 db.folders().deleteEmptyFolders()
-                db.tabs().removePackage(packageName, serial)
                 db.newApps().clearPackage(packageName, serial)
             }
             _events.tryEmit(AppEvent.Removed(packageName, user))
@@ -163,6 +166,23 @@ class AppRepository(
             db.homeItems().countPackage(pkg, serial) == 0 &&
             db.folders().countPackageSlots(pkg, serial) == 0 &&
             db.overrides().countPackage(pkg, serial) == 0
+    }
+
+    /**
+     * A reinstalled package whose remembered tab rows name an activity that no longer exists (the
+     * new version launches through another one): move those rows to its activity, so it still
+     * lands in its tabs.
+     */
+    private suspend fun restoreTabs(pkg: String, serial: Long, activities: List<String>) {
+        // LIKE in the query is case-insensitive and treats '_' as a wildcard: keep this package's rows only
+        val rows = db.tabs().getPackageMembership(pkg, serial).filter { it.componentKey.startsWith("$pkg/") }
+        if (rows.isEmpty()) return
+        val remap = RememberedMembers.remap(rows.map { RememberedMembers.Row(it.tabId, it.componentKey, it.position) }, activities)
+        if (remap.isEmpty) return
+        db.withTransaction {
+            db.tabs().removeMembers(remap.remove.map { TabMembershipEntity(it.tabId, it.componentKey, serial, it.position) })
+            db.tabs().addMembers(remap.add.map { TabMembershipEntity(it.tabId, it.componentKey, serial, it.position) })
+        }
     }
 
     /** Clears the "new" dot of one app (launch, "Mark as seen"). */

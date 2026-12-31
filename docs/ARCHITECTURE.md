@@ -38,7 +38,10 @@ current one. `tools/release.sh` adds the schema of each release to that list.
 ## Apps, icons and widgets
 
 - `AppRepository` lists launchable activities through `LauncherApps` and keeps the list current with
-  its callback (installs, updates, removals, work profile).
+  its callback (installs, updates, removals, work profile). An uninstalled app leaves home, dock and
+  folders, but its custom name, icon and tab memberships stay: the drawer shows installed apps only,
+  and a reinstall lands the app back in its tabs without the "new" dot (`:logic/tabs/RememberedMembers`
+  follows a reinstalled version that launches through another activity).
 - `IconLoader` loads, caches and themes icons. Themed icons use the app's monochrome layer when it
   has one. For apps without one, Tessera generates a glyph: `:logic/icons` renders candidates
   (`ThemeRenderer`), scores how recognisable they are next to the original (`IconScore`, `ThemePrior`)

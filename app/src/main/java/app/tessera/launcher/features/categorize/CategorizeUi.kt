@@ -103,7 +103,7 @@ fun MoveToTabDialog(app: Application, info: AppInfo, dismiss: () -> Unit) {
     val visible = tabs.filter { !it.sensitive || it.id in unlocked }.sortedBy { it.position }
     val current = members.filter { it.componentKey == info.key.componentKey && it.userSerial == info.key.userSerial }.map { it.tabId }.toSet()
     val context = LocalContext.current
-    val suggestion = remember(tabs, members) { Categorization.suggest(context, info, Categorization.tabDescriptors(tabs, members)) }
+    val suggestion = remember(tabs, members) { Categorization.suggest(context, info, Categorization.tabDescriptors(tabs, members, graph.apps.apps.value.map { it.key }.toSet())) }
     val suggestedId = suggestion?.tabId?.takeIf { it !in current }
     val suggestNew = suggestion?.takeIf { it.tabId == null && visible.none { t -> t.name.equals(it.tabName, ignoreCase = true) } }
 
@@ -231,7 +231,7 @@ fun QuickSortContent(
         if (includeAllUncategorized) apps.filter { it.key !in inTab && it.key !in hidden } else emptyList())
         .distinctBy { it.key }
     val open = tabs.filter { !it.sensitive }
-    val descriptors = remember(tabs, members) { Categorization.tabDescriptors(tabs, members) }
+    val descriptors = remember(tabs, members, apps) { Categorization.tabDescriptors(tabs, members, apps.map { it.key }.toSet()) }
     val context = LocalContext.current
     val suggestions = remember(list, descriptors) { list.associate { it.key to Categorization.suggest(context, it, descriptors) } }
 

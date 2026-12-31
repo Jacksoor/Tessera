@@ -203,8 +203,12 @@ interface DrawerTabDao {
     @Query("DELETE FROM tab_membership WHERE componentKey = :componentKey AND userSerial = :userSerial")
     suspend fun removeAppEverywhere(componentKey: String, userSerial: Long)
 
-    @Query("DELETE FROM tab_membership WHERE userSerial = :userSerial AND componentKey LIKE :pkg || '/%'")
-    suspend fun removePackage(pkg: String, userSerial: Long)
+    /** The package's rows, also of activities that no longer exist (tabs remember uninstalled apps). */
+    @Query("SELECT * FROM tab_membership WHERE userSerial = :userSerial AND componentKey LIKE :pkg || '/%'")
+    suspend fun getPackageMembership(pkg: String, userSerial: Long): List<TabMembershipEntity>
+
+    @Delete
+    suspend fun removeMembers(members: List<TabMembershipEntity>)
 
     /** Moves an app exclusively into [tabId]. */
     @Transaction

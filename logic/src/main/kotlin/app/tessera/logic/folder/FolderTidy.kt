@@ -12,11 +12,17 @@ package app.tessera.logic.folder
  * 4. Holes left inside the block are filled one by one, each move taking the nearest app whose
  *    departure closes a hole without opening another or splitting the block, preferring apps on the
  *    shortest partial outer row or column. An app moves at most once.
- * 5. If the result no longer touches the origin pair (the folder's anchor), everything shifts as a
+ * 5. If the apps fit a smaller box than they span, the squarest one for their count ([box]: 4 apps
+ *    in 2×2, 9 in 3×3), they move into it: the box goes where it already holds the most apps, those
+ *    stay, and the cells left empty form one short outer row or column. Only the apps outside it, or
+ *    in that short line, move. A 3×2 folder of 4 apps (ring order: three in a row, the fourth below
+ *    the right end) becomes 2×2 with two moves; the box stays over the origin cell (0,0), see 6.
+ * 6. If the result no longer touches the origin pair (the folder's anchor), everything shifts as a
  *    whole so it does, so new apps keep landing next to the block.
  *
  * A hole is an empty cell with apps on both sides of it in its row or in its column: a notch at the
- * corner or a short outer row is no hole, so a folder laid out by [FolderLattice.nextCell] is tidy.
+ * corner or a short outer row is no hole. A folder laid out by [FolderLattice.nextCell] is tidy when
+ * it also spans no more cells than its [box].
  */
 object FolderTidy {
 
@@ -81,13 +87,105 @@ object FolderTidy {
             moved += k
         }
 
-        // 5. keep the origin pair inside the folder's bounds
+        // 5. shrink into the squarest box
+        shrink(pos.values.toSet(), room)?.let { moves -> for ((k, c) in pos) moves[c]?.let { pos[k] = it } }
+
+        // 6. keep the origin pair inside the folder's bounds
         val b = Bounds.of(pos.values)
         val dx = when { b.minX > 0 -> -b.minX; b.maxX < 0 -> -b.maxX; else -> 0 }
         val dy = when { b.minY > 0 -> -b.minY; b.maxY < 0 -> -b.maxY; else -> 0 }
         if (dx != 0 || dy != 0) for (k in pos.keys) pos[k] = pos.getValue(k).let { Cell(it.x + dx, it.y + dy) }
 
         return pos.filter { (k, c) -> cells[k] != c }
+    }
+
+    /**
+     * Columns × rows of the squarest box for [count] apps, wider than tall when not square: 2 → 2×1,
+     * 3–4 → 2×2, 5–6 → 3×2, 7–9 → 3×3, 10–12 → 4×3.
+     */
+    fun box(count: Int): Pair<Int, Int> {
+        if (count <= 1) return 1 to 1
+        var w = 1
+        while (w * w < count) w++
+        return w to (count + w - 1) / w
+    }
+
+    /**
+     * Moves (from cell → to cell) that put [occupied] into its [box] when that box (either way round,
+     * fitting [room]) has fewer cells than the apps' bounds; null when it hasn't. Among all places for
+     * the box (over the origin cell, if the folder is) and all short lines left empty in it, the one
+     * that keeps the most apps where they are wins (ties: wider than tall, then covering more of the
+     * origin pair, then earlier in ring order: below and to the right, where a folder grows first).
+     * The apps that move go to the nearest free cells, nearest pair first.
+     */
+    private fun shrink(occupied: Set<Cell>, room: Room): Map<Cell, Cell>? {
+        val n = occupied.size
+        if (n < 2) return null
+        val b = Bounds.of(occupied)
+        val (bw, bh) = box(n)
+        if (bw * bh >= (b.maxX - b.minX + 1) * (b.maxY - b.minY + 1)) return null
+        val overOrigin = b.contains(Cell(0, 0))
+        var bestCells: Set<Cell>? = null
+        var bestKey: List<Int>? = null
+        for ((w, h) in listOf(bw to bh, bh to bw).distinct()) {
+            if (w > room.cols || h > room.rows) continue
+            val spare = w * h - n
+            for (top in b.minY - h + 1..b.maxY) for (left in b.minX - w + 1..b.maxX) {
+                // a folder over its origin stays over it (else 6. would shift everything back)
+                if (overOrigin && (0 !in left until left + w || 0 !in top until top + h)) continue
+                val all = buildSet { for (y in top until top + h) for (x in left until left + w) add(Cell(x, y)) }
+                for (empty in shortLines(left, top, w, h, spare)) {
+                    val filled = all - empty
+                    val kept = occupied.count { it in filled }
+                    val origin = listOf(Cell(0, 0), Cell(1, 0)).count { it in filled }
+                    val key = listOf(-kept, if (w >= h) 0 else 1, -origin, filled.sumOf { FolderLattice.rank(it) })
+                    if (bestKey == null || compareKeys(key, bestKey) < 0) { bestKey = key; bestCells = filled }
+                }
+            }
+        }
+        val filled = bestCells ?: return null
+        val from = (occupied - filled).toMutableSet()
+        val to = (filled - occupied).toMutableSet()
+        val out = HashMap<Cell, Cell>()
+        while (from.isNotEmpty()) {
+            var best: Pair<Cell, Cell>? = null
+            var bestScore: Score? = null
+            for (f in from) for (t in to) {
+                val score = Score(dist2(f, t), FolderLattice.rank(f), FolderLattice.rank(t), 0, 0)
+                if (bestScore == null || score < bestScore) { best = f to t; bestScore = score }
+            }
+            val (f, t) = best!!
+            out[f] = t
+            from -= f
+            to -= t
+        }
+        return out
+    }
+
+    /**
+     * The ways to leave [spare] cells of a [w]×[h] box at ([left], [top]) empty without a hole: none
+     * when it's full, else [spare] cells at either end of one of its outer rows or columns (shorter
+     * than that line).
+     */
+    private fun shortLines(left: Int, top: Int, w: Int, h: Int, spare: Int): List<Set<Cell>> {
+        if (spare == 0) return listOf(emptySet())
+        val right = left + w - 1
+        val bottom = top + h - 1
+        val out = ArrayList<Set<Cell>>()
+        if (spare < w) for (y in setOf(top, bottom)) {
+            out += (left until left + spare).map { Cell(it, y) }.toSet()
+            out += (right - spare + 1..right).map { Cell(it, y) }.toSet()
+        }
+        if (spare < h) for (x in setOf(left, right)) {
+            out += (top until top + spare).map { Cell(x, it) }.toSet()
+            out += (bottom - spare + 1..bottom).map { Cell(x, it) }.toSet()
+        }
+        return out.distinct()
+    }
+
+    private fun compareKeys(a: List<Int>, b: List<Int>): Int {
+        for (i in a.indices) if (a[i] != b[i]) return a[i].compareTo(b[i])
+        return 0
     }
 
     /**

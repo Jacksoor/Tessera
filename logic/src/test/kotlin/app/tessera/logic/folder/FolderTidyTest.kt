@@ -22,18 +22,73 @@ class FolderTidyTest {
         assertEquals(mapOf("-3,-2" to Cell(-2, -2), "-3,0" to Cell(-2, 0)), moves)
     }
 
+    private fun area(cells: Collection<Cell>) =
+        (cells.maxOf { it.x } - cells.minOf { it.x } + 1) * (cells.maxOf { it.y } - cells.minOf { it.y } + 1)
+
     /**
      * A folder grown app by app: nothing moves, except where ring order itself leaves a gap (the last
-     * cell of a ring, e.g. (3,-1) at n=29 between (3,-2) and (3,0)): one app closes it.
+     * cell of a ring, e.g. (3,-1) at n=29 between (3,-2) and (3,0)): one app closes it; or where it
+     * spans more cells than the squarest box for its count (4 apps in 3×2): it shrinks into that box.
      */
     private fun assertTidy(what: String, cells: Map<String, Cell>, room: Room) {
         val moves = FolderTidy.tidy(cells, room)
-        if (FolderTidy.holes(cells.values.toSet()).isEmpty()) {
-            assertEquals(what, emptyMap<String, Cell>(), moves)
-        } else {
-            assertEquals(what, 1, moves.size)
-            assertTrue(what, FolderTidy.holes(after(cells, moves)).isEmpty())
+        val start = cells.values.toSet()
+        val result = after(cells, moves)
+        val (w, h) = FolderTidy.box(cells.size)
+        val shrinks = cells.size > 1 && area(start) > w * h && (w <= room.cols && h <= room.rows || h <= room.cols && w <= room.rows)
+        when {
+            shrinks -> {
+                assertEquals(what, w * h, area(result))
+                assertTrue(what, room.fits(result))
+                // only the apps outside the box (or in its short line) move: never more than half
+                assertTrue(what, moves.size <= cells.size / 2)
+            }
+            FolderTidy.holes(start).isEmpty() -> assertEquals(what, emptyMap<String, Cell>(), moves)
+            else -> assertEquals(what, 1, moves.size)
         }
+        assertTrue(what, FolderTidy.holes(result).isEmpty())
+        if (result.isNotEmpty()) assertEquals(what, 1, FolderTidy.components(result).size)
+        // tidying a tidy folder changes nothing
+        assertEquals(what, emptyMap<String, Cell>(), FolderTidy.tidy(cells + moves, room))
+    }
+
+    @Test
+    fun userCase_importedFourAppFolder_shrinksToTwoByTwo() {
+        // an import lays 4 apps out in ring order: three in a row, the fourth (YouTube) below the right
+        // end, column 3 of row 2, with two empty cells beside it. Tidy left it as it was.
+        val cells = named(FolderLattice.cellsFor(4))
+        assertEquals(setOf(Cell(0, 0), Cell(1, 0), Cell(2, 0), Cell(2, 1)), cells.values.toSet())
+        val moves = FolderTidy.tidy(cells)
+        val result = after(cells, moves)
+        assertEquals(4, area(result))
+        // the origin pair stays (the box stays over the folder's origin), the right column moves in
+        // under it: the reading order stays too
+        assertEquals(mapOf("2,0" to Cell(0, 1), "2,1" to Cell(1, 1)), moves)
+    }
+
+    @Test
+    fun shrinkKeepsTheAppsAlreadyInTheBox() {
+        // 9 apps grown in ring order span 4×3 with three empty cells; 3×3 holds them with two moves
+        val cells = named(FolderLattice.cellsFor(9))
+        val moves = FolderTidy.tidy(cells)
+        assertEquals(2, moves.size)
+        assertEquals(9, area(after(cells, moves)))
+        // a 4×1 row of 4 is no larger than 2×2: it stays
+        assertEquals(emptyMap<String, Cell>(), FolderTidy.tidy(named(rect(0..3, 0..0))))
+        // a box that doesn't fit the room isn't used: a room one row high keeps the row
+        assertEquals(emptyMap<String, Cell>(), FolderTidy.tidy(named(rect(-1..2, 0..0)), Room(1, 1, 0, 0, cols = 4, rows = 1)))
+    }
+
+    @Test
+    fun boxIsTheSquarestForTheCount() {
+        assertEquals(1 to 1, FolderTidy.box(1))
+        assertEquals(2 to 1, FolderTidy.box(2))
+        assertEquals(2 to 2, FolderTidy.box(4))
+        assertEquals(3 to 2, FolderTidy.box(5))
+        assertEquals(3 to 2, FolderTidy.box(6))
+        assertEquals(3 to 3, FolderTidy.box(9))
+        assertEquals(4 to 3, FolderTidy.box(10))
+        assertEquals(4 to 4, FolderTidy.box(13))
     }
 
     @Test
@@ -48,7 +103,8 @@ class FolderTidyTest {
             val cells = named(FolderLattice.cellsFor(n))
             assertTidy("n=$n", cells, Room.UNLIMITED)
         }
-        // a full rectangle, and a rectangle with a short outer row, anywhere around the origin
+        // a full rectangle, and a rectangle with a short outer row, anywhere around the origin, no
+        // larger than the squarest box for their count (12 in 4×3, 10 in 4×3)
         assertEquals(emptyMap<String, Cell>(), FolderTidy.tidy(named(rect(-2..1, -2..0))))
         assertEquals(emptyMap<String, Cell>(), FolderTidy.tidy(named(rect(-1..2, -1..1) - Cell(2, 1) - Cell(1, 1))))
     }

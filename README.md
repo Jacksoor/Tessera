@@ -11,16 +11,32 @@
 >
 > — Jacksoor
 
+<p align="center">
+  <img src="docs/media/tessera.webp" width="280"
+    alt="Tessera in motion: swiping between home pages, opening a folder, then the app drawer and its tabs">
+</p>
+
 A home screen app (launcher) for Android 11 and newer, built with Jetpack Compose and Material You.
 Tessera keeps things where you put them: folders that never reshuffle, a home screen and app drawer
 that share one grid, and drawer tabs you can sort your apps into.
 
 <p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Home screen">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="App drawer with tabs">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Open folder">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Settings">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="Report on GitHub preview">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200"
+    alt="Home screen with a clock widget, folders and the dock in Material You colours">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200"
+    alt="Open folder lined up with the home screen grid, over a blurred home screen">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200"
+    alt="App drawer with the tabs All, Work, Media and Travel, and search at the bottom">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200"
+    alt="Pulling past the last drawer tab asks for a fingerprint before hidden tabs appear">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200"
+    alt="Resizing a clock widget with handles, padding and scale">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200"
+    alt="Per-page grid editor with a live preview of 6 columns and 7 rows">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="200"
+    alt="Introduction page Make it yours, with the colour and icon choices">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="200"
+    alt="Second home page in Tessera's own colours, with an analog clock widget">
 </p>
 
 ## Features

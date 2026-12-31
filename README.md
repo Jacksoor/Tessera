@@ -1,5 +1,16 @@
 # Tessera
 
+*Built with AI, made with and for humans.*
+
+> Hey, thanks for checking out my Android Launcher. I was a long time user of Nova and loved its
+> customizability. I wasn't satisfied with any open source offerings and none worked the way I want to
+> customize my launcher. I built this fully with AI and I know this is controversial but I truly
+> believe there's a difference between usual slop and thoroughly tested and designed apps. I wouldn't
+> have been able to create this app in my free time in this fidelity and I don't think I could've done
+> a better job anyway. The rest of the description is fully AI generated.
+>
+> — Jacksoor
+
 A home screen app (launcher) for Android 11 and newer, built with Jetpack Compose and Material You.
 Tessera keeps things where you put them: folders that never reshuffle, a home screen and app drawer
 that share one grid, and drawer tabs you can sort your apps into.

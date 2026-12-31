@@ -82,10 +82,15 @@ from native speakers: see [Translations](CONTRIBUTING.md#translations).
   SHA-256 checksum.
 - **Obtainium:** [add Tessera to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Jacksoor/Tessera)
   (or add `https://github.com/Jacksoor/Tessera` by hand) to get updates from GitHub Releases.
-- **F-Droid:** coming soon.
+- **jStore:** my own F-Droid repository with the same APKs. Open
+  [jacksoor.github.io/jStore](https://jacksoor.github.io/jStore/) on your phone and tap
+  **Add to F-Droid** (works with F-Droid, Droid-ify and Neo Store).
+- **F-Droid:** coming later (F-Droid takes new apps once they're six months old).
 
-The GitHub and F-Droid builds are signed with different keys. Android won't update one with the
-other, so stick to one source, or uninstall before you switch. Uninstalling removes your layout.
+Every source ships the same APK, signed with the Tessera key: F-Droid will build Tessera itself and
+publish our signed APK only if its build is identical (see
+[Reproducible builds](CONTRIBUTING.md#reproducible-builds)). So you can switch between GitHub,
+Obtainium, jStore and F-Droid without reinstalling.
 
 After installing, open Tessera and choose **Settings › Default home app**.
 
